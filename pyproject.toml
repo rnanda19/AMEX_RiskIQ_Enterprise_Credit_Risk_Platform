@@ -33,8 +33,23 @@ dev = [
 packages = ["shared"]
 
 [tool.pytest.ini_options]
-testpaths = ["shared/tests"]
+# root platform tests; shared/ and each Problem's tests run as separate sessions (see Makefile / ci.yml), because
+# every Problem's tests/conftest.py imports its own service module
+testpaths = ["tests"]
+addopts = "-q"
 
 [tool.black]
 line-length = 120
 target-version = ["py311"]
+
+[tool.isort]
+profile = "black"
+line_length = 120
+known_third_party = ["riskiq_gateway", "platform_services", "service_payloads", "conftest"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+no_implicit_optional = true
+explicit_package_bases = true
+files = ["shared/riskiq_gateway.py", "scripts", "mlops", "orchestration", "agents"]

@@ -9,6 +9,8 @@ exists for exactly this purpose, so this fixture builds a tiny, synthetic
 regression, not a mocked object) and points the service at it, rather than
 requiring the real multi-GB trained artifacts to run CI.
 """
+
+import hashlib
 import importlib.util
 import json
 import sys
@@ -18,6 +20,9 @@ import joblib
 import numpy as np
 import pytest
 from sklearn.linear_model import LogisticRegression
+
+# the service imports its vendored riskiq_gateway.py from its own folder
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src" / "fastapi_service"))
 
 TEST_API_KEY = "pytest-only-test-key"
 
@@ -52,23 +57,27 @@ def fastapi_app(tmp_path, monkeypatch):
         "numeric_feature_cols": numeric_feature_cols,
     }
     joblib.dump(preprocessing_artifacts, models_subdir / "preprocessing_artifacts.joblib")
+    # the service refuses any pickle without a matching SHA-256 fingerprint -- fingerprint the fixtures like a release
+    for _f in models_subdir.glob("*.joblib"):
+        (models_subdir / (_f.name + ".sha256")).write_text(hashlib.sha256(_f.read_bytes()).hexdigest() + "\n")
 
     with open(artifacts_dir / "project_config.json", "w", encoding="utf-8") as f:
         json.dump({"pillar_dirs": {"model_development": str(model_dev_dir)}}, f)
     with open(artifacts_dir / "notebook_05_summary.json", "w", encoding="utf-8") as f:
-        json.dump({
-            "champion_model": "logistic_regression",
-            "champion_metrics": {"holdout_auc": 0.9620396555226549, "holdout_amex_metric": 0.7935631597243085},
-        }, f)
+        json.dump(
+            {
+                "champion_model": "logistic_regression",
+                "champion_metrics": {"holdout_auc": 0.9620396555226549, "holdout_amex_metric": 0.7935631597243085},
+            },
+            f,
+        )
 
     monkeypatch.setenv("AMEX_PROJECT_ROOT", str(project_root))
     monkeypatch.setenv("API_KEY", TEST_API_KEY)
 
     # Fresh module import each test (not the cached sys.modules copy) so it
     # re-reads AMEX_PROJECT_ROOT for this test's own tmp_path.
-    main_path = (
-        Path(__file__).resolve().parents[1] / "src" / "fastapi_service" / "main.py"
-    )
+    main_path = Path(__file__).resolve().parents[1] / "src" / "fastapi_service" / "main.py"
     spec = importlib.util.spec_from_file_location("amex_fastapi_main_under_test", main_path)
     module = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = module

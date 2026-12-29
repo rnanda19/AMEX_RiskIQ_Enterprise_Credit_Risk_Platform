@@ -36,9 +36,9 @@
     "champion_holdout_auc": 0.9620396555226549
   },
   "reused_from_problem_6": {
-    "policy_path": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase3_Behavioral_Intelligence\\06_Problem6_Dynamic_Behavioral_Credit_Scoring\\policy\\dynamic_behavioral_scoring_policy.json",
-    "model_path": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase3_Behavioral_Intelligence\\06_Problem6_Dynamic_Behavioral_Credit_Scoring\\deployment\\models\\dynamic_behavioral_xgboost_w3.joblib",
-    "preprocessing_path": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase3_Behavioral_Intelligence\\06_Problem6_Dynamic_Behavioral_Credit_Scoring\\deployment\\models\\preprocessing_artifacts.joblib",
+    "policy_path": "<AMEX_PROJECT_ROOT>\\Phase3_Behavioral_Intelligence\\06_Problem6_Dynamic_Behavioral_Credit_Scoring\\policy\\dynamic_behavioral_scoring_policy.json",
+    "model_path": "<AMEX_PROJECT_ROOT>\\Phase3_Behavioral_Intelligence\\06_Problem6_Dynamic_Behavioral_Credit_Scoring\\deployment\\models\\dynamic_behavioral_xgboost_w3.joblib",
+    "preprocessing_path": "<AMEX_PROJECT_ROOT>\\Phase3_Behavioral_Intelligence\\06_Problem6_Dynamic_Behavioral_Credit_Scoring\\deployment\\models\\preprocessing_artifacts.joblib",
     "winning_w": 3,
     "recommended_for_production": true,
     "reproduced_holdout_auc": 0.9540951936013714,

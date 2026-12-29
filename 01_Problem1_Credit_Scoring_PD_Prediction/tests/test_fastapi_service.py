@@ -12,7 +12,9 @@ def test_health_reports_champion_model(fastapi_app):
     client = TestClient(fastapi_app.app)
     resp = client.get("/health")
     assert resp.status_code == 200
-    assert resp.json() == {"status": "ok", "champion_model": "logistic_regression"}
+    body = resp.json()
+    assert body["status"] == "ok" and body["champion_model"] == "logistic_regression"
+    assert body["artifacts_loaded"] is True and body["load_error"] is None
 
 
 def test_model_info_reports_feature_counts_and_metrics(fastapi_app):

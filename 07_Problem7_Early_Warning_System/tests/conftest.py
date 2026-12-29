@@ -27,9 +27,6 @@ def deviating_statements(real_policy):
     established practice this repo already uses for its other JSON-policy-driven services (see
     Problem 4's tests/conftest.py) to exercise real code paths deterministically."""
     features = real_policy["monitored_features"]
-    baseline = [
-        {feat: float(i) for feat in features}
-        for i in range(4)
-    ]
+    baseline = [{feat: float(i) for feat in features} for i in range(4)]
     latest = {feat: 100.0 for feat in features}
     return baseline + [latest]

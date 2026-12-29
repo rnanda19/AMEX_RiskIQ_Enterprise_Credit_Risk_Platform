@@ -1,0 +1,135 @@
+name: Deploy
+# After a successful release: staging first (smoke test of every service), then production behind a manual approval
+# (GitHub environment "production"), with an automatic rollback if the production smoke test fails. Each target is
+# skipped, with a notice, until its secrets exist - see docs/RUNBOOK.md section 3.
+#
+# Secrets: KUBE_CONFIG_STAGING, KUBE_CONFIG_PRODUCTION (base64 kubeconfig), AMEX_SMOKE_KEY (an API key in AMEX_API_KEYS)
+# Variables: STAGING_BASE_DOMAIN, PRODUCTION_BASE_DOMAIN (services answer at https://pNN.<domain>),
+#            EXPECT_DEGRADED (space-separated service keys allowed to be degraded, e.g. "p01 p02" until the champion
+#            model volume is filled)
+#
+# Trust: this workflow never checks out or runs code from the release tag. The smoke test runs from the default
+# branch (protected, reviewed), and the Kubernetes manifests are the digest-pinned assets the Release workflow
+# attached to the release - so the deployed images are the signed ones, whatever the tag contains.
+on:
+  workflow_run:
+    workflows: [Release]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to deploy, e.g. v1.0.0"
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  resolve:
+    name: Which release
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.t.outputs.tag }}
+    steps:
+      - id: t
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+          RUN_TAG: ${{ github.event.workflow_run.head_branch }}
+        run: |
+          tag="${INPUT_TAG:-$RUN_TAG}"
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::not a release tag: $tag"; exit 1; }
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+  staging:
+    name: Staging (Kubernetes)
+    needs: resolve
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - uses: actions/checkout@v7  # default branch: the trusted smoke-test script, not the tag's code
+        with: {persist-credentials: false}
+      - name: Deploy the digest-pinned staging bundle from the release
+        id: deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KUBE_CONFIG: ${{ secrets.KUBE_CONFIG_STAGING }}
+          TAG: ${{ needs.resolve.outputs.tag }}
+        run: |
+          if [ -z "$KUBE_CONFIG" ]; then
+            echo "::notice::KUBE_CONFIG_STAGING is not set - staging deploy skipped"; echo "skipped=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          echo "$KUBE_CONFIG" | base64 -d > "$RUNNER_TEMP/kubeconfig"; export KUBECONFIG="$RUNNER_TEMP/kubeconfig"
+          gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p amex-riskiq-k8s-staging.yaml -D "$RUNNER_TEMP"
+          kubectl apply -f "$RUNNER_TEMP/amex-riskiq-k8s-staging.yaml"
+          for d in $(kubectl -n amex-riskiq-staging get deploy -l app.kubernetes.io/part-of=amex-riskiq -o name); do
+            kubectl -n amex-riskiq-staging rollout status "$d" --timeout=300s
+          done
+      - name: Smoke test every staging service
+        if: steps.deploy.outputs.skipped != 'true'
+        env:
+          DOMAIN: ${{ vars.STAGING_BASE_DOMAIN }}
+          KEY: ${{ secrets.AMEX_SMOKE_KEY }}
+          EXPECT_DEGRADED: ${{ vars.EXPECT_DEGRADED }}
+        run: |
+          set -e
+          for k in $(python3 -c "import json; print(' '.join(s['key'] for s in json.load(open('.github/service-matrix.json'))))"); do
+            DEG=""; case " $EXPECT_DEGRADED " in *" $k "*) DEG="--expect-degraded";; esac
+            python3 scripts/smoke_test.py --service "$k" --url "https://$k.$DOMAIN" --key "$KEY" $DEG
+          done
+
+  production:
+    name: Production (Kubernetes, manual approval)
+    needs: [resolve, staging]
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v7  # default branch: the trusted smoke-test script, not the tag's code
+        with: {persist-credentials: false}
+      - name: Deploy the digest-pinned production bundle from the release
+        id: deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KUBE_CONFIG: ${{ secrets.KUBE_CONFIG_PRODUCTION }}
+          TAG: ${{ needs.resolve.outputs.tag }}
+        run: |
+          if [ -z "$KUBE_CONFIG" ]; then
+            echo "::notice::KUBE_CONFIG_PRODUCTION is not set - production deploy skipped"; echo "skipped=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          echo "$KUBE_CONFIG" | base64 -d > "$RUNNER_TEMP/kubeconfig"; export KUBECONFIG="$RUNNER_TEMP/kubeconfig"
+          gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p amex-riskiq-k8s.yaml -D "$RUNNER_TEMP"
+          kubectl apply -f "$RUNNER_TEMP/amex-riskiq-k8s.yaml"
+          for d in $(kubectl -n amex-riskiq get deploy -l app.kubernetes.io/part-of=amex-riskiq -o name); do
+            kubectl -n amex-riskiq rollout status "$d" --timeout=600s
+          done
+      - name: Smoke test every production service
+        id: smoke
+        if: steps.deploy.outputs.skipped != 'true'
+        env:
+          DOMAIN: ${{ vars.PRODUCTION_BASE_DOMAIN }}
+          KEY: ${{ secrets.AMEX_SMOKE_KEY }}
+          EXPECT_DEGRADED: ${{ vars.EXPECT_DEGRADED }}
+        run: |
+          set -e
+          for k in $(python3 -c "import json; print(' '.join(s['key'] for s in json.load(open('.github/service-matrix.json'))))"); do
+            DEG=""; case " $EXPECT_DEGRADED " in *" $k "*) DEG="--expect-degraded";; esac
+            python3 scripts/smoke_test.py --service "$k" --url "https://$k.$DOMAIN" --key "$KEY" $DEG
+          done
+      - name: Roll back if the smoke test failed
+        if: failure() && steps.deploy.outputs.skipped != 'true'
+        env:
+          KUBE_CONFIG: ${{ secrets.KUBE_CONFIG_PRODUCTION }}
+        run: |
+          echo "$KUBE_CONFIG" | base64 -d > "$RUNNER_TEMP/kubeconfig"; export KUBECONFIG="$RUNNER_TEMP/kubeconfig"
+          for d in $(kubectl -n amex-riskiq get deploy -l app.kubernetes.io/part-of=amex-riskiq -o name); do
+            kubectl -n amex-riskiq rollout undo "$d"
+            kubectl -n amex-riskiq rollout status "$d" --timeout=600s
+          done
+          echo "::error::production smoke test failed - rolled back to the previous version"

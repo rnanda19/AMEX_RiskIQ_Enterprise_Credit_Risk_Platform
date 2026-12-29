@@ -55,6 +55,6 @@
       "tp": 19831
     }
   },
-  "profile_path": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase5_Customer_Business_Intelligence\\12_Problem12_360_Customer_Intelligence\\modeling\\unified_customer_profile.parquet",
+  "profile_path": "<AMEX_PROJECT_ROOT>\\Phase5_Customer_Business_Intelligence\\12_Problem12_360_Customer_Intelligence\\modeling\\unified_customer_profile.parquet",
   "random_seed": 42
 }

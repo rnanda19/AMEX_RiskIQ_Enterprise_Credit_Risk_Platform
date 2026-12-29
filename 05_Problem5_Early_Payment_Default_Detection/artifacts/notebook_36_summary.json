@@ -12,9 +12,9 @@
   ],
   "mean_calibration_gap": 0.002580582342769738,
   "split_half_score_psi": 0.0004464256552751534,
-  "model_path": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase2_Regulatory_Loss_Provisioning\\05_Problem5_Early_Payment_Default_Detection\\deployment\\models\\early_default_xgboost_k3.joblib",
-  "preprocessing_path": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase2_Regulatory_Loss_Provisioning\\05_Problem5_Early_Payment_Default_Detection\\deployment\\models\\preprocessing_artifacts.joblib",
-  "service_py_path": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase2_Regulatory_Loss_Provisioning\\05_Problem5_Early_Payment_Default_Detection\\deployment\\api\\early_default_service.py",
-  "report_path": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase2_Regulatory_Loss_Provisioning\\05_Problem5_Early_Payment_Default_Detection\\deployment\\Early_Default_Validation_Deployment_Report.docx",
+  "model_path": "<AMEX_PROJECT_ROOT>\\Phase2_Regulatory_Loss_Provisioning\\05_Problem5_Early_Payment_Default_Detection\\deployment\\models\\early_default_xgboost_k3.joblib",
+  "preprocessing_path": "<AMEX_PROJECT_ROOT>\\Phase2_Regulatory_Loss_Provisioning\\05_Problem5_Early_Payment_Default_Detection\\deployment\\models\\preprocessing_artifacts.joblib",
+  "service_py_path": "<AMEX_PROJECT_ROOT>\\Phase2_Regulatory_Loss_Provisioning\\05_Problem5_Early_Payment_Default_Detection\\deployment\\api\\early_default_service.py",
+  "report_path": "<AMEX_PROJECT_ROOT>\\Phase2_Regulatory_Loss_Provisioning\\05_Problem5_Early_Payment_Default_Detection\\deployment\\Early_Default_Validation_Deployment_Report.docx",
   "random_seed": 42
 }

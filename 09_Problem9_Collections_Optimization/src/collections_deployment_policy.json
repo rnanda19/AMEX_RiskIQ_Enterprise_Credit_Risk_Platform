@@ -463,7 +463,7 @@
   },
   "cut_low": -2.9301974773406982,
   "cut_high": 1.664510726928711,
-  "model_path": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase4_Operational_Risk_Management\\09_Problem9_Collections_Optimization\\models\\collections_propensity_xgboost.joblib",
+  "model_path": "<AMEX_PROJECT_ROOT>\\Phase4_Operational_Risk_Management\\09_Problem9_Collections_Optimization\\models\\collections_propensity_xgboost.joblib",
   "reported_holdout_roc_auc": 0.8236424083608698,
   "reproduced_holdout_roc_auc": 0.8236424083608698,
   "reproduced_holdout_pr_auc": 0.26548660131219165,

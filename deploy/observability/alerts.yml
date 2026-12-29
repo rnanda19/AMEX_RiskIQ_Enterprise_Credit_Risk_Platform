@@ -1,0 +1,75 @@
+# Alert rules for the 14 AMEX RiskIQ services (evaluated every 15 s). Every rule is per service.
+# Objectives: p95 latency under 50 ms, no server errors, verified artifacts, and an early-warning alert rate near
+# the validated operating point.
+groups:
+  - name: amex-riskiq
+    rules:
+      - alert: ServiceDown
+        expr: up{job="amex-riskiq"} == 0
+        for: 1m
+        labels: {severity: critical}
+        annotations:
+          summary: "{{ $labels.instance }} is not answering"
+          description: "Prometheus could not scrape this AMEX RiskIQ service for 1 minute."
+      - alert: ArtifactsNotLoaded
+        # the API is up but refused or could not open its model/policy (fingerprint mismatch, missing file)
+        expr: max by (service) (amex_artifacts_loaded) == 0
+        for: 5m
+        labels: {severity: critical}
+        annotations:
+          summary: "{{ $labels.service }} is running without its artifacts"
+          description: "Its endpoints answer 503. Check the startup log for 'ARTIFACTS NOT LOADED' (docs/RUNBOOK.md)."
+      - alert: ArtifactIntegrityFailure
+        expr: sum by (service) (increase(amex_artifact_integrity_failures_total[10m])) > 0
+        labels: {severity: critical}
+        annotations:
+          summary: "{{ $labels.service }}: an artifact failed its SHA-256 fingerprint check"
+          description: "Treat as a security incident: the deployed file is not the released one (docs/RUNBOOK.md)."
+      - alert: LatencyAboveSLO
+        expr: |
+          histogram_quantile(0.95, sum by (service, le) (rate(amex_request_seconds_bucket{route!~"/health|/ready|/metrics"}[5m]))) > 0.05
+        for: 10m
+        labels: {severity: warning}
+        annotations:
+          summary: "{{ $labels.service }} p95 latency above 50 ms"
+          description: "p95 latency is {{ $value | humanizeDuration }} over the last 5 minutes (objective 50 ms)."
+      - alert: ServerErrors
+        expr: |
+          sum by (service) (rate(amex_requests_total{status=~"5.."}[5m]))
+            / clamp_min(sum by (service) (rate(amex_requests_total[5m])), 1e-9) > 0.01
+        for: 5m
+        labels: {severity: critical}
+        annotations:
+          summary: "{{ $labels.service }} returns server errors"
+          description: "More than 1% of requests failed with 5xx in the last 5 minutes."
+      - alert: UnauthorisedRequestSpike
+        expr: sum by (service) (rate(amex_unauthorised_total[5m])) > 1
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: "{{ $labels.service }}: more than 1 rejected request per second"
+          description: "Requests without a valid X-API-Key - a misconfigured client or a probing attempt."
+      - alert: ClientRateLimited
+        expr: sum by (service, client) (rate(amex_rate_limited_total[5m])) > 0.5
+        for: 10m
+        labels: {severity: warning}
+        annotations:
+          summary: "{{ $labels.service }}: client {{ $labels.client }} is being rate limited"
+          description: "A client keeps exceeding its per-client limit - a runaway job, a retry storm or abuse."
+      - alert: EarlyWarningAlertRateDrift
+        # validated operating point (Problem 7, src/early_warning_deployment_policy.json): 21,428 of 88,389 holdout
+        # customers alerted = 24.24%. Alert when the live share leaves [12.12%, 48.49%] (half to twice) for 30 min.
+        expr: |
+          (
+            sum(rate(amex_decisions_total{service="p07_early_warning_system",decision="alert"}[30m]))
+              / clamp_min(sum(rate(amex_decisions_total{service="p07_early_warning_system"}[30m])), 1e-9) > 0.4849
+            or
+            sum(rate(amex_decisions_total{service="p07_early_warning_system",decision="alert"}[30m]))
+              / clamp_min(sum(rate(amex_decisions_total{service="p07_early_warning_system"}[30m])), 1e-9) < 0.1212
+          )
+          and sum(rate(amex_decisions_total{service="p07_early_warning_system"}[30m])) > 0.1
+        for: 30m
+        labels: {severity: warning}
+        annotations:
+          summary: "Early-warning alert share {{ $value | humanizePercentage }} - outside half-to-twice the validated 24.24%"
+          description: "Population drift or a broken upstream feed - check the monitoring notebooks before acting on alerts."

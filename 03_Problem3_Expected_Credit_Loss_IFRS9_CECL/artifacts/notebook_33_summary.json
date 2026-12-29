@@ -14,12 +14,12 @@
   "roi_year_1_pct": 42.9,
   "payback_period_months": 8.4,
   "output_files": {
-    "p3_financial_assumptions.json": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase2_Regulatory_Loss_Provisioning\\03_Problem3_Expected_Credit_Loss_IFRS9_CECL\\artifacts\\p3_financial_assumptions.json",
-    "p3_smart_suggestions.csv": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase2_Regulatory_Loss_Provisioning\\03_Problem3_Expected_Credit_Loss_IFRS9_CECL\\04_Financial_Impact_Reporting_Packaging\\p3_smart_suggestions.csv",
-    "ecl_standard_comparison_final_chart.png": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase2_Regulatory_Loss_Provisioning\\03_Problem3_Expected_Credit_Loss_IFRS9_CECL\\04_Financial_Impact_Reporting_Packaging\\ecl_standard_comparison_final_chart.png",
-    "macro_stress_buffer_final_chart.png": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase2_Regulatory_Loss_Provisioning\\03_Problem3_Expected_Credit_Loss_IFRS9_CECL\\04_Financial_Impact_Reporting_Packaging\\macro_stress_buffer_final_chart.png",
-    "ECL_Financial_Impact_Report.docx": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase2_Regulatory_Loss_Provisioning\\03_Problem3_Expected_Credit_Loss_IFRS9_CECL\\04_Financial_Impact_Reporting_Packaging\\ECL_Financial_Impact_Report.docx",
-    "AMEX_Problem3_Financial_Impact_Workbook.xlsx": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase2_Regulatory_Loss_Provisioning\\03_Problem3_Expected_Credit_Loss_IFRS9_CECL\\04_Financial_Impact_Reporting_Packaging\\AMEX_Problem3_Financial_Impact_Workbook.xlsx",
-    "ecl_financial_impact_dashboard.html": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase2_Regulatory_Loss_Provisioning\\03_Problem3_Expected_Credit_Loss_IFRS9_CECL\\04_Financial_Impact_Reporting_Packaging\\ecl_financial_impact_dashboard.html"
+    "p3_financial_assumptions.json": "<AMEX_PROJECT_ROOT>\\Phase2_Regulatory_Loss_Provisioning\\03_Problem3_Expected_Credit_Loss_IFRS9_CECL\\artifacts\\p3_financial_assumptions.json",
+    "p3_smart_suggestions.csv": "<AMEX_PROJECT_ROOT>\\Phase2_Regulatory_Loss_Provisioning\\03_Problem3_Expected_Credit_Loss_IFRS9_CECL\\04_Financial_Impact_Reporting_Packaging\\p3_smart_suggestions.csv",
+    "ecl_standard_comparison_final_chart.png": "<AMEX_PROJECT_ROOT>\\Phase2_Regulatory_Loss_Provisioning\\03_Problem3_Expected_Credit_Loss_IFRS9_CECL\\04_Financial_Impact_Reporting_Packaging\\ecl_standard_comparison_final_chart.png",
+    "macro_stress_buffer_final_chart.png": "<AMEX_PROJECT_ROOT>\\Phase2_Regulatory_Loss_Provisioning\\03_Problem3_Expected_Credit_Loss_IFRS9_CECL\\04_Financial_Impact_Reporting_Packaging\\macro_stress_buffer_final_chart.png",
+    "ECL_Financial_Impact_Report.docx": "<AMEX_PROJECT_ROOT>\\Phase2_Regulatory_Loss_Provisioning\\03_Problem3_Expected_Credit_Loss_IFRS9_CECL\\04_Financial_Impact_Reporting_Packaging\\ECL_Financial_Impact_Report.docx",
+    "AMEX_Problem3_Financial_Impact_Workbook.xlsx": "<AMEX_PROJECT_ROOT>\\Phase2_Regulatory_Loss_Provisioning\\03_Problem3_Expected_Credit_Loss_IFRS9_CECL\\04_Financial_Impact_Reporting_Packaging\\AMEX_Problem3_Financial_Impact_Workbook.xlsx",
+    "ecl_financial_impact_dashboard.html": "<AMEX_PROJECT_ROOT>\\Phase2_Regulatory_Loss_Provisioning\\03_Problem3_Expected_Credit_Loss_IFRS9_CECL\\04_Financial_Impact_Reporting_Packaging\\ecl_financial_impact_dashboard.html"
   }
 }

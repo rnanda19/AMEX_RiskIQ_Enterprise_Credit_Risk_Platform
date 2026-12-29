@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you refer to this platform or its methods, please cite it as below."
+title: "AMEX RiskIQ: an enterprise credit risk platform - 14 problems from probability of default to executive decision support, with secured scoring APIs and MLOps"
+type: software
+authors:
+  - given-names: Nandagopal
+    alias: rnanda19
+version: 1.0.0
+date-released: "2026-12-29"
+license-url: "https://github.com/rnanda19/AMEX_RiskIQ_Enterprise_Credit_Risk_Platform/blob/main/LICENSE"
+repository-code: "https://github.com/rnanda19/AMEX_RiskIQ_Enterprise_Credit_Risk_Platform"
+url: "https://rnanda19.github.io/AMEX_RiskIQ_Enterprise_Credit_Risk_Platform/"
+keywords: [credit risk, probability of default, IFRS9, CECL, early warning, collections, XGBoost, model risk management, MLOps]
+references:
+  - type: data
+    title: "American Express - Default Prediction"
+    authors:
+      - name: "American Express"
+    url: "https://www.kaggle.com/competitions/amex-default-prediction"
+    year: 2022

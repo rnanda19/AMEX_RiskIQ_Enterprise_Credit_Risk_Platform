@@ -37,14 +37,14 @@
     "champion_holdout_auc": 0.9614779100963606
   },
   "reused_from_problem_6": {
-    "model_path": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase3_Behavioral_Intelligence\\06_Problem6_Dynamic_Behavioral_Credit_Scoring\\deployment\\models\\dynamic_behavioral_xgboost_w3.joblib",
-    "preprocessing_path": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase3_Behavioral_Intelligence\\06_Problem6_Dynamic_Behavioral_Credit_Scoring\\deployment\\models\\preprocessing_artifacts.joblib",
+    "model_path": "<AMEX_PROJECT_ROOT>\\Phase3_Behavioral_Intelligence\\06_Problem6_Dynamic_Behavioral_Credit_Scoring\\deployment\\models\\dynamic_behavioral_xgboost_w3.joblib",
+    "preprocessing_path": "<AMEX_PROJECT_ROOT>\\Phase3_Behavioral_Intelligence\\06_Problem6_Dynamic_Behavioral_Credit_Scoring\\deployment\\models\\preprocessing_artifacts.joblib",
     "winning_w": 3,
     "recommended_for_production": true
   },
   "reused_from_problem_9": {
-    "model_path": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase4_Operational_Risk_Management\\09_Problem9_Collections_Optimization\\models\\collections_propensity_xgboost.joblib",
-    "deployment_policy_path": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase4_Operational_Risk_Management\\09_Problem9_Collections_Optimization\\docs\\collections_deployment_policy.json",
+    "model_path": "<AMEX_PROJECT_ROOT>\\Phase4_Operational_Risk_Management\\09_Problem9_Collections_Optimization\\models\\collections_propensity_xgboost.joblib",
+    "deployment_policy_path": "<AMEX_PROJECT_ROOT>\\Phase4_Operational_Risk_Management\\09_Problem9_Collections_Optimization\\docs\\collections_deployment_policy.json",
     "collections_eligible_states": [
       "Moderate Severity",
       "Severe"
@@ -57,8 +57,8 @@
     "recommended_for_production": true
   },
   "reused_from_problem_10": {
-    "worklist_path": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase4_Operational_Risk_Management\\10_Problem10_Credit_Line_Management\\modeling\\credit_line_worklist.parquet",
-    "deployment_policy_path": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase4_Operational_Risk_Management\\10_Problem10_Credit_Line_Management\\docs\\credit_line_deployment_policy.json",
+    "worklist_path": "<AMEX_PROJECT_ROOT>\\Phase4_Operational_Risk_Management\\10_Problem10_Credit_Line_Management\\modeling\\credit_line_worklist.parquet",
+    "deployment_policy_path": "<AMEX_PROJECT_ROOT>\\Phase4_Operational_Risk_Management\\10_Problem10_Credit_Line_Management\\docs\\credit_line_deployment_policy.json",
     "risk_level_names": [
       "Low Risk",
       "Medium Risk",

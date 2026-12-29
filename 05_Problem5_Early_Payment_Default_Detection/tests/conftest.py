@@ -6,6 +6,9 @@ from pathlib import Path
 import joblib
 import pytest
 
+# the service imports its vendored riskiq_gateway.py from its own folder
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
 REPO_ROOT = Path(__file__).resolve().parents[1]
 MODELS_DIR = REPO_ROOT / "models"
 SERVICE_PATH = REPO_ROOT / "src" / "early_default_service.py"

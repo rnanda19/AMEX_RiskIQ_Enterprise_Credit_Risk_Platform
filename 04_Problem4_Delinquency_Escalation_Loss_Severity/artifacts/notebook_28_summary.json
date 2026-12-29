@@ -15,9 +15,9 @@
   "self_test_boundary_ties": 0,
   "self_test_boundary_tie_rate": 0.0,
   "output_files": {
-    "severity_scoring_bundle.json": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase2_Regulatory_Loss_Provisioning\\04_Problem4_Delinquency_Escalation_Loss_Severity\\03_Validation_Deployment\\severity_scoring_bundle.json",
-    "severity_scorer.py": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase2_Regulatory_Loss_Provisioning\\04_Problem4_Delinquency_Escalation_Loss_Severity\\03_Validation_Deployment\\severity_scorer.py",
-    "p4_deployment_readiness_checklist.csv": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase2_Regulatory_Loss_Provisioning\\04_Problem4_Delinquency_Escalation_Loss_Severity\\03_Validation_Deployment\\p4_deployment_readiness_checklist.csv",
-    "tier_default_rate_ci_chart.png": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase2_Regulatory_Loss_Provisioning\\04_Problem4_Delinquency_Escalation_Loss_Severity\\03_Validation_Deployment\\tier_default_rate_ci_chart.png"
+    "severity_scoring_bundle.json": "<AMEX_PROJECT_ROOT>\\Phase2_Regulatory_Loss_Provisioning\\04_Problem4_Delinquency_Escalation_Loss_Severity\\03_Validation_Deployment\\severity_scoring_bundle.json",
+    "severity_scorer.py": "<AMEX_PROJECT_ROOT>\\Phase2_Regulatory_Loss_Provisioning\\04_Problem4_Delinquency_Escalation_Loss_Severity\\03_Validation_Deployment\\severity_scorer.py",
+    "p4_deployment_readiness_checklist.csv": "<AMEX_PROJECT_ROOT>\\Phase2_Regulatory_Loss_Provisioning\\04_Problem4_Delinquency_Escalation_Loss_Severity\\03_Validation_Deployment\\p4_deployment_readiness_checklist.csv",
+    "tier_default_rate_ci_chart.png": "<AMEX_PROJECT_ROOT>\\Phase2_Regulatory_Loss_Provisioning\\04_Problem4_Delinquency_Escalation_Loss_Severity\\03_Validation_Deployment\\tier_default_rate_ci_chart.png"
   }
 }

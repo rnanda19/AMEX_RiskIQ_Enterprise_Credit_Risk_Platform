@@ -8,7 +8,7 @@ Dates below are real commit dates from this repository's git history, not estima
   service source) to the GitHub repository for the first time -- previously only on the author's
   own machine.
 - **Real bug found and fixed:** `collections_scoring_service.py`'s `POLICY_PATH`/`MODEL_PATH`
-  defaults hardcoded the author's real local Windows path (`C:\Users\rnand\...`) -- a privacy
+  defaults hardcoded the author's real local Windows path (`C:\Users\<user>\...`) -- a privacy
   leak, since this file is published publicly. Same bug class already found and fixed for
   Problems 5-8's services; fixed here to default to the real policy JSON and trained model now
   shipped alongside it in `src/`. `.env.example` had the same leak in its example values --

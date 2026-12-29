@@ -39,6 +39,31 @@ demonstrable. This document is that discipline, written down.
 ## Before committing
 
 ```bash
+make install        # dev/CI dependencies + shared/ in editable mode
+make check          # exactly what CI runs on Python code:
+                    #   black / isort / flake8 (max line 120) / mypy
+                    #   every test suite (platform tests, shared/, each Problem's tests/) on the real models
+                    #   notebook syntax, generated-file checks (Dockerfiles, compose, k8s, site, README block,
+                    #   vendored gateway copies, artifact fingerprints, architecture diagram), local-path scan
+pre-commit install  # optional: the fast subset of the above on every commit
+```
+
+Generated files - never edit them by hand, edit the source and regenerate:
+
+| Source | Regenerate with | Produces |
+|---|---|---|
+| `scripts/platform_services.py` | `python scripts/gen_platform.py` | 14 Dockerfiles, `docker-compose.yml`, Kubernetes base/overlays, Prometheus targets, `loadtest/payloads.json` |
+| `shared/riskiq_gateway.py` | `python scripts/sync_gateway.py` | the vendored copy beside each service |
+| saved results JSON | `python scripts/build_site.py` | website pages and the README results block |
+| a reviewed model or policy | `python scripts/fingerprint_artifacts.py` | its `.sha256` fingerprint |
+| `scripts/build_architecture.py` | `python scripts/build_architecture.py --png` | architecture SVG/PNG and the banner |
+
+CI history before the 2026-12-29 upgrade (pyflakes/bandit/black gates, the Python-compatibility check) is kept
+below as a historical record.
+
+## Historical record (2026-09-09)
+
+```bash
 pip install -r requirements-dev.txt pyflakes black bandit
 python -m pytest shared/tests ProblemN_.../tests -v
 python scripts/check_notebook_syntax.py .

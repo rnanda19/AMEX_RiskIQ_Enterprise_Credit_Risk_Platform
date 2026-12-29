@@ -57,8 +57,8 @@
     "lgd_assumption": 0.45
   },
   "reused_from_problem_12": {
-    "profile_path": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase5_Customer_Business_Intelligence\\12_Problem12_360_Customer_Intelligence\\modeling\\unified_customer_profile.parquet",
-    "deployment_policy_path": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase5_Customer_Business_Intelligence\\12_Problem12_360_Customer_Intelligence\\docs\\customer_intelligence_deployment_policy.json",
+    "profile_path": "<AMEX_PROJECT_ROOT>\\Phase5_Customer_Business_Intelligence\\12_Problem12_360_Customer_Intelligence\\modeling\\unified_customer_profile.parquet",
+    "deployment_policy_path": "<AMEX_PROJECT_ROOT>\\Phase5_Customer_Business_Intelligence\\12_Problem12_360_Customer_Intelligence\\docs\\customer_intelligence_deployment_policy.json",
     "unified_risk_grade_names": [
       "Low Risk",
       "Medium Risk",

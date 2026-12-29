@@ -1,0 +1,12 @@
+# Build contexts are per service (each problem's src/ or problem folder); keep notebooks, data and caches out
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+**/.ipynb_checkpoints
+**/notebooks
+**/data
+**/reports
+**/tests
+**/.env
+**/.env.*
+!**/.env.example

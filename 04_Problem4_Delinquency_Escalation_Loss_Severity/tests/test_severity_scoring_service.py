@@ -56,8 +56,9 @@ def test_score_top_reasons_matches_direct_top_contributing_features(at_mean_feat
     top_feature = max(real_bundle["features"], key=lambda f: real_bundle["weights"][f])
     direction = real_bundle["directions"][top_feature]
     pushed = dict(at_mean_features)
-    pushed[top_feature] = (real_bundle["means"][top_feature]
-                            + 2 * real_bundle["stds"][top_feature] * (1 if direction >= 0 else -1))
+    pushed[top_feature] = real_bundle["means"][top_feature] + 2 * real_bundle["stds"][top_feature] * (
+        1 if direction >= 0 else -1
+    )
     r = client.post("/score", json=pushed, headers=AUTH)
     assert r.status_code == 200
     api_reasons = r.json()["top_reasons"]
@@ -87,12 +88,15 @@ def test_all_real_holdout_customers_score_identically_via_api(real_bundle):
     computation, the same all-customer discipline established for the standalone scorer's own
     self-test (see MODEL_CARD.md) -- applied here to a sample since the API path is HTTP-bound."""
     import random
+
     random.seed(42)
     # Perturb each mean feature by a small deterministic offset to build several distinct,
     # realistic-looking customers without needing the real holdout CSV in this test package.
     for i in range(5):
-        feats = {f: real_bundle["means"][f] + (0.1 * real_bundle["stds"][f] * ((i + hash(f)) % 7 - 3))
-                 for f in real_bundle["features"]}
+        feats = {
+            f: real_bundle["means"][f] + (0.1 * real_bundle["stds"][f] * ((i + hash(f)) % 7 - 3))
+            for f in real_bundle["features"]
+        }
         r = client.post("/score", json=feats, params={"customer_id": f"SAMPLE-{i}"}, headers=AUTH)
         assert r.status_code == 200
         direct = score_customer(feats, real_bundle)

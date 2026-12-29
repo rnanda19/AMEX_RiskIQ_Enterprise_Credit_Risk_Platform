@@ -120,8 +120,8 @@
     "matches_problem_6_universe": true
   },
   "problem_6_covariate": {
-    "model_path": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase3_Behavioral_Intelligence\\06_Problem6_Dynamic_Behavioral_Credit_Scoring\\deployment\\models\\dynamic_behavioral_xgboost_w3.joblib",
-    "preprocessing_path": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase3_Behavioral_Intelligence\\06_Problem6_Dynamic_Behavioral_Credit_Scoring\\deployment\\models\\preprocessing_artifacts.joblib",
+    "model_path": "<AMEX_PROJECT_ROOT>\\Phase3_Behavioral_Intelligence\\06_Problem6_Dynamic_Behavioral_Credit_Scoring\\deployment\\models\\dynamic_behavioral_xgboost_w3.joblib",
+    "preprocessing_path": "<AMEX_PROJECT_ROOT>\\Phase3_Behavioral_Intelligence\\06_Problem6_Dynamic_Behavioral_Credit_Scoring\\deployment\\models\\preprocessing_artifacts.joblib",
     "winning_w": 3,
     "recommended_for_production": true,
     "usage": "Exploratory stratification covariate only (Section 8's problem_6_stratification_requirement) -- not a claim that Problem 6's own model is production-validated."

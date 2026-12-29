@@ -13,6 +13,7 @@ The real per-customer parquet files this fixture stands in for (~29-38MB each)
 are deliberately excluded from this public repo -- see each problem's own
 data/README.md.
 """
+
 import argparse
 from pathlib import Path
 

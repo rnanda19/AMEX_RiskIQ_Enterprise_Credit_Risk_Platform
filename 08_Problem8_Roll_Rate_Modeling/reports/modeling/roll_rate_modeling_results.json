@@ -468,10 +468,10 @@
     "significant_at_5pct": true
   },
   "chart_paths": {
-    "transition_matrix_heatmap": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase3_Behavioral_Intelligence\\08_Problem8_Roll_Rate_Modeling\\modeling\\charts\\notebook_47_transition_matrix_heatmap.png",
-    "default_rate_by_state": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase3_Behavioral_Intelligence\\08_Problem8_Roll_Rate_Modeling\\modeling\\charts\\notebook_47_default_rate_by_state.png",
-    "escalation_validity": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase3_Behavioral_Intelligence\\08_Problem8_Roll_Rate_Modeling\\modeling\\charts\\notebook_47_escalation_validity.png",
-    "problem6_stratification": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase3_Behavioral_Intelligence\\08_Problem8_Roll_Rate_Modeling\\modeling\\charts\\notebook_47_problem6_stratification.png"
+    "transition_matrix_heatmap": "<AMEX_PROJECT_ROOT>\\Phase3_Behavioral_Intelligence\\08_Problem8_Roll_Rate_Modeling\\modeling\\charts\\notebook_47_transition_matrix_heatmap.png",
+    "default_rate_by_state": "<AMEX_PROJECT_ROOT>\\Phase3_Behavioral_Intelligence\\08_Problem8_Roll_Rate_Modeling\\modeling\\charts\\notebook_47_default_rate_by_state.png",
+    "escalation_validity": "<AMEX_PROJECT_ROOT>\\Phase3_Behavioral_Intelligence\\08_Problem8_Roll_Rate_Modeling\\modeling\\charts\\notebook_47_escalation_validity.png",
+    "problem6_stratification": "<AMEX_PROJECT_ROOT>\\Phase3_Behavioral_Intelligence\\08_Problem8_Roll_Rate_Modeling\\modeling\\charts\\notebook_47_problem6_stratification.png"
   },
   "random_seed": 42
 }

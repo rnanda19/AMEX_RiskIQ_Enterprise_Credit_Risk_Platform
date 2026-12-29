@@ -1,5 +1,7 @@
 # Load / Performance Testing (Platform-Wide)
 
+> **Update 2026-12-29:** CI now load-tests every running service container with k6 (`loadtest/score_load.js`, p95 < 50 ms, < 1% errors). The text below is the historical record of the earlier load-testing work.
+
 Updated 2026-09-09 with real, executed results (this replaces the earlier
 plan-only version of this document -- nothing below is a projection).
 

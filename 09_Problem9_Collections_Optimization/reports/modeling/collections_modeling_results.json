@@ -31,7 +31,7 @@
   },
   "median_propensity_holdout": 0.03366449102759361,
   "median_severity_score_holdout": 1.6147152185440063,
-  "model_path": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase4_Operational_Risk_Management\\09_Problem9_Collections_Optimization\\models\\collections_propensity_xgboost.joblib",
+  "model_path": "<AMEX_PROJECT_ROOT>\\Phase4_Operational_Risk_Management\\09_Problem9_Collections_Optimization\\models\\collections_propensity_xgboost.joblib",
   "train_seconds": 84.71937394142151,
   "warp_thread_count": 15,
   "random_seed": 42

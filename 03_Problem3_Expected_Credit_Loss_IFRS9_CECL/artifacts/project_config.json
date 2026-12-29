@@ -1,10 +1,10 @@
 {
   "project_name": "AMEX Enterprise Credit Risk Platform",
   "config_generated_at_utc": "2026-08-24T12:21:31.639586+00:00",
-  "project_root": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform",
-  "data_root": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\Raw Data From Kaggle",
-  "problem_root": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase2_Regulatory_Loss_Provisioning\\03_Problem3_Expected_Credit_Loss_IFRS9_CECL",
-  "artifacts_dir": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase2_Regulatory_Loss_Provisioning\\03_Problem3_Expected_Credit_Loss_IFRS9_CECL\\artifacts",
+  "project_root": "<AMEX_PROJECT_ROOT>",
+  "data_root": "<AMEX_DATA_ROOT>",
+  "problem_root": "<AMEX_PROJECT_ROOT>\\Phase2_Regulatory_Loss_Provisioning\\03_Problem3_Expected_Credit_Loss_IFRS9_CECL",
+  "artifacts_dir": "<AMEX_PROJECT_ROOT>\\Phase2_Regulatory_Loss_Provisioning\\03_Problem3_Expected_Credit_Loss_IFRS9_CECL\\artifacts",
   "random_seed": 42,
   "hardware": {
     "platform": "Windows-11-10.0.26200-SP0",
@@ -25,9 +25,9 @@
   },
   "warp_thread_count": 15,
   "pillar_dirs": {
-    "p3_policy": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase2_Regulatory_Loss_Provisioning\\03_Problem3_Expected_Credit_Loss_IFRS9_CECL\\01_ECL_Policy",
-    "p3_modeling": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase2_Regulatory_Loss_Provisioning\\03_Problem3_Expected_Credit_Loss_IFRS9_CECL\\02_ECL_Modeling",
-    "p3_validation_deployment": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase2_Regulatory_Loss_Provisioning\\03_Problem3_Expected_Credit_Loss_IFRS9_CECL\\03_Validation_Deployment",
-    "p3_reporting_packaging": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase2_Regulatory_Loss_Provisioning\\03_Problem3_Expected_Credit_Loss_IFRS9_CECL\\04_Financial_Impact_Reporting_Packaging"
+    "p3_policy": "<AMEX_PROJECT_ROOT>\\Phase2_Regulatory_Loss_Provisioning\\03_Problem3_Expected_Credit_Loss_IFRS9_CECL\\01_ECL_Policy",
+    "p3_modeling": "<AMEX_PROJECT_ROOT>\\Phase2_Regulatory_Loss_Provisioning\\03_Problem3_Expected_Credit_Loss_IFRS9_CECL\\02_ECL_Modeling",
+    "p3_validation_deployment": "<AMEX_PROJECT_ROOT>\\Phase2_Regulatory_Loss_Provisioning\\03_Problem3_Expected_Credit_Loss_IFRS9_CECL\\03_Validation_Deployment",
+    "p3_reporting_packaging": "<AMEX_PROJECT_ROOT>\\Phase2_Regulatory_Loss_Provisioning\\03_Problem3_Expected_Credit_Loss_IFRS9_CECL\\04_Financial_Impact_Reporting_Packaging"
   }
 }

@@ -7,7 +7,10 @@ from fastapi.testclient import TestClient
 os.environ["API_KEY"] = "pytest-only-test-key"
 
 from credit_line_scoring_service import (  # noqa: E402
-    app, _assign_risk_level, _assign_trend, ACTION_MAP,
+    ACTION_MAP,
+    _assign_risk_level,
+    _assign_trend,
+    app,
 )
 
 client = TestClient(app)
@@ -53,9 +56,7 @@ def test_recommend_at_real_low_risk_boundary_matches_direct_computation(real_pol
     """A dynamic_pd exactly at the real risk_level_cut_low should classify as the lowest real
     risk level -- matches calling _assign_risk_level() directly."""
     dynamic_pd = real_policy["risk_level_cut_low"]
-    resp = client.post(
-        "/recommend", json={"dynamic_pd": dynamic_pd, "dynamic_pd_early": dynamic_pd}, headers=AUTH
-    )
+    resp = client.post("/recommend", json={"dynamic_pd": dynamic_pd, "dynamic_pd_early": dynamic_pd}, headers=AUTH)
     assert resp.status_code == 200
     body = resp.json()
     assert body["risk_level"] == _assign_risk_level(dynamic_pd)
@@ -76,9 +77,7 @@ def test_recommend_risk_level_matches_real_cuts_at_stable_trend(real_policy):
         min(1.0, real_policy["risk_level_cut_high"] + 0.05),
     ]
     for ri, pd_val in enumerate(candidates):
-        resp = client.post(
-            "/recommend", json={"dynamic_pd": pd_val, "dynamic_pd_early": pd_val}, headers=AUTH
-        )
+        resp = client.post("/recommend", json={"dynamic_pd": pd_val, "dynamic_pd_early": pd_val}, headers=AUTH)
         assert resp.status_code == 200
         body = resp.json()
         assert body["risk_level"] == risk_level_names[ri]
@@ -113,9 +112,7 @@ def test_recommend_trend_matches_real_cuts_at_a_safe_mid_range_risk_level(real_p
 
 def test_recommend_response_reasoning_cites_the_real_cuts(real_policy):
     dynamic_pd = real_policy["risk_level_cut_low"]
-    resp = client.post(
-        "/recommend", json={"dynamic_pd": dynamic_pd, "dynamic_pd_early": dynamic_pd}, headers=AUTH
-    )
+    resp = client.post("/recommend", json={"dynamic_pd": dynamic_pd, "dynamic_pd_early": dynamic_pd}, headers=AUTH)
     body = resp.json()
     assert len(body["reasoning"]) == 3
     assert body["risk_level"] in body["reasoning"][0]

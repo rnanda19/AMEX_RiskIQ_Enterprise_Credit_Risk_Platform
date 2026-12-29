@@ -1,0 +1,11 @@
+[flake8]
+max-line-length = 120
+extend-ignore = E203, W503, E731
+exclude = .git, __pycache__, .ipynb_checkpoints, data, notebooks, .venv, venv, build
+per-file-ignores =
+    # the HTML/CSS page template keeps long lines intact
+    scripts/build_site.py: E501
+    # the generated Kubernetes YAML templates keep long lines intact
+    scripts/gen_platform.py: E501
+    # the SVG templates keep long lines intact
+    scripts/build_architecture.py: E501

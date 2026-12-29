@@ -1,10 +1,10 @@
 {
   "project_name": "AMEX Enterprise Credit Risk Platform",
   "config_generated_at_utc": "2026-08-24T09:07:30.759119+00:00",
-  "project_root": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform",
-  "data_root": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\Raw Data From Kaggle",
-  "problem_root": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase2_Regulatory_Loss_Provisioning\\04_Problem4_Delinquency_Escalation_Loss_Severity",
-  "artifacts_dir": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase2_Regulatory_Loss_Provisioning\\04_Problem4_Delinquency_Escalation_Loss_Severity\\artifacts",
+  "project_root": "<AMEX_PROJECT_ROOT>",
+  "data_root": "<AMEX_DATA_ROOT>",
+  "problem_root": "<AMEX_PROJECT_ROOT>\\Phase2_Regulatory_Loss_Provisioning\\04_Problem4_Delinquency_Escalation_Loss_Severity",
+  "artifacts_dir": "<AMEX_PROJECT_ROOT>\\Phase2_Regulatory_Loss_Provisioning\\04_Problem4_Delinquency_Escalation_Loss_Severity\\artifacts",
   "random_seed": 42,
   "hardware": {
     "platform": "Windows-11-10.0.26200-SP0",
@@ -25,9 +25,9 @@
   },
   "warp_thread_count": 15,
   "pillar_dirs": {
-    "p4_policy": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase2_Regulatory_Loss_Provisioning\\04_Problem4_Delinquency_Escalation_Loss_Severity\\01_LGD_Policy",
-    "p4_modeling": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase2_Regulatory_Loss_Provisioning\\04_Problem4_Delinquency_Escalation_Loss_Severity\\02_LGD_Modeling",
-    "p4_validation_deployment": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase2_Regulatory_Loss_Provisioning\\04_Problem4_Delinquency_Escalation_Loss_Severity\\03_Validation_Deployment",
-    "p4_reporting_packaging": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase2_Regulatory_Loss_Provisioning\\04_Problem4_Delinquency_Escalation_Loss_Severity\\04_Financial_Impact_Reporting_Packaging"
+    "p4_policy": "<AMEX_PROJECT_ROOT>\\Phase2_Regulatory_Loss_Provisioning\\04_Problem4_Delinquency_Escalation_Loss_Severity\\01_LGD_Policy",
+    "p4_modeling": "<AMEX_PROJECT_ROOT>\\Phase2_Regulatory_Loss_Provisioning\\04_Problem4_Delinquency_Escalation_Loss_Severity\\02_LGD_Modeling",
+    "p4_validation_deployment": "<AMEX_PROJECT_ROOT>\\Phase2_Regulatory_Loss_Provisioning\\04_Problem4_Delinquency_Escalation_Loss_Severity\\03_Validation_Deployment",
+    "p4_reporting_packaging": "<AMEX_PROJECT_ROOT>\\Phase2_Regulatory_Loss_Provisioning\\04_Problem4_Delinquency_Escalation_Loss_Severity\\04_Financial_Impact_Reporting_Packaging"
   }
 }

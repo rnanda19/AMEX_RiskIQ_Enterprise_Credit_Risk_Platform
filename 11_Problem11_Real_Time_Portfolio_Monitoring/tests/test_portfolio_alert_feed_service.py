@@ -25,8 +25,8 @@ def _month(month: str, means=None):
         "month": month,
         "n_statements": 10_000,
         "n_unique_customers": 8_000,
-        "column_means": means or {"P_2": 0.5, "B_1": 1.0, "B_11": 0.2, "D_39": 0.1,
-                                   "B_4": 0.3, "S_3": 0.4, "R_1": 0.1, "B_5": 0.2},
+        "column_means": means
+        or {"P_2": 0.5, "B_1": 1.0, "B_11": 0.2, "D_39": 0.1, "B_4": 0.3, "S_3": 0.4, "R_1": 0.1, "B_5": 0.2},
     }
 
 

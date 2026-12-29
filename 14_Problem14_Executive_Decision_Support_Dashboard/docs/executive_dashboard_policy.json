@@ -332,10 +332,10 @@
     }
   },
   "problem_artifacts_fallback_dirs": {
-    "1": "C:/Users/rnand/Downloads/amex-default-prediction/AMEX_Enterprise_Credit_Risk_Platform/Phase1_Foundation/Problem1_Credit_Scoring_PD_Prediction/artifacts",
-    "2": "C:/Users/rnand/Downloads/amex-default-prediction/AMEX_Enterprise_Credit_Risk_Platform/Phase1_Foundation/Problem2_Risk_Tier_Classification/artifacts",
-    "3": "C:/Users/rnand/Downloads/amex-default-prediction/AMEX_Enterprise_Credit_Risk_Platform/Phase2_Regulatory_Loss_Provisioning/Problem3_Expected_Credit_Loss_IFRS9_CECL/artifacts",
-    "4": "C:/Users/rnand/Downloads/amex-default-prediction/AMEX_Enterprise_Credit_Risk_Platform/Phase2_Regulatory_Loss_Provisioning/Problem4_Delinquency_Escalation_Loss_Severity/artifacts"
+    "1": "<AMEX_PROJECT_ROOT>/Phase1_Foundation/Problem1_Credit_Scoring_PD_Prediction/artifacts",
+    "2": "<AMEX_PROJECT_ROOT>/Phase1_Foundation/Problem2_Risk_Tier_Classification/artifacts",
+    "3": "<AMEX_PROJECT_ROOT>/Phase2_Regulatory_Loss_Provisioning/Problem3_Expected_Credit_Loss_IFRS9_CECL/artifacts",
+    "4": "<AMEX_PROJECT_ROOT>/Phase2_Regulatory_Loss_Provisioning/Problem4_Delinquency_Escalation_Loss_Severity/artifacts"
   },
   "kpi_targets": {
     "aggregation_completeness": {

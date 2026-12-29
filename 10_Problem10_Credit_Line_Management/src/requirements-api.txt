@@ -1,4 +1,6 @@
-fastapi>=0.110
-uvicorn>=0.29
-pydantic>=2.0
-slowapi==0.1.10
+# Runtime dependencies of the Credit Line Management API image (Problem 10), pinned; updated 2026-12-29.
+# slowapi was removed: rate limiting, API keys and metrics now come from riskiq_gateway.py.
+fastapi==0.141.1
+uvicorn==0.52.1
+pydantic==2.13.4
+prometheus-client==0.26.0

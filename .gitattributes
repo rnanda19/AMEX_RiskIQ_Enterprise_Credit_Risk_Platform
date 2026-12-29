@@ -1,0 +1,13 @@
+* text=auto eol=lf
+# Fingerprinted artifacts must stay byte-identical on every checkout (Windows included): never convert line endings
+*.json -text
+*.sha256 -text
+*.joblib binary
+*.parquet binary
+*.ipynb linguist-language=Jupyter\ Notebook
+*.html linguist-generated=true
+*.docx binary
+*.xlsx binary
+*.pptx binary
+*.pdf binary
+*.png binary
