@@ -67,10 +67,18 @@ def test_cecl_always_uses_lifetime_pd_and_stage23_discount_regardless_of_ifrs9_s
     assert stage1["ifrs9_stage"] == 1
     assert stage3["ifrs9_stage"] == 3
     lgd_low, lgd_severe = real_bundle["lgd_by_tier"]["Low Severity"], real_bundle["lgd_by_tier"]["Severe"]
-    expected_cecl_stage1 = (stage1["pd_lifetime_macro_adj"] * lgd_low
-                             * real_bundle["ead_per_account_usd"] * real_bundle["discount_factor_stage23"])
-    expected_cecl_stage3 = (stage3["pd_lifetime_macro_adj"] * lgd_severe
-                             * real_bundle["ead_per_account_usd"] * real_bundle["discount_factor_stage23"])
+    expected_cecl_stage1 = (
+        stage1["pd_lifetime_macro_adj"]
+        * lgd_low
+        * real_bundle["ead_per_account_usd"]
+        * real_bundle["discount_factor_stage23"]
+    )
+    expected_cecl_stage3 = (
+        stage3["pd_lifetime_macro_adj"]
+        * lgd_severe
+        * real_bundle["ead_per_account_usd"]
+        * real_bundle["discount_factor_stage23"]
+    )
     assert stage1["ecl_cecl_usd"] == expected_cecl_stage1
     assert stage3["ecl_cecl_usd"] == expected_cecl_stage3
 

@@ -1,62 +1,35 @@
 # AMEX Enterprise Credit Risk Platform -- Delinquency Escalation Severity Scoring API.
 # Wraps severity_scorer.score_customer() (Notebook 27's real, frozen weighted-sum severity
 # model -- 243 real D_* engineered features) as a deployable FastAPI service, mirroring
-# Problem 5's early_default_service.py pattern. API_KEY (see .env.example) gates every
-# endpoint below except /health.
+# Problem 5's early_default_service.py pattern.
+# Hardened 2026-12-29: security and operations (named API keys, rate limit, SHA-256 artifact fingerprints,
+# /ready, /metrics, JSON logs) come from riskiq_gateway.py, the platform-wide gateway vendored beside this file.
 # Run with:
 #     uvicorn severity_scoring_service:app --host 0.0.0.0 --port 8004
 import logging
 import os
-import secrets
 from pathlib import Path
 from typing import List, Optional
 
-from fastapi import Depends, FastAPI, HTTPException, Request, Security
-from slowapi import Limiter, _rate_limit_exceeded_handler
-from slowapi.errors import RateLimitExceeded
-from slowapi.util import get_remote_address
-from fastapi.security import APIKeyHeader
+import riskiq_gateway as gw
+from fastapi import FastAPI, HTTPException, Request
 from pydantic import BaseModel, create_model
+from severity_scorer import score_customer, top_contributing_features
 
-from severity_scorer import load_bundle, score_customer, top_contributing_features
+GATE = gw.Gateway("p04_loss_severity", version="1.0.0")
 
 # Self-contained default: the bundle ships alongside this file. Override with
 # AMEX_SEVERITY_BUNDLE_PATH to point elsewhere.
 BUNDLE_PATH = Path(
     os.environ.get("AMEX_SEVERITY_BUNDLE_PATH", str(Path(__file__).parent / "severity_scoring_bundle.json"))
 )
-bundle = load_bundle(BUNDLE_PATH)
-
-# ---------------------------------------------------------------------------
-# Authentication -- real, enforced on every endpoint below except /health.
-# Duplicated verbatim across all 8 platform services (not imported from
-# shared/) so each service stays self-contained for its own Docker build
-# context, matching the self-contained-policy-copy pattern already used
-# elsewhere in this repo. Set API_KEY in your environment before deploying
-# anywhere reachable by anyone but you -- the fallback below is published
-# publicly in this file and must never be treated as a real secret.
-# ---------------------------------------------------------------------------
-_auth_logger = logging.getLogger(__name__ + ".auth")
-_DEV_DEFAULT_API_KEY = "dev-only-CHANGE-ME-before-deploying"
-_api_key_header = APIKeyHeader(name="X-API-Key", auto_error=False)
-
-
-def _configured_api_key() -> str:
-    key = os.environ.get("API_KEY")
-    if not key:
-        _auth_logger.warning(
-            "API_KEY is not set -- falling back to the published dev-only default. Set API_KEY "
-            "before deploying this service anywhere reachable by anyone but you."
-        )
-        return _DEV_DEFAULT_API_KEY
-    return key
-
-
-def require_api_key(presented: str = Security(_api_key_header)) -> str:
-    expected = _configured_api_key()
-    if not presented or not secrets.compare_digest(presented, expected):
-        raise HTTPException(status_code=401, detail="Missing or invalid X-API-Key header.")
-    return presented
+bundle: dict = {"features": [], "tier_order": []}
+try:
+    bundle = GATE.verified(BUNDLE_PATH, "json")
+    _ = bundle["features"], bundle["tier_order"]
+    GATE.mark_loaded()
+except Exception as _exc:  # noqa: BLE001 - start degraded (/ready 503) instead of crashing
+    GATE.load_failed(_exc)
 
 
 # One optional float field per real feature the model was fit on -- a missing field is treated
@@ -87,22 +60,19 @@ app = FastAPI(
     version="1.0.0",
 )
 
-# Rate limiting -- real, enforced (60 requests/minute per client IP on this service's
-# scoring/lookup endpoint; /health and the *-info endpoints are left unlimited since
-# they're liveness/metadata reads, not scoring load).
-limiter = Limiter(key_func=get_remote_address)
-app.state.limiter = limiter
-app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
+GATE.install(app)
 
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "tier_order": bundle["tier_order"], "n_features": len(bundle["features"])}
+    return GATE.health(tier_order=bundle["tier_order"], n_features=len(bundle["features"]))
 
 
-@app.get("/model-info", dependencies=[Depends(require_api_key)])
+@app.get("/model-info")
 def model_info():
+    GATE.require_ready()
     return {
+        **GATE.security_info(),
         "tier_order": bundle["tier_order"],
         "lgd_by_tier": bundle["lgd_by_tier"],
         "cut_low": bundle["cut_low"],
@@ -112,13 +82,15 @@ def model_info():
     }
 
 
-@app.post("/score", response_model=SeverityResponse, dependencies=[Depends(require_api_key)])
-@limiter.limit("60/minute")
+@app.post("/score", response_model=SeverityResponse)
 def score(request: Request, features: CustomerFeatures, customer_id: Optional[str] = None):
+    GATE.require_ready()
     feature_dict = features.model_dump() if hasattr(features, "model_dump") else features.dict()
     try:
         result = score_customer(feature_dict, bundle)
         reasons = top_contributing_features(feature_dict, bundle)
-    except Exception as exc:
-        raise HTTPException(status_code=500, detail="Severity scoring failed: " + str(exc))
+    except Exception as exc:  # noqa: BLE001
+        gw.log(logging.ERROR, "severity scoring failed", GATE.service, error=type(exc).__name__)
+        raise HTTPException(status_code=500, detail="Severity scoring failed") from exc
+    GATE.decision(result["severity_tier"])
     return SeverityResponse(customer_id=customer_id, top_reasons=reasons, **result)

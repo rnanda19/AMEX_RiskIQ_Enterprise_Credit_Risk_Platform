@@ -2,7 +2,7 @@ name: Secrets Management (Vault Dev-Mode) Verification
 
 # Real, CI-verified proof-of-concept for SECRETS_MANAGEMENT.md: this
 # sandbox environment has no Docker, so -- exactly like
-# docker-verify.yml's Dockerfile verification -- this workflow runs on
+# the per-service container jobs in ci.yml -- this workflow runs on
 # GitHub's ubuntu-latest runners (real Docker access) to actually start a
 # local dev-mode HashiCorp Vault, write a real secret to it, read it back,
 # and assert the value matches exactly. Check the Actions tab after
@@ -15,6 +15,9 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   vault-write-read-verify:
     name: Start dev-mode Vault, write + read a real secret, verify it matches
@@ -23,7 +26,7 @@ jobs:
       run:
         working-directory: docs/secrets_management_demo
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Start Vault (dev mode) via docker compose
         run: docker compose -f docker-compose.vault.yml up -d

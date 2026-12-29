@@ -4,27 +4,32 @@ JSON config on disk -- not by importing internals, since its whole
 contract is the CLI + exit code (0 = OK/WATCH, 1 = ALERT), as documented
 in its own header comment.
 """
+
 import csv
 import json
 import subprocess
 import sys
 from pathlib import Path
 
-MONITORING_JOB = (
-    Path(__file__).resolve().parents[1] / "src" / "monitoring" / "monitoring_job.py"
-)
+MONITORING_JOB = Path(__file__).resolve().parents[1] / "src" / "monitoring" / "monitoring_job.py"
 
 
 def _run(new_data_csv, baseline_json, config_json, out_log):
     return subprocess.run(
         [
-            sys.executable, str(MONITORING_JOB),
-            "--new-data-csv", str(new_data_csv),
-            "--baseline-json", str(baseline_json),
-            "--config-json", str(config_json),
-            "--out-log", str(out_log),
+            sys.executable,
+            str(MONITORING_JOB),
+            "--new-data-csv",
+            str(new_data_csv),
+            "--baseline-json",
+            str(baseline_json),
+            "--config-json",
+            str(config_json),
+            "--out-log",
+            str(out_log),
         ],
-        capture_output=True, text=True,
+        capture_output=True,
+        text=True,
     )
 
 

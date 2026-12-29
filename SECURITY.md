@@ -1,66 +1,38 @@
-# Security Policy
+# Security policy
 
-This is a solo-built portfolio project (AMEX RiskIQ Enterprise Credit Risk
-Platform). It is not a production banking system and does not process real
-customer data -- all data comes from the public Kaggle "AMEX Default
-Prediction" competition dataset. That said, responsible disclosure is
-welcome and taken seriously.
+This is a portfolio platform built on the public Kaggle AMEX Default Prediction data; it processes no real customer
+data. It is nevertheless secured as a production credit-risk service would be, and reports are taken seriously.
 
-## Supported Versions
-
-Only the code on the `main` branch is maintained. There are no older
-version branches receiving security fixes.
-
+## Supported versions
 | Version | Supported |
-| ------- | --------- |
-| `main`  | Yes       |
+|---|---|
+| 1.x (main) | ✅ security fixes |
+| anything before the 2026-12-29 upgrade | ❌ - upgrade to main |
 
-## Reporting a Vulnerability
+## Reporting a vulnerability
+Please **do not open a public issue**. Use GitHub's private reporting: **Security → Report a vulnerability** on this
+repository. You will get an acknowledgement within 5 working days and a fix or a documented decision within 30 days.
 
-If you find a security issue in this repository -- a dependency with a
-known CVE, an exposed secret, an authentication or authorization flaw in
-one of the FastAPI services, or anything else -- please report it
-privately rather than opening a public issue:
+## What protects this platform
+| Layer | Control |
+|---|---|
+| Code | CodeQL on every push and pull request (`codeql.yml`) and weekly; black/isort/flake8/mypy; pre-commit hooks |
+| Dependencies | pip-audit on every requirements file (platform, operations, each problem's notebook environment and each service image), weekly; grouped monthly Dependabot for pip, GitHub Actions and the base images; dependency review on pull requests |
+| Attack testing | OWASP ZAP API scan of running services on every pull request; High findings fail the build |
+| Repository | Trivy scan for vulnerabilities, secrets and misconfiguration; OpenSSF Scorecard; third-party actions pinned by commit |
+| Models and policies | SHA-256 fingerprint verified **before** any pickle/joblib model or frozen policy is opened (`shared/riskiq_gateway.py`); a mismatch is refused, the service starts degraded (`/ready` 503) and the `ArtifactIntegrityFailure` alert fires. Problems 1-2's mounted champion model must be fingerprinted too |
+| Container | base image pinned by digest; non-root uid/gid 10001; read-only root filesystem; all Linux capabilities dropped; seccomp RuntimeDefault; one Uvicorn worker per container |
+| Supply chain | every release image signed keylessly with Sigstore cosign and verified in the same run; SLSA build provenance; SBOM attached; Kubernetes bundles pinned to the image digests; Kyverno admission policy admits only images signed by the release workflow |
+| Runtime | named, rotatable `X-API-Key` keys per client (constant-time comparison, fail-closed when none is configured; no published fallback key); Problem 7: OAuth2 client credentials + short-lived JWT, no published fallback signing secret; per-client rate limit (429 with Retry-After) plus 100 requests/s at the ingress; request-size (413) and batch (413) limits; security headers incl. Cross-Origin-Resource-Policy; TLS at the ingress; default-deny NetworkPolicy (ingress and egress) |
+| Data and logs | raw data and per-customer files never committed; JSON logs carry request ids, routes, status and timings - never feature values, client names or anything derived from the key configuration; error responses carry sanitised reasons only |
 
-- Email: rnanda19@gmail.com
-- Or use GitHub's private vulnerability reporting: open the repository's
-  **Security** tab -> **Report a vulnerability**.
+Incident handling for each alert, key rotation and rollback: [docs/RUNBOOK.md](docs/RUNBOOK.md).
 
-Please include:
-- A description of the issue and its potential impact.
-- Steps to reproduce, or a proof of concept if applicable.
-- Which problem/service is affected (e.g. `01_Problem1_Credit_Scoring_PD_Prediction`).
+## Accepted advisories
+Advisories with **no fixed release** that were assessed and accepted. Each is ignored by name only (`.trivyignore`,
+`pip-audit --ignore-vuln`) and re-checked whenever Dependabot proposes an upgrade.
 
-You can expect an acknowledgement within a few days. Since this is a
-solo-maintained project, fix timelines are best-effort rather than
-contractual, but genuine security reports are prioritized over feature
-work.
-
-## Scope
-
-In scope: application code, CI/CD workflows, Dockerfiles, and dependency
-manifests in this repository.
-
-Out of scope: the underlying Kaggle dataset itself, and any third-party
-service (GitHub, PyPI, Docker Hub) this repository merely depends on --
-please report those directly to their respective maintainers.
-
-## API Hardening
-
-Every one of the 14 deployed FastAPI services enforces a
-60-requests-per-minute rate limit per client IP (`slowapi`) on its
-primary scoring/mutating endpoint, returning a real `429` once exceeded.
-`/health` and metadata (`*-info`/lookup) endpoints stay unlimited by
-design -- they carry no scoring load and are meant to be polled freely
-(e.g. by Docker `HEALTHCHECK`). TLS termination is not yet implemented at
-the application layer -- see `TLS.md` for the real, current state and
-the honest path to closing that gap.
-
-Authentication is not uniform across the platform, by design, and stated
-honestly: 13 of the 14 services use a shared `X-API-Key` header (a single
-static secret per service, not per-caller identity -- see
-`AUTH_HARDENING.md`); Problem 7 (Early Warning System) instead pilots a
-real OAuth2 client-credentials + JWT flow (`POST /token`, then
-`Authorization: Bearer <token>`), also documented in full in
-`AUTH_HARDENING.md` along with its real verification results and stated
-limitations.
+| Advisory | Package | Why it does not apply here | Reviewed |
+|---|---|---|---|
+| CVE-2026-92786 | lightgbm 4.7.0 | Needs a crafted model file. LightGBM is only a screened challenger in Problem 1's notebooks; it is in no service image and never loads an outside model file. | 2026-12-29 |
+| CVE-2026-137940 | pillow 13.0.0 (indirect, via matplotlib) | Needs `ImageMath` on a crafted image. No service reads images; the report notebooks only write charts they drew themselves. | 2026-12-29 |

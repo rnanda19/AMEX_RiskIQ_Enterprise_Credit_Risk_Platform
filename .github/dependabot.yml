@@ -1,27 +1,67 @@
-# Dependabot configuration -- automated dependency vulnerability alerts and
-# update pull requests. Free, native GitHub feature; no external service.
+# Grouped, monthly updates: one pull request per ecosystem instead of one per package.
+# Security updates still arrive immediately (they ignore the schedule) once Dependabot security updates are on.
+# Major versions are excluded: a new major (pandas 3, polars 2, a new XGBoost) can change model results or the
+# pickled-model format, so it is planned as a model change with re-validation, not merged as a routine update.
+# Each problem's requirements.txt records the environment its notebooks ran with and is deliberately not bumped.
 version: 2
 updates:
-  # Python dependencies (pyproject.toml, requirements*.txt across the repo)
-  - package-ecosystem: "pip"
-    directory: "/"
-    schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 10
-    labels:
-      - "dependencies"
-      - "security"
-    commit-message:
-      prefix: "deps"
-
-  # GitHub Actions workflow dependencies (action versions pinned in .github/workflows)
-  - package-ecosystem: "github-actions"
-    directory: "/"
-    schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 10
-    labels:
-      - "dependencies"
-      - "ci"
-    commit-message:
-      prefix: "ci"
+  - package-ecosystem: pip
+    directories:
+      - "/"
+      - "/01_Problem1_Credit_Scoring_PD_Prediction/src/fastapi_service"
+      - "/02_Problem2_Risk_Tier_Classification/src"
+      - "/03_Problem3_Expected_Credit_Loss_IFRS9_CECL/src"
+      - "/04_Problem4_Delinquency_Escalation_Loss_Severity/src"
+      - "/05_Problem5_Early_Payment_Default_Detection/src"
+      - "/06_Problem6_Dynamic_Behavioral_Credit_Scoring/src"
+      - "/07_Problem7_Early_Warning_System/src"
+      - "/08_Problem8_Roll_Rate_Modeling/src"
+      - "/09_Problem9_Collections_Optimization/src"
+      - "/10_Problem10_Credit_Line_Management/src"
+      - "/11_Problem11_Real_Time_Portfolio_Monitoring/src"
+      - "/12_Problem12_360_Customer_Intelligence/src"
+      - "/13_Problem13_Risk_Adjusted_Profitability_Modeling/src"
+      - "/14_Problem14_Executive_Decision_Support_Dashboard/src"
+    schedule: {interval: monthly}
+    open-pull-requests-limit: 1
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+      # xgboost 3.3+ needs Python 3.12; the images are python:3.11-slim (see ROADMAP.md)
+      - dependency-name: "xgboost"
+        update-types: ["version-update:semver-minor"]
+    groups:
+      python-minor-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: {interval: monthly}
+    open-pull-requests-limit: 1
+    groups:
+      actions:
+        patterns: ["*"]
+  - package-ecosystem: docker
+    directories:
+      - "/01_Problem1_Credit_Scoring_PD_Prediction/src/docker"
+      - "/02_Problem2_Risk_Tier_Classification/src/docker"
+      - "/03_Problem3_Expected_Credit_Loss_IFRS9_CECL/src/docker"
+      - "/04_Problem4_Delinquency_Escalation_Loss_Severity/src/docker"
+      - "/05_Problem5_Early_Payment_Default_Detection/src/docker"
+      - "/06_Problem6_Dynamic_Behavioral_Credit_Scoring/src/docker"
+      - "/07_Problem7_Early_Warning_System/src/docker"
+      - "/08_Problem8_Roll_Rate_Modeling/src/docker"
+      - "/09_Problem9_Collections_Optimization/src/docker"
+      - "/10_Problem10_Credit_Line_Management/src/docker"
+      - "/11_Problem11_Real_Time_Portfolio_Monitoring/src/docker"
+      - "/12_Problem12_360_Customer_Intelligence/src/docker"
+      - "/13_Problem13_Risk_Adjusted_Profitability_Modeling/src/docker"
+      - "/14_Problem14_Executive_Decision_Support_Dashboard/src/docker"
+    schedule: {interval: monthly}
+    open-pull-requests-limit: 1
+    ignore:
+      # python:3.11-slim -> 3.12+ changes the interpreter; the pinned ML wheels are verified for 3.11
+      - dependency-name: "python"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+    groups:
+      base-images:
+        patterns: ["*"]

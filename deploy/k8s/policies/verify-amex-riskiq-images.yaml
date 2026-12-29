@@ -1,0 +1,37 @@
+# Admission policy (Kyverno 1.13+): an AMEX RiskIQ pod starts only if its image
+#   - comes from this repository's release workflow, signed keylessly with Sigstore cosign, and
+#   - is referenced by digest (Kyverno rewrites a tag to the verified digest).
+# Install Kyverno once per cluster, then: kubectl apply -f deploy/k8s/policies/verify-amex-riskiq-images.yaml
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: verify-amex-riskiq-images
+  annotations:
+    policies.kyverno.io/title: Verify AMEX RiskIQ image signatures
+    policies.kyverno.io/severity: high
+    policies.kyverno.io/description: >-
+      Only images signed by the AMEX RiskIQ release workflow (GitHub OIDC identity, Sigstore transparency log)
+      may run in the amex-riskiq namespaces.
+spec:
+  validationFailureAction: Enforce
+  background: false
+  webhookTimeoutSeconds: 30
+  rules:
+    - name: signed-by-release-workflow
+      match:
+        any:
+          - resources:
+              kinds: [Pod]
+              namespaces: [amex-riskiq, amex-riskiq-staging]
+      verifyImages:
+        - imageReferences: ["ghcr.io/rnanda19/amex-riskiq-*"]
+          mutateDigest: true
+          verifyDigest: true
+          required: true
+          attestors:
+            - entries:
+                - keyless:
+                    subject: "https://github.com/rnanda19/AMEX_RiskIQ_Enterprise_Credit_Risk_Platform/.github/workflows/release.yml@refs/tags/*"
+                    issuer: "https://token.actions.githubusercontent.com"
+                    rekor:
+                      url: https://rekor.sigstore.dev

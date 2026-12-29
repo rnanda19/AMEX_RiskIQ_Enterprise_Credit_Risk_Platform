@@ -80,6 +80,6 @@
     "Freeze / Review": 67172,
     "Increase (Large)": 31231
   },
-  "worklist_path": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase4_Operational_Risk_Management\\10_Problem10_Credit_Line_Management\\modeling\\credit_line_worklist.parquet",
+  "worklist_path": "<AMEX_PROJECT_ROOT>\\Phase4_Operational_Risk_Management\\10_Problem10_Credit_Line_Management\\modeling\\credit_line_worklist.parquet",
   "random_seed": 42
 }

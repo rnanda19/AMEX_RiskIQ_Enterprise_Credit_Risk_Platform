@@ -6,7 +6,10 @@ from fastapi.testclient import TestClient
 os.environ["API_KEY"] = "pytest-only-test-key"
 
 from roll_rate_scoring_service import (  # noqa: E402
-    app, assign_state, compute_severity_score, top_contributing_features,
+    app,
+    assign_state,
+    compute_severity_score,
+    top_contributing_features,
 )
 
 client = TestClient(app)

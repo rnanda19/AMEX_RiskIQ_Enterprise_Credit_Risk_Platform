@@ -35,6 +35,6 @@
   "recommended_for_production": true,
   "ead_per_account_usd": 5000,
   "lgd_assumption": 0.45,
-  "profile_path": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase5_Customer_Business_Intelligence\\13_Problem13_Risk_Adjusted_Profitability_Modeling\\modeling\\profitability_scored_profile.parquet",
+  "profile_path": "<AMEX_PROJECT_ROOT>\\Phase5_Customer_Business_Intelligence\\13_Problem13_Risk_Adjusted_Profitability_Modeling\\modeling\\profitability_scored_profile.parquet",
   "random_seed": 42
 }

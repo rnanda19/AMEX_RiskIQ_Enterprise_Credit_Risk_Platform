@@ -7,7 +7,7 @@ from fastapi.testclient import TestClient
 # Must be set before collections_scoring_service (and its module-level `app`) is imported below.
 os.environ["API_KEY"] = "pytest-only-test-key"
 
-from collections_scoring_service import app, MODEL, MONITORED_FEATURES  # noqa: E402
+from collections_scoring_service import MODEL, MONITORED_FEATURES, app  # noqa: E402
 
 client = TestClient(app)
 AUTH = {"X-API-Key": "pytest-only-test-key"}
@@ -45,9 +45,7 @@ def test_score_without_api_key_is_rejected(mean_statement):
 def test_score_matches_the_real_trained_model_exactly(mean_statement):
     """The API's propensity score must be bit-identical to calling the real, loaded
     XGBoost model's predict_proba() directly on the same input -- no drift, no re-derivation."""
-    resp = client.post(
-        "/score", json={"customer_id": "T1", "current_statement": mean_statement}, headers=AUTH
-    )
+    resp = client.post("/score", json={"customer_id": "T1", "current_statement": mean_statement}, headers=AUTH)
     assert resp.status_code == 200
     body = resp.json()
 

@@ -120,7 +120,8 @@ def main() -> int:
             if status == "error" or not requires_python:
                 if status == "error":
                     warnings.append(
-                        f"{req_path.relative_to(REPO_ROOT)}: could not verify {pkg}=={version} against PyPI (network/parse issue) -- not treated as a failure"
+                        f"{req_path.relative_to(REPO_ROOT)}: could not verify {pkg}=={version} against PyPI "
+                        "(network/parse issue) -- not treated as a failure"
                     )
                 continue
 
@@ -134,7 +135,8 @@ def main() -> int:
                     )
             except (InvalidSpecifier, InvalidVersion) as exc:
                 warnings.append(
-                    f"{req_path.relative_to(REPO_ROOT)}: could not parse requires_python={requires_python!r} for {pkg}=={version}: {exc}"
+                    f"{req_path.relative_to(REPO_ROOT)}: could not parse requires_python={requires_python!r} "
+                    f"for {pkg}=={version}: {exc}"
                 )
 
     print(f"Checked {checked} pinned package(s) across {len(dockerfiles)} Dockerfile(s).")

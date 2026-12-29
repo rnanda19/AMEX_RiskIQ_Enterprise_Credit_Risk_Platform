@@ -1,0 +1,66 @@
+{
+  "name": "AMEX RiskIQ",
+  "image": "mcr.microsoft.com/devcontainers/python:3.11",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {},
+    "ghcr.io/devcontainers/features/kubectl-helm-minikube:1": {
+      "minikube": "none",
+      "helm": "none"
+    }
+  },
+  "hostRequirements": {
+    "cpus": 4,
+    "memory": "16gb"
+  },
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y libgomp1 && pip install -r requirements-dev.txt -r requirements-ops.txt pre-commit && pre-commit install",
+  "forwardPorts": [
+    8000,
+    8002,
+    8003,
+    8009,
+    8014,
+    9090,
+    3000,
+    5000
+  ],
+  "portsAttributes": {
+    "8000": {
+      "label": "P1 PD API"
+    },
+    "8002": {
+      "label": "P5 Early Default API"
+    },
+    "8003": {
+      "label": "P3 ECL API"
+    },
+    "8009": {
+      "label": "P9 Collections API"
+    },
+    "8014": {
+      "label": "P14 Executive API"
+    },
+    "3000": {
+      "label": "Grafana"
+    },
+    "9090": {
+      "label": "Prometheus"
+    },
+    "5000": {
+      "label": "MLflow UI"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.black-formatter",
+        "ms-python.isort",
+        "ms-python.flake8",
+        "ms-toolsai.jupyter",
+        "ms-azuretools.vscode-docker",
+        "redhat.vscode-yaml",
+        "github.vscode-github-actions"
+      ]
+    }
+  }
+}

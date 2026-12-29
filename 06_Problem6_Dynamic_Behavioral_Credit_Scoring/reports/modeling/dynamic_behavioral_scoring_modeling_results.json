@@ -594763,8 +594763,8 @@
       "difference": 0.01028932492992729
     }
   },
-  "roc_chart_path": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase3_Behavioral_Intelligence\\06_Problem6_Dynamic_Behavioral_Credit_Scoring\\modeling\\charts\\roc_curves_by_window.png",
-  "pr_chart_path": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase3_Behavioral_Intelligence\\06_Problem6_Dynamic_Behavioral_Credit_Scoring\\modeling\\charts\\pr_curves_by_window.png",
+  "roc_chart_path": "<AMEX_PROJECT_ROOT>\\Phase3_Behavioral_Intelligence\\06_Problem6_Dynamic_Behavioral_Credit_Scoring\\modeling\\charts\\roc_curves_by_window.png",
+  "pr_chart_path": "<AMEX_PROJECT_ROOT>\\Phase3_Behavioral_Intelligence\\06_Problem6_Dynamic_Behavioral_Credit_Scoring\\modeling\\charts\\pr_curves_by_window.png",
   "threshold_methodology_note": "F1-optimal threshold chosen on the same holdout set (not a separate calibration split) -- see Section 7's printed honesty caveat.",
   "kpi_targets": {
     "min_auc_retention_vs_full_history": 0.8,

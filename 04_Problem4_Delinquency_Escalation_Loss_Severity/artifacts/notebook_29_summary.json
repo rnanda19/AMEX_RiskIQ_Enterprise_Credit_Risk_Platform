@@ -12,12 +12,12 @@
   "roi_year_1_pct": 64505.6,
   "payback_period_months": 0.02,
   "output_files": {
-    "financial_assumptions.json": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase2_Regulatory_Loss_Provisioning\\04_Problem4_Delinquency_Escalation_Loss_Severity\\artifacts\\financial_assumptions.json",
-    "p4_smart_suggestions.csv": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase2_Regulatory_Loss_Provisioning\\04_Problem4_Delinquency_Escalation_Loss_Severity\\04_Financial_Impact_Reporting_Packaging\\p4_smart_suggestions.csv",
-    "flat_vs_tier_loss_chart.png": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase2_Regulatory_Loss_Provisioning\\04_Problem4_Delinquency_Escalation_Loss_Severity\\04_Financial_Impact_Reporting_Packaging\\flat_vs_tier_loss_chart.png",
-    "tier_loss_breakdown_chart.png": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase2_Regulatory_Loss_Provisioning\\04_Problem4_Delinquency_Escalation_Loss_Severity\\04_Financial_Impact_Reporting_Packaging\\tier_loss_breakdown_chart.png",
-    "Financial_Impact_Report.docx": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase2_Regulatory_Loss_Provisioning\\04_Problem4_Delinquency_Escalation_Loss_Severity\\04_Financial_Impact_Reporting_Packaging\\Financial_Impact_Report.docx",
-    "AMEX_Problem4_Financial_Impact_Workbook.xlsx": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase2_Regulatory_Loss_Provisioning\\04_Problem4_Delinquency_Escalation_Loss_Severity\\04_Financial_Impact_Reporting_Packaging\\AMEX_Problem4_Financial_Impact_Workbook.xlsx",
-    "financial_impact_dashboard.html": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase2_Regulatory_Loss_Provisioning\\04_Problem4_Delinquency_Escalation_Loss_Severity\\04_Financial_Impact_Reporting_Packaging\\financial_impact_dashboard.html"
+    "financial_assumptions.json": "<AMEX_PROJECT_ROOT>\\Phase2_Regulatory_Loss_Provisioning\\04_Problem4_Delinquency_Escalation_Loss_Severity\\artifacts\\financial_assumptions.json",
+    "p4_smart_suggestions.csv": "<AMEX_PROJECT_ROOT>\\Phase2_Regulatory_Loss_Provisioning\\04_Problem4_Delinquency_Escalation_Loss_Severity\\04_Financial_Impact_Reporting_Packaging\\p4_smart_suggestions.csv",
+    "flat_vs_tier_loss_chart.png": "<AMEX_PROJECT_ROOT>\\Phase2_Regulatory_Loss_Provisioning\\04_Problem4_Delinquency_Escalation_Loss_Severity\\04_Financial_Impact_Reporting_Packaging\\flat_vs_tier_loss_chart.png",
+    "tier_loss_breakdown_chart.png": "<AMEX_PROJECT_ROOT>\\Phase2_Regulatory_Loss_Provisioning\\04_Problem4_Delinquency_Escalation_Loss_Severity\\04_Financial_Impact_Reporting_Packaging\\tier_loss_breakdown_chart.png",
+    "Financial_Impact_Report.docx": "<AMEX_PROJECT_ROOT>\\Phase2_Regulatory_Loss_Provisioning\\04_Problem4_Delinquency_Escalation_Loss_Severity\\04_Financial_Impact_Reporting_Packaging\\Financial_Impact_Report.docx",
+    "AMEX_Problem4_Financial_Impact_Workbook.xlsx": "<AMEX_PROJECT_ROOT>\\Phase2_Regulatory_Loss_Provisioning\\04_Problem4_Delinquency_Escalation_Loss_Severity\\04_Financial_Impact_Reporting_Packaging\\AMEX_Problem4_Financial_Impact_Workbook.xlsx",
+    "financial_impact_dashboard.html": "<AMEX_PROJECT_ROOT>\\Phase2_Regulatory_Loss_Provisioning\\04_Problem4_Delinquency_Escalation_Loss_Severity\\04_Financial_Impact_Reporting_Packaging\\financial_impact_dashboard.html"
   }
 }

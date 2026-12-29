@@ -42,3 +42,12 @@ Thumbs.db
 **/*_secret*
 **/*credentials*
 !**/*credentials*.example
+
+# Platform upgrade (2026-12-29)
+deploy/observability/alertmanager/secrets/
+mlops/mlflow.db
+mlops/mlruns/
+orchestration/runs/
+.kubeconform-cache/
+.no-model/
+.no-profile/

@@ -13,6 +13,7 @@ Usage:
 Exit code 0 if every code cell in every discovered .ipynb parses cleanly;
 1 otherwise, with each failure printed as `<file> :: cell <n> :: <error>`.
 """
+
 import ast
 import json
 import sys

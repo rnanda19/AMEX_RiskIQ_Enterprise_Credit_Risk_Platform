@@ -60,6 +60,6 @@
       "real_default_rate": 0.002899625745979298
     }
   ],
-  "profile_path": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase5_Customer_Business_Intelligence\\13_Problem13_Risk_Adjusted_Profitability_Modeling\\modeling\\profitability_scored_profile.parquet",
+  "profile_path": "<AMEX_PROJECT_ROOT>\\Phase5_Customer_Business_Intelligence\\13_Problem13_Risk_Adjusted_Profitability_Modeling\\modeling\\profitability_scored_profile.parquet",
   "random_seed": 42
 }

@@ -24,7 +24,7 @@
   "target_definition": "Same eventual-default target and same real train/holdout customer split as Problem 1 -- only the FEATURES available differ (trailing W statements vs. full history vs. Problem 5's first-K statements).",
   "feature_space": {
     "source": "Problem 4's real severity_scoring_bundle.json (features list only, not the tier output)",
-    "source_path": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase2_Regulatory_Loss_Provisioning\\04_Problem4_Delinquency_Escalation_Loss_Severity\\03_Validation_Deployment\\severity_scoring_bundle.json",
+    "source_path": "<AMEX_PROJECT_ROOT>\\Phase2_Regulatory_Loss_Provisioning\\04_Problem4_Delinquency_Escalation_Loss_Severity\\03_Validation_Deployment\\severity_scoring_bundle.json",
     "feature_count": 243,
     "features": [
       "D_102_last",

@@ -6,6 +6,8 @@ risk_tier_policy.json using Problem 2's REAL band thresholds (copied from
 docs/risk_tier_policy.json's business_rule method), so tier assignment in
 these tests reflects the actual deployed policy, not an invented one.
 """
+
+import hashlib
 import importlib.util
 import json
 import sys
@@ -15,6 +17,9 @@ import joblib
 import numpy as np
 import pytest
 from sklearn.linear_model import LogisticRegression
+
+# the service imports its vendored riskiq_gateway.py from its own folder
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 TEST_API_KEY = "pytest-only-test-key"
 
@@ -56,26 +61,38 @@ def risk_tier_app(tmp_path, monkeypatch):
         "numeric_feature_cols": numeric_feature_cols,
     }
     joblib.dump(preprocessing_artifacts, models_subdir / "preprocessing_artifacts.joblib")
+    # the service refuses any pickle without a matching SHA-256 fingerprint -- fingerprint the fixtures like a release
+    for _f in models_subdir.glob("*.joblib"):
+        (models_subdir / (_f.name + ".sha256")).write_text(hashlib.sha256(_f.read_bytes()).hexdigest() + "\n")
 
     with open(artifacts_dir / "project_config.json", "w", encoding="utf-8") as f:
-        json.dump({
-            "pillar_dirs": {
-                "model_development": str(model_dev_dir),
-                "risk_tier_policy": str(risk_tier_policy_dir),
-            }
-        }, f)
+        json.dump(
+            {
+                "pillar_dirs": {
+                    "model_development": str(model_dev_dir),
+                    "risk_tier_policy": str(risk_tier_policy_dir),
+                }
+            },
+            f,
+        )
     with open(artifacts_dir / "notebook_05_summary.json", "w", encoding="utf-8") as f:
-        json.dump({
-            "champion_model": "logistic_regression",
-            "champion_metrics": {"holdout_auc": 0.9620396555226549, "holdout_amex_metric": 0.7935631597243085},
-        }, f)
+        json.dump(
+            {
+                "champion_model": "logistic_regression",
+                "champion_metrics": {"holdout_auc": 0.9620396555226549, "holdout_amex_metric": 0.7935631597243085},
+            },
+            f,
+        )
     with open(risk_tier_policy_dir / "risk_tier_policy.json", "w", encoding="utf-8") as f:
-        json.dump({
-            "n_tiers": 4,
-            "tier_order": ["Prime", "Near-Prime", "Subprime", "High Risk"],
-            "primary_method": "business_rule",
-            "bucketing_methods": {"business_rule": {"pd_thresholds": REAL_BUSINESS_RULE_THRESHOLDS}},
-        }, f)
+        json.dump(
+            {
+                "n_tiers": 4,
+                "tier_order": ["Prime", "Near-Prime", "Subprime", "High Risk"],
+                "primary_method": "business_rule",
+                "bucketing_methods": {"business_rule": {"pd_thresholds": REAL_BUSINESS_RULE_THRESHOLDS}},
+            },
+            f,
+        )
 
     monkeypatch.setenv("AMEX_PROJECT_ROOT", str(project_root))
     monkeypatch.setenv("API_KEY", TEST_API_KEY)

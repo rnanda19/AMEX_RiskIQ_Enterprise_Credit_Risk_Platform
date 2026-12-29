@@ -3,59 +3,32 @@
 # FastAPI service, mirroring Problem 5's real_default_service.py pattern. This service does NOT
 # compute PD or severity tier itself -- it expects both as inputs, exactly as Notebook 31's own
 # real pipeline does (PD from Problem 1's deployed model, severity tier from Problem 4's).
-# API_KEY (see .env.example) gates every endpoint below except /health.
+# Hardened 2026-12-29: security and operations (named API keys, rate limit, SHA-256 artifact fingerprints,
+# /ready, /metrics, JSON logs) come from riskiq_gateway.py, the platform-wide gateway vendored beside this file.
 # Run with:
 #     uvicorn ecl_scoring_service:app --host 0.0.0.0 --port 8003
 import logging
 import os
-import secrets
 from pathlib import Path
 from typing import List, Optional
 
-from fastapi import Depends, FastAPI, HTTPException, Request, Security
-from slowapi import Limiter, _rate_limit_exceeded_handler
-from slowapi.errors import RateLimitExceeded
-from slowapi.util import get_remote_address
-from fastapi.security import APIKeyHeader
+import riskiq_gateway as gw
+from ecl_calculator import compute_ecl, explain_ecl
+from fastapi import FastAPI, HTTPException, Request
 from pydantic import BaseModel, Field
 
-from ecl_calculator import compute_ecl, explain_ecl, load_bundle
+GATE = gw.Gateway("p03_expected_credit_loss", version="1.0.0")
 
 # Self-contained default: the bundle ships alongside this file (see Notebook 32's real output,
 # copied here). Override with AMEX_ECL_BUNDLE_PATH to point elsewhere.
 BUNDLE_PATH = Path(os.environ.get("AMEX_ECL_BUNDLE_PATH", str(Path(__file__).parent / "ecl_scoring_bundle.json")))
-bundle = load_bundle(BUNDLE_PATH)
-
-# ---------------------------------------------------------------------------
-# Authentication -- real, enforced on every endpoint below except /health.
-# Duplicated verbatim across all 8 platform services (not imported from
-# shared/) so each service stays self-contained for its own Docker build
-# context, matching the self-contained-policy-copy pattern already used
-# elsewhere in this repo. Set API_KEY in your environment before deploying
-# anywhere reachable by anyone but you -- the fallback below is published
-# publicly in this file and must never be treated as a real secret.
-# ---------------------------------------------------------------------------
-_auth_logger = logging.getLogger(__name__ + ".auth")
-_DEV_DEFAULT_API_KEY = "dev-only-CHANGE-ME-before-deploying"
-_api_key_header = APIKeyHeader(name="X-API-Key", auto_error=False)
-
-
-def _configured_api_key() -> str:
-    key = os.environ.get("API_KEY")
-    if not key:
-        _auth_logger.warning(
-            "API_KEY is not set -- falling back to the published dev-only default. Set API_KEY "
-            "before deploying this service anywhere reachable by anyone but you."
-        )
-        return _DEV_DEFAULT_API_KEY
-    return key
-
-
-def require_api_key(presented: str = Security(_api_key_header)) -> str:
-    expected = _configured_api_key()
-    if not presented or not secrets.compare_digest(presented, expected):
-        raise HTTPException(status_code=401, detail="Missing or invalid X-API-Key header.")
-    return presented
+bundle: dict = {"tier_order": []}
+try:
+    bundle = GATE.verified(BUNDLE_PATH, "json")
+    _ = bundle["tier_order"], bundle["macro_scenarios"]
+    GATE.mark_loaded()
+except Exception as _exc:  # noqa: BLE001 - start degraded (/ready 503) instead of crashing
+    GATE.load_failed(_exc)
 
 
 class ECLRequest(BaseModel):
@@ -90,22 +63,19 @@ app = FastAPI(
     version="1.0.0",
 )
 
-# Rate limiting -- real, enforced (60 requests/minute per client IP on this service's
-# scoring/mutating endpoint(s); /health and the *-info endpoints are left unlimited since
-# they're liveness/metadata reads, not scoring load).
-limiter = Limiter(key_func=get_remote_address)
-app.state.limiter = limiter
-app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
+GATE.install(app)
 
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "tier_order": bundle["tier_order"]}
+    return GATE.health(tier_order=bundle["tier_order"])
 
 
-@app.get("/model-info", dependencies=[Depends(require_api_key)])
+@app.get("/model-info")
 def model_info():
+    GATE.require_ready()
     return {
+        **GATE.security_info(),
         "tier_order": bundle["tier_order"],
         "lgd_by_tier": bundle["lgd_by_tier"],
         "ead_per_account_usd": bundle["ead_per_account_usd"],
@@ -118,9 +88,9 @@ def model_info():
     }
 
 
-@app.post("/score", response_model=ECLResponse, dependencies=[Depends(require_api_key)])
-@limiter.limit("60/minute")
+@app.post("/score", response_model=ECLResponse)
 def score(request: Request, body: ECLRequest):
+    GATE.require_ready()
     if body.severity_tier not in bundle["tier_order"]:
         raise HTTPException(
             status_code=422,
@@ -129,6 +99,8 @@ def score(request: Request, body: ECLRequest):
     try:
         result = compute_ecl(body.pd_12m, body.severity_tier, bundle)
         reasons = explain_ecl(body.pd_12m, body.severity_tier, bundle)
-    except Exception as exc:
-        raise HTTPException(status_code=500, detail="ECL computation failed: " + str(exc))
+    except Exception as exc:  # noqa: BLE001
+        gw.log(logging.ERROR, "ECL computation failed", GATE.service, error=type(exc).__name__)
+        raise HTTPException(status_code=500, detail="ECL computation failed") from exc
+    GATE.decision(f"stage_{result['ifrs9_stage']}")
     return ECLResponse(customer_id=body.customer_id, top_reasons=reasons, **result)

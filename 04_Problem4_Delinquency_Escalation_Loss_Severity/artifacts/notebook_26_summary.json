@@ -8,8 +8,8 @@
   "baseline_lgd": 0.45,
   "n_tiers": 3,
   "output_files": {
-    "lgd_policy.json": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase2_Regulatory_Loss_Provisioning\\04_Problem4_Delinquency_Escalation_Loss_Severity\\01_LGD_Policy\\lgd_policy.json",
-    "p4_stakeholder_analysis.csv": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase2_Regulatory_Loss_Provisioning\\04_Problem4_Delinquency_Escalation_Loss_Severity\\01_LGD_Policy\\p4_stakeholder_analysis.csv",
-    "LGD_Policy_Charter.docx": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase2_Regulatory_Loss_Provisioning\\04_Problem4_Delinquency_Escalation_Loss_Severity\\01_LGD_Policy\\LGD_Policy_Charter.docx"
+    "lgd_policy.json": "<AMEX_PROJECT_ROOT>\\Phase2_Regulatory_Loss_Provisioning\\04_Problem4_Delinquency_Escalation_Loss_Severity\\01_LGD_Policy\\lgd_policy.json",
+    "p4_stakeholder_analysis.csv": "<AMEX_PROJECT_ROOT>\\Phase2_Regulatory_Loss_Provisioning\\04_Problem4_Delinquency_Escalation_Loss_Severity\\01_LGD_Policy\\p4_stakeholder_analysis.csv",
+    "LGD_Policy_Charter.docx": "<AMEX_PROJECT_ROOT>\\Phase2_Regulatory_Loss_Provisioning\\04_Problem4_Delinquency_Escalation_Loss_Severity\\01_LGD_Policy\\LGD_Policy_Charter.docx"
   }
 }

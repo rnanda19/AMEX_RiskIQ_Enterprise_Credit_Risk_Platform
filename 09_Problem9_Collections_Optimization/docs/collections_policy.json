@@ -18,7 +18,7 @@
     "max": 13
   },
   "reused_from_problem_8": {
-    "deployment_policy_path": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase3_Behavioral_Intelligence\\08_Problem8_Roll_Rate_Modeling\\deployment\\policy_artifacts\\roll_rate_deployment_policy.json",
+    "deployment_policy_path": "<AMEX_PROJECT_ROOT>\\Phase3_Behavioral_Intelligence\\08_Problem8_Roll_Rate_Modeling\\deployment\\policy_artifacts\\roll_rate_deployment_policy.json",
     "state_names": [
       "Low Severity",
       "Moderate Severity",

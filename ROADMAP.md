@@ -65,7 +65,7 @@ to a file alongside themselves in `src/` that was never actually copied there (o
 `reports/validation_deployment/`) — running either script standalone raised `FileNotFoundError`.
 Fixed by copying the real bundle JSON into `src/` for both, verified by actually running each
 script standalone before and after. (2) `early_default_service.py`'s `MODELS_DIR` default
-hardcoded the author's real local Windows path (`C:\Users\rnand\...`) — a privacy leak, since
+hardcoded the author's real local Windows path (`C:\Users\<user>\...`) — a privacy leak, since
 this file is published publicly. Fixed to default to the repo's own `models/` folder instead
 (self-contained, matches how the real trained artifacts already ship in this repo).
 
@@ -83,7 +83,7 @@ found first.
 (1) All three of Problems 6, 7, and 8's deployable service files
 (`dynamic_behavioral_service.py`, `real_time_alert_service.py`,
 `roll_rate_scoring_service.py`) hardcoded the author's real local Windows
-path (`C:\Users\rnand\...`) as their model/policy-file default — the
+path (`C:\Users\<user>\...`) as their model/policy-file default — the
 exact same privacy-leak bug class already found and fixed once for
 Problem 5's `early_default_service.py` during the Phase 2 pass, but it
 had crept back in for all three Phase 3 services and was live on GitHub
@@ -162,7 +162,7 @@ for consistency (Problems 1-4 previously had no `.env.example` at all; all
 tests, and 16 explainability tests verifying `top_reasons` bit-exact against
 direct computation) -- 126 total, 0 regressions, 0 new `bandit` findings,
 0 new `pyflakes` findings, and zero remaining hardcoded local paths anywhere
-in the repository (`grep -rn "C:\\Users\\rnand"` returns nothing).
+in the repository (`grep -rn "C:\\Users\\<user>"` returns nothing).
 
 ### Why the notebooks aren't wired to `shared/` yet
 
@@ -199,7 +199,7 @@ Python 3.12+ — but both Dockerfiles' base image is `python:3.11-slim`. Inside
 the real build, `pip install -r requirements-api.txt` fails immediately with
 `ERROR: No matching distribution found for xgboost==3.3.0` (confirmed by
 running the exact same `pip install` against Python 3.11.15 outside Docker,
-after this session's own Docker registry access turned out to be blocked at
+after the authoring sandbox's own Docker registry access turned out to be blocked at
 the proxy level for `registry-1.docker.io` — a sandbox-specific limitation
 unrelated to the real bug, ruled out by reproducing the underlying `pip`
 failure directly instead). `xgboost==3.2.0` is the newest release that still
@@ -375,7 +375,7 @@ Same 4-notebook-per-problem pattern as Phase 2 (Business Understanding &
 Policy → Modeling → Validation & Deployment → Financial-Impact Reporting &
 Packaging), continuing the numbering sequence: Notebooks 38-41 (Problem 6),
 42-45 (Problem 7), 46-49 (Problem 8) — 12 notebooks total. Same standing
-rules apply unchanged: zero-fabrication, Claude generates code only (user
+rules apply unchanged: zero-fabrication, code is generated, never results (the author
 runs every notebook locally), WARP optimization standard, `random_state=42`,
 one notebook = one idempotent code cell, no local/absolute paths in any
 publicly-shared file.
@@ -491,7 +491,7 @@ models of risk infrastructure into strategy a business can act on:
 Same 4-notebook-per-problem pattern as Phases 2/3/4, continuing the
 numbering sequence: Notebooks 62-65 (Problem 12), 66-69 (Problem 13), 70-73
 (Problem 14) -- 12 notebooks total. Same standing rules apply unchanged:
-zero-fabrication, Claude generates code only (user runs every notebook
+zero-fabrication, code is generated, never results (the author runs every notebook
 locally), WARP optimization standard (Phase 4's 92%/92% cap carried
 forward -- no new incident to warrant changing it), `random_state=42`, one
 notebook = one idempotent code cell, no local/absolute paths in any

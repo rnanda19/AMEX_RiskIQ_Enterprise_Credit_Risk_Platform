@@ -19,9 +19,9 @@
   "monotonic_validated": true,
   "severe_to_low_default_rate_ratio": 48.65931445603577,
   "output_files": {
-    "severity_feature_weights.csv": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase2_Regulatory_Loss_Provisioning\\04_Problem4_Delinquency_Escalation_Loss_Severity\\02_LGD_Modeling\\severity_feature_weights.csv",
-    "severity_scores_holdout.csv": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase2_Regulatory_Loss_Provisioning\\04_Problem4_Delinquency_Escalation_Loss_Severity\\02_LGD_Modeling\\severity_scores_holdout.csv",
-    "tier_validation_summary.json": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase2_Regulatory_Loss_Provisioning\\04_Problem4_Delinquency_Escalation_Loss_Severity\\02_LGD_Modeling\\tier_validation_summary.json",
-    "severity_tier_default_rate_chart.png": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase2_Regulatory_Loss_Provisioning\\04_Problem4_Delinquency_Escalation_Loss_Severity\\02_LGD_Modeling\\severity_tier_default_rate_chart.png"
+    "severity_feature_weights.csv": "<AMEX_PROJECT_ROOT>\\Phase2_Regulatory_Loss_Provisioning\\04_Problem4_Delinquency_Escalation_Loss_Severity\\02_LGD_Modeling\\severity_feature_weights.csv",
+    "severity_scores_holdout.csv": "<AMEX_PROJECT_ROOT>\\Phase2_Regulatory_Loss_Provisioning\\04_Problem4_Delinquency_Escalation_Loss_Severity\\02_LGD_Modeling\\severity_scores_holdout.csv",
+    "tier_validation_summary.json": "<AMEX_PROJECT_ROOT>\\Phase2_Regulatory_Loss_Provisioning\\04_Problem4_Delinquency_Escalation_Loss_Severity\\02_LGD_Modeling\\tier_validation_summary.json",
+    "severity_tier_default_rate_chart.png": "<AMEX_PROJECT_ROOT>\\Phase2_Regulatory_Loss_Provisioning\\04_Problem4_Delinquency_Escalation_Loss_Severity\\02_LGD_Modeling\\severity_tier_default_rate_chart.png"
   }
 }

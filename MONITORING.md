@@ -1,5 +1,7 @@
 # Production Monitoring (Platform-Wide)
 
+> **Update 2026-12-29:** every one of the 14 services now exposes Prometheus `/metrics`, `/health` and `/ready` through `shared/riskiq_gateway.py`; alert rules (with promtool tests), Alertmanager and a Grafana dashboard live in `deploy/observability/`, and `docs/RUNBOOK.md` covers each alert. The text below is the historical record from before that change.
+
 Real, current scope, verified 2026-09-09 (`find . -iname monitoring_job.py`,
 `git grep`).
 

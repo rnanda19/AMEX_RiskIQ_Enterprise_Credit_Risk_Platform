@@ -40,7 +40,7 @@ estimated.
   since the image needs both `src/` and the real `models/` artifacts).
 - **Real bug found and fixed:** `dynamic_behavioral_service.py`'s
   `MODELS_DIR` default hardcoded the author's real local Windows path
-  (`C:\Users\rnand\...`) -- a privacy leak, since this file is published
+  (`C:\Users\<user>\...`) -- a privacy leak, since this file is published
   publicly. This is the exact same bug class already found and fixed
   once for Problem 5's `early_default_service.py` during the Phase 2
   hardening pass; it had crept back in for this problem's own service

@@ -8,8 +8,10 @@ AUTH = {"X-API-Key": "pytest-only-test-key"}  # must match conftest.py's TEST_AP
 def _at_median_payload(preprocessing_artifacts):
     """One synthetic customer built from the real, measured feature medians -- exercises the
     full real preprocessing + real trained W=3 model path, not a mocked response."""
-    return {col: float(preprocessing_artifacts["feature_medians"].get(col, 0.0)) for col in
-            preprocessing_artifacts["all_feature_cols"]}
+    return {
+        col: float(preprocessing_artifacts["feature_medians"].get(col, 0.0))
+        for col in preprocessing_artifacts["all_feature_cols"]
+    }
 
 
 def test_health_reports_the_real_trailing_window_w(dbs_app):

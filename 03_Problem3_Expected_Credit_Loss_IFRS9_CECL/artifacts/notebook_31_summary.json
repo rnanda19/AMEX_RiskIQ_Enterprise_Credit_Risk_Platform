@@ -16,10 +16,10 @@
     "3": 21225
   },
   "output_files": {
-    "ecl_by_customer.csv": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase2_Regulatory_Loss_Provisioning\\03_Problem3_Expected_Credit_Loss_IFRS9_CECL\\02_ECL_Modeling\\ecl_by_customer.csv",
-    "ecl_stage_summary.csv": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase2_Regulatory_Loss_Provisioning\\03_Problem3_Expected_Credit_Loss_IFRS9_CECL\\02_ECL_Modeling\\ecl_stage_summary.csv",
-    "ecl_standard_comparison.csv": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase2_Regulatory_Loss_Provisioning\\03_Problem3_Expected_Credit_Loss_IFRS9_CECL\\02_ECL_Modeling\\ecl_standard_comparison.csv",
-    "ecl_by_stage_chart.png": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase2_Regulatory_Loss_Provisioning\\03_Problem3_Expected_Credit_Loss_IFRS9_CECL\\02_ECL_Modeling\\ecl_by_stage_chart.png",
-    "ecl_standard_comparison_chart.png": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase2_Regulatory_Loss_Provisioning\\03_Problem3_Expected_Credit_Loss_IFRS9_CECL\\02_ECL_Modeling\\ecl_standard_comparison_chart.png"
+    "ecl_by_customer.csv": "<AMEX_PROJECT_ROOT>\\Phase2_Regulatory_Loss_Provisioning\\03_Problem3_Expected_Credit_Loss_IFRS9_CECL\\02_ECL_Modeling\\ecl_by_customer.csv",
+    "ecl_stage_summary.csv": "<AMEX_PROJECT_ROOT>\\Phase2_Regulatory_Loss_Provisioning\\03_Problem3_Expected_Credit_Loss_IFRS9_CECL\\02_ECL_Modeling\\ecl_stage_summary.csv",
+    "ecl_standard_comparison.csv": "<AMEX_PROJECT_ROOT>\\Phase2_Regulatory_Loss_Provisioning\\03_Problem3_Expected_Credit_Loss_IFRS9_CECL\\02_ECL_Modeling\\ecl_standard_comparison.csv",
+    "ecl_by_stage_chart.png": "<AMEX_PROJECT_ROOT>\\Phase2_Regulatory_Loss_Provisioning\\03_Problem3_Expected_Credit_Loss_IFRS9_CECL\\02_ECL_Modeling\\ecl_by_stage_chart.png",
+    "ecl_standard_comparison_chart.png": "<AMEX_PROJECT_ROOT>\\Phase2_Regulatory_Loss_Provisioning\\03_Problem3_Expected_Credit_Loss_IFRS9_CECL\\02_ECL_Modeling\\ecl_standard_comparison_chart.png"
   }
 }

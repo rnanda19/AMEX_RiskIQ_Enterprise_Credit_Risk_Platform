@@ -1,5 +1,7 @@
 # End-to-End / Integration Testing (Platform-Wide)
 
+> **Update 2026-12-29:** CI now builds, starts, smoke-tests (`scripts/smoke_test.py`) and load-tests every one of the 14 service containers on each pull request. The text below is the historical record.
+
 Real, current counts, verified 2026-09-09 directly against the repository:
 
 - `git grep -c "^def test_" -- '*.py'` (summed across files): **164 real

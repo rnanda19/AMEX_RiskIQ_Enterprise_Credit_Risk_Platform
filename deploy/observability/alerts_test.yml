@@ -1,0 +1,94 @@
+# promtool test rules deploy/observability/alerts_test.yml  - unit tests for the alert rules
+rule_files: [alerts.yml]
+evaluation_interval: 15s
+tests:
+  - interval: 15s
+    input_series:
+      - series: 'up{job="amex-riskiq",instance="p05-early-default:8002"}'
+        values: "0x8"
+    alert_rule_test:
+      - {eval_time: 2m, alertname: ServiceDown, exp_alerts: [{exp_labels: {severity: critical, job: amex-riskiq, instance: "p05-early-default:8002"}, exp_annotations: {summary: "p05-early-default:8002 is not answering", description: "Prometheus could not scrape this AMEX RiskIQ service for 1 minute."}}]}
+  - interval: 1m
+    input_series:
+      - series: 'amex_artifacts_loaded{service="p05_early_payment_default",instance="a"}'
+        values: "0x10"
+      - series: 'amex_artifact_integrity_failures_total{service="p05_early_payment_default",instance="a"}'
+        values: "0 1 1 1 1 1 1 1 1 1 1"
+    alert_rule_test:
+      - eval_time: 6m
+        alertname: ArtifactsNotLoaded
+        exp_alerts:
+          - exp_labels: {severity: critical, service: p05_early_payment_default}
+            exp_annotations: {summary: "p05_early_payment_default is running without its artifacts", description: "Its endpoints answer 503. Check the startup log for 'ARTIFACTS NOT LOADED' (docs/RUNBOOK.md)."}
+      - eval_time: 6m
+        alertname: ArtifactIntegrityFailure
+        exp_alerts:
+          - exp_labels: {severity: critical, service: p05_early_payment_default}
+            exp_annotations: {summary: "p05_early_payment_default: an artifact failed its SHA-256 fingerprint check", description: "Treat as a security incident: the deployed file is not the released one (docs/RUNBOOK.md)."}
+  - interval: 1m
+    input_series:
+      # 5% of requests are 5xx for 10 minutes
+      - series: 'amex_requests_total{service="p09_collections_optimization",route="/score",status="200"}'
+        values: "0+95x10"
+      - series: 'amex_requests_total{service="p09_collections_optimization",route="/score",status="500"}'
+        values: "0+5x10"
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: ServerErrors
+        exp_alerts:
+          - exp_labels: {severity: critical, service: p09_collections_optimization}
+            exp_annotations: {summary: "p09_collections_optimization returns server errors", description: "More than 1% of requests failed with 5xx in the last 5 minutes."}
+  - interval: 1m
+    input_series:
+      # every request slower than 100 ms
+      - series: 'amex_request_seconds_bucket{service="p06_dynamic_behavioral_scoring",route="/score",le="0.05"}'
+        values: "0x20"
+      - series: 'amex_request_seconds_bucket{service="p06_dynamic_behavioral_scoring",route="/score",le="0.1"}'
+        values: "0x20"
+      - series: 'amex_request_seconds_bucket{service="p06_dynamic_behavioral_scoring",route="/score",le="+Inf"}'
+        values: "0+60x20"
+    alert_rule_test:
+      - eval_time: 16m
+        alertname: LatencyAboveSLO
+        exp_alerts:
+          - exp_labels: {severity: warning, service: p06_dynamic_behavioral_scoring}
+            exp_annotations: {summary: "p06_dynamic_behavioral_scoring p95 latency above 50 ms", description: "p95 latency is 100ms over the last 5 minutes (objective 50 ms)."}
+  - interval: 1m
+    input_series:
+      - series: 'amex_unauthorised_total{service="p03_expected_credit_loss"}'
+        values: "0+120x10"
+      - series: 'amex_rate_limited_total{service="p03_expected_credit_loss",client="batch-job"}'
+        values: "0+60x15"
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: UnauthorisedRequestSpike
+        exp_alerts:
+          - exp_labels: {severity: warning, service: p03_expected_credit_loss}
+            exp_annotations: {summary: "p03_expected_credit_loss: more than 1 rejected request per second", description: "Requests without a valid X-API-Key - a misconfigured client or a probing attempt."}
+      - eval_time: 15m
+        alertname: ClientRateLimited
+        exp_alerts:
+          - exp_labels: {severity: warning, service: p03_expected_credit_loss, client: batch-job}
+            exp_annotations: {summary: "p03_expected_credit_loss: client batch-job is being rate limited", description: "A client keeps exceeding its per-client limit - a runaway job, a retry storm or abuse."}
+  - interval: 1m
+    input_series:
+      # healthy: 24% alerted (validated 24.24%) - no alert
+      - series: 'amex_decisions_total{service="p07_early_warning_system",decision="alert"}'
+        values: "0+24x70"
+      - series: 'amex_decisions_total{service="p07_early_warning_system",decision="no_alert"}'
+        values: "0+76x70"
+    alert_rule_test:
+      - {eval_time: 65m, alertname: EarlyWarningAlertRateDrift, exp_alerts: []}
+  - interval: 1m
+    input_series:
+      # 70% alerted for an hour: drift alert
+      - series: 'amex_decisions_total{service="p07_early_warning_system",decision="alert"}'
+        values: "0+70x70"
+      - series: 'amex_decisions_total{service="p07_early_warning_system",decision="no_alert"}'
+        values: "0+30x70"
+    alert_rule_test:
+      - eval_time: 65m
+        alertname: EarlyWarningAlertRateDrift
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations: {summary: "Early-warning alert share 70% - outside half-to-twice the validated 24.24%", description: "Population drift or a broken upstream feed - check the monitoring notebooks before acting on alerts."}

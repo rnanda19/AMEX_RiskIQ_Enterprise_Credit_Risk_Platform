@@ -1,5 +1,7 @@
 # Secrets Management -- Platform-Wide
 
+> **Update 2026-12-29:** the published dev-only placeholder key described below no longer exists in any service: without `API_KEY`/`AMEX_API_KEYS` the services fail closed (401). Kubernetes reads keys from the Secret `amex-api-keys`. The text below is the historical record.
+
 Real, current state, verified 2026-09-09 (`git grep -l API_KEY
 --include=".env.example"`).
 

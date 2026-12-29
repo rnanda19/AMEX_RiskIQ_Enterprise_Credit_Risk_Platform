@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 300" width="1280" height="300" font-family="Segoe UI, Inter, Arial, sans-serif">
+<defs>
+<linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#38bdf8"/></linearGradient>
+<radialGradient id="r1" cx="0.15" cy="0" r="0.8"><stop offset="0" stop-color="#3b82f6" stop-opacity="0.45"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/></radialGradient>
+<radialGradient id="r2" cx="0.95" cy="0.1" r="0.7"><stop offset="0" stop-color="#38bdf8" stop-opacity="0.35"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1280" height="300" rx="22" fill="#070b18"/>
+<rect width="1280" height="300" rx="22" fill="url(#r1)"/><rect width="1280" height="300" rx="22" fill="url(#r2)"/>
+<g stroke="url(#g)" stroke-width="2" fill="none" opacity="0.55">
+<path d="M760 230 C 860 120, 960 210, 1060 110 S 1200 90, 1240 60"/>
+<path d="M760 250 C 880 170, 980 240, 1080 160 S 1210 140, 1250 120" opacity="0.6"/>
+</g>
+<text x="60" y="118" font-size="58" font-weight="800" fill="url(#g)">AMEX RiskIQ</text>
+<text x="62" y="162" font-size="26" font-weight="600" fill="#e0f2fe">Enterprise Credit Risk Platform</text>
+<text x="62" y="206" font-size="18" fill="#bfd3f2">14 problems · 5 phases · 73 notebooks · 14 secured scoring APIs</text>
+<text x="62" y="236" font-size="16" fill="#9fb0d0">Kaggle AMEX Default Prediction · PD · IFRS9 / CECL · early warning · collections · profitability</text>
+</svg>

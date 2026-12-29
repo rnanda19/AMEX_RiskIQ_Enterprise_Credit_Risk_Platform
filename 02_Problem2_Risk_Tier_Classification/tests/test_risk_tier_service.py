@@ -17,9 +17,12 @@ _REAL_BUSINESS_RULE_THRESHOLDS = [
 
 def _expected_tier_for(pd_value):
     return assign_band(
-        pd_value, _REAL_BUSINESS_RULE_THRESHOLDS,
-        lower_key="pd_lower", upper_key="pd_upper",
-        label_key="risk_tier", order_key="tier_order",
+        pd_value,
+        _REAL_BUSINESS_RULE_THRESHOLDS,
+        lower_key="pd_lower",
+        upper_key="pd_upper",
+        label_key="risk_tier",
+        order_key="tier_order",
     )
 
 
@@ -30,7 +33,9 @@ def test_health_reports_champion_model(risk_tier_app):
     client = TestClient(risk_tier_app.app)
     resp = client.get("/health")
     assert resp.status_code == 200
-    assert resp.json() == {"status": "ok", "champion_model": "logistic_regression"}
+    body = resp.json()
+    assert body["status"] == "ok" and body["champion_model"] == "logistic_regression"
+    assert body["artifacts_loaded"] is True and body["load_error"] is None
 
 
 def test_policy_info_reports_real_tier_order_and_thresholds(risk_tier_app):

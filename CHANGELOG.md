@@ -7,7 +7,36 @@ this repository's git history (`git log`), grouped here so the platform's
 build story reads as one timeline. Nothing here is estimated or
 reconstructed -- every line traces to a real commit.
 
-## Unreleased
+## 1.0.0 - 2026-12-29 - platform upgrade to the FraudShield v1.2.0 standard
+
+- **Shared gateway for all 14 services** (`shared/riskiq_gateway.py`, vendored and drift-checked): SHA-256 fingerprint
+  check before every model/policy is opened (refuse on mismatch, `/ready` 503), named rotatable API keys with
+  constant-time compare and fail-closed default (the published fallback key and Problem 7's published fallback JWT
+  secret are gone), per-client rate limit with `Retry-After`, request-size and batch limits, security headers incl.
+  Cross-Origin-Resource-Policy, `X-Request-ID`, JSON logs without feature values or client identity, Prometheus
+  `/metrics`, `/health` and `/ready` on every service. slowapi removed.
+- **Real fixes found during the upgrade:** Problems 1-2's image could not unpickle the real XGBoost champion (xgboost
+  missing from `requirements-api.txt`); Problems 12-13 defaulted to a non-existent `data/data/...` profile path;
+  Problems 1-2 crashed at import without `AMEX_PROJECT_ROOT` (now start degraded with a sanitised reason); error
+  responses leaked exception text; Problem 11's in-memory feed could grow without bound (now capped, 409).
+- Reason codes for Problems 5, 6 and 9 now score all occluded rows in one prediction call (same numbers, tested
+  against the one-by-one computation); batch endpoints `/score/batch` for Problems 5 and 6.
+- **Platform**: one service registry generates 14 digest-pinned non-root read-only Dockerfiles, a full
+  docker-compose stack (14 services + Prometheus + Alertmanager + Grafana), Kubernetes base/staging/production
+  overlays (restricted Pod Security, default-deny NetworkPolicy, HPA, PDB, TLS ingress) and a Kyverno signed-image
+  policy; 8 alert rules with promtool tests; Grafana dashboard; runbook.
+- **CI/CD**: lint + type-check, tests on Python 3.11 and 3.12, generated-file checks, infrastructure validation, and
+  per-service container build → smoke test → k6 load test; Security (pip-audit, Trivy, SBOM, dependency review, ZAP);
+  signed multi-image release; staged deploy with rollback; Scorecard; grouped monthly Dependabot.
+- **MLOps / agents**: MLflow registration of the three committed real models (alias follows the production verdict),
+  Prefect flow over the 73 notebooks, MCP server with read-only tools.
+- **Accuracy and privacy**: README results and the website are generated from the saved results (stale counts and
+  statuses removed; the two Problem 1 AUC figures, 0.9620 holdout and 0.9615 re-scored reference, are both shown with
+  their source); local Windows paths removed from 73 notebooks, saved JSON results, three Word reports and docs
+  (notebooks now use `AMEX_PROJECT_ROOT` with auto-detection).
+- 342 tests (was 180).
+
+## Before 1.0.0 (historical record)
 
 - **Real CI failures found and fixed** after pushing the OAuth2/JWT pilot
   below: (1) `ci.yml`'s `unit-tests` job installs from

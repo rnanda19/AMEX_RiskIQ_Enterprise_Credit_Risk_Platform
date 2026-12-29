@@ -38,8 +38,7 @@ def test_score_endpoint_matches_direct_computation_exactly(real_bundle):
     thin wrapper, not a reimplementation."""
     for tier in real_bundle["tier_order"]:
         for pd_12m in (0.02, 0.15, 0.6):
-            r = client.post("/score", json={"pd_12m": pd_12m, "severity_tier": tier, "customer_id": "T1"},
-                             headers=AUTH)
+            r = client.post("/score", json={"pd_12m": pd_12m, "severity_tier": tier, "customer_id": "T1"}, headers=AUTH)
             assert r.status_code == 200
             api_result = r.json()
             direct_result = compute_ecl(pd_12m, tier, real_bundle)
@@ -55,8 +54,7 @@ def test_score_without_api_key_is_rejected():
 def test_score_top_reasons_matches_direct_explain_ecl(real_bundle):
     """The API's top_reasons must be bit-identical to calling explain_ecl() directly -- same
     thin-wrapper discipline as the score fields themselves."""
-    r = client.post("/score", json={"pd_12m": 0.4, "severity_tier": "Severe", "customer_id": "T1"},
-                     headers=AUTH)
+    r = client.post("/score", json={"pd_12m": 0.4, "severity_tier": "Severe", "customer_id": "T1"}, headers=AUTH)
     assert r.status_code == 200
     api_reasons = r.json()["top_reasons"]
     direct_reasons = explain_ecl(0.4, "Severe", real_bundle)
@@ -77,8 +75,9 @@ def test_pd_out_of_range_is_rejected_by_pydantic():
 
 
 def test_customer_id_is_echoed_back_when_provided():
-    r = client.post("/score", json={"pd_12m": 0.1, "severity_tier": "Low Severity", "customer_id": "ABC-123"},
-                     headers=AUTH)
+    r = client.post(
+        "/score", json={"pd_12m": 0.1, "severity_tier": "Low Severity", "customer_id": "ABC-123"}, headers=AUTH
+    )
     assert r.json()["customer_id"] == "ABC-123"
 
 

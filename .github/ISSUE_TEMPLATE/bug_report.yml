@@ -1,0 +1,39 @@
+name: Bug report
+description: Something does not work - a notebook, the scoring API, a report or the pipeline.
+title: "bug: "
+labels: [bug, triage]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: [Notebooks (problem 1-14), Saved results or reports, Scoring API (one of the 14 services), Gateway (riskiq_gateway.py), Kubernetes / compose, Prometheus / Grafana, MLflow / Prefect, MCP agent server, Website, CI/CD]
+    validations: {required: true}
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations: {required: true}
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Run notebook 36 ...\n2. ..."
+    validations: {required: true}
+  - type: textarea
+    id: logs
+    attributes:
+      label: Output or error
+      render: shell
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      placeholder: v1.0.0 / abc1234
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Data privacy
+      options:
+        - label: This issue contains no transaction data and no secrets.
+          required: true

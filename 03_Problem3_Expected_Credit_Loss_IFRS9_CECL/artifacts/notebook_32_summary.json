@@ -18,11 +18,11 @@
     77255633.18109769
   ],
   "output_files": {
-    "p3_statistical_validation.csv": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase2_Regulatory_Loss_Provisioning\\03_Problem3_Expected_Credit_Loss_IFRS9_CECL\\03_Validation_Deployment\\p3_statistical_validation.csv",
-    "p3_macro_sensitivity.csv": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase2_Regulatory_Loss_Provisioning\\03_Problem3_Expected_Credit_Loss_IFRS9_CECL\\03_Validation_Deployment\\p3_macro_sensitivity.csv",
-    "ecl_scoring_bundle.json": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase2_Regulatory_Loss_Provisioning\\03_Problem3_Expected_Credit_Loss_IFRS9_CECL\\03_Validation_Deployment\\ecl_scoring_bundle.json",
-    "ecl_calculator.py": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase2_Regulatory_Loss_Provisioning\\03_Problem3_Expected_Credit_Loss_IFRS9_CECL\\03_Validation_Deployment\\ecl_calculator.py",
-    "p3_deployment_readiness_checklist.csv": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase2_Regulatory_Loss_Provisioning\\03_Problem3_Expected_Credit_Loss_IFRS9_CECL\\03_Validation_Deployment\\p3_deployment_readiness_checklist.csv",
-    "macro_sensitivity_chart.png": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase2_Regulatory_Loss_Provisioning\\03_Problem3_Expected_Credit_Loss_IFRS9_CECL\\03_Validation_Deployment\\macro_sensitivity_chart.png"
+    "p3_statistical_validation.csv": "<AMEX_PROJECT_ROOT>\\Phase2_Regulatory_Loss_Provisioning\\03_Problem3_Expected_Credit_Loss_IFRS9_CECL\\03_Validation_Deployment\\p3_statistical_validation.csv",
+    "p3_macro_sensitivity.csv": "<AMEX_PROJECT_ROOT>\\Phase2_Regulatory_Loss_Provisioning\\03_Problem3_Expected_Credit_Loss_IFRS9_CECL\\03_Validation_Deployment\\p3_macro_sensitivity.csv",
+    "ecl_scoring_bundle.json": "<AMEX_PROJECT_ROOT>\\Phase2_Regulatory_Loss_Provisioning\\03_Problem3_Expected_Credit_Loss_IFRS9_CECL\\03_Validation_Deployment\\ecl_scoring_bundle.json",
+    "ecl_calculator.py": "<AMEX_PROJECT_ROOT>\\Phase2_Regulatory_Loss_Provisioning\\03_Problem3_Expected_Credit_Loss_IFRS9_CECL\\03_Validation_Deployment\\ecl_calculator.py",
+    "p3_deployment_readiness_checklist.csv": "<AMEX_PROJECT_ROOT>\\Phase2_Regulatory_Loss_Provisioning\\03_Problem3_Expected_Credit_Loss_IFRS9_CECL\\03_Validation_Deployment\\p3_deployment_readiness_checklist.csv",
+    "macro_sensitivity_chart.png": "<AMEX_PROJECT_ROOT>\\Phase2_Regulatory_Loss_Provisioning\\03_Problem3_Expected_Credit_Loss_IFRS9_CECL\\03_Validation_Deployment\\macro_sensitivity_chart.png"
   }
 }

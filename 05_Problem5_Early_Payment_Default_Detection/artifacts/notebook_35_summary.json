@@ -62,6 +62,6 @@
     9,
     12
   ],
-  "modeling_results_path": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase2_Regulatory_Loss_Provisioning\\05_Problem5_Early_Payment_Default_Detection\\modeling\\early_window_modeling_results.json",
+  "modeling_results_path": "<AMEX_PROJECT_ROOT>\\Phase2_Regulatory_Loss_Provisioning\\05_Problem5_Early_Payment_Default_Detection\\modeling\\early_window_modeling_results.json",
   "random_seed": 42
 }

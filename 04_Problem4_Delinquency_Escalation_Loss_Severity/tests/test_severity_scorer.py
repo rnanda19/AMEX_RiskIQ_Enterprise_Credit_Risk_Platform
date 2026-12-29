@@ -13,8 +13,9 @@ def test_top_contributing_features_ranks_by_real_magnitude(real_bundle, at_mean_
     top_feature = max(real_bundle["features"], key=lambda f: real_bundle["weights"][f])
     direction = real_bundle["directions"][top_feature]
     pushed = dict(at_mean_features)
-    pushed[top_feature] = (real_bundle["means"][top_feature]
-                            + 3 * real_bundle["stds"][top_feature] * (1 if direction >= 0 else -1))
+    pushed[top_feature] = real_bundle["means"][top_feature] + 3 * real_bundle["stds"][top_feature] * (
+        1 if direction >= 0 else -1
+    )
     reasons = top_contributing_features(pushed, real_bundle, n=5)
     assert reasons[0]["factor"] == top_feature
     magnitudes = [abs(r["contribution_to_severity_score"]) for r in reasons]
@@ -84,8 +85,9 @@ def test_higher_weighted_positive_direction_feature_raises_score(real_bundle, at
     top_feature = max(real_bundle["features"], key=lambda f: real_bundle["weights"][f])
     direction = real_bundle["directions"][top_feature]
     pushed = dict(at_mean_features)
-    pushed[top_feature] = (real_bundle["means"][top_feature]
-                            + 2 * real_bundle["stds"][top_feature] * (1 if direction >= 0 else -1))
+    pushed[top_feature] = real_bundle["means"][top_feature] + 2 * real_bundle["stds"][top_feature] * (
+        1 if direction >= 0 else -1
+    )
     baseline = score_customer(at_mean_features, real_bundle)
     result = score_customer(pushed, real_bundle)
     assert result["severity_score"] > baseline["severity_score"]

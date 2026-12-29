@@ -1,5 +1,7 @@
 # Model Registry (Platform-Wide)
 
+> **Update 2026-12-29:** `mlops/register_model.py` registers the three committed real models in MLflow, with the alias following the recorded production verdict. The text below is the historical record.
+
 This is a real, current index over every problem's model registry status,
 verified directly against the repository (`git ls-files`, `git grep`) on
 2026-09-09 -- not projected or assumed.

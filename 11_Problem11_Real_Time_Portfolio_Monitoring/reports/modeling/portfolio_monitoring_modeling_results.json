@@ -251,10 +251,10 @@
     "10": []
   },
   "chart_paths": {
-    "monthly_kpi_trend": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase4_Operational_Risk_Management\\11_Problem11_Real_Time_Portfolio_Monitoring\\reports\\charts\\notebook_59_monthly_kpi_trend.png",
-    "roc_curve": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase4_Operational_Risk_Management\\11_Problem11_Real_Time_Portfolio_Monitoring\\reports\\charts\\notebook_59_roc_curve.png",
-    "pr_curve": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase4_Operational_Risk_Management\\11_Problem11_Real_Time_Portfolio_Monitoring\\reports\\charts\\notebook_59_pr_curve.png",
-    "lift_by_candidate": "C:\\Users\\rnand\\Downloads\\amex-default-prediction\\AMEX_Enterprise_Credit_Risk_Platform\\Phase4_Operational_Risk_Management\\11_Problem11_Real_Time_Portfolio_Monitoring\\reports\\charts\\notebook_59_lift_by_candidate.png"
+    "monthly_kpi_trend": "<AMEX_PROJECT_ROOT>\\Phase4_Operational_Risk_Management\\11_Problem11_Real_Time_Portfolio_Monitoring\\reports\\charts\\notebook_59_monthly_kpi_trend.png",
+    "roc_curve": "<AMEX_PROJECT_ROOT>\\Phase4_Operational_Risk_Management\\11_Problem11_Real_Time_Portfolio_Monitoring\\reports\\charts\\notebook_59_roc_curve.png",
+    "pr_curve": "<AMEX_PROJECT_ROOT>\\Phase4_Operational_Risk_Management\\11_Problem11_Real_Time_Portfolio_Monitoring\\reports\\charts\\notebook_59_pr_curve.png",
+    "lift_by_candidate": "<AMEX_PROJECT_ROOT>\\Phase4_Operational_Risk_Management\\11_Problem11_Real_Time_Portfolio_Monitoring\\reports\\charts\\notebook_59_lift_by_candidate.png"
   },
   "random_seed": 42
 }

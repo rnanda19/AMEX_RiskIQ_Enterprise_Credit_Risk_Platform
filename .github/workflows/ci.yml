@@ -1,78 +1,206 @@
 name: CI
-
-# Runs on every push/PR touching main. Two checks (notebook syntax + tests), both fast
-# (seconds, not minutes) because neither touches the real Kaggle dataset or the real multi-GB
-# per-customer parquet files -- see shared/tests/ and each Problem's tests/ for how
-# synthetic-but-structurally-real fixtures (Problems 12-13's per-customer lookup tables) or the
-# real small deployable artifacts shipped in-repo (trained models/frozen policy JSON, Problems
-# 3-9, 11, 14) make that possible.
-# Lint/format/security checks live in a separate workflow -- see code-quality.yml.
 on:
   push:
     branches: [main]
   pull_request:
-    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CODE: shared scripts tests mlops orchestration agents .github/scripts
 
 jobs:
-  notebook-syntax-check:
-    name: Notebook syntax check (ast.parse every code cell)
+  quality:
+    name: Lint and type-check
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
-          python-version: "3.11"
-      - run: python scripts/check_notebook_syntax.py .
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements-dev.txt "mcp==2.4.1"
+      - name: black, isort, flake8 (max line 120), mypy
+        run: |
+          CODE="$CODE $(ls -d [01][0-9]_Problem*/src [01][0-9]_Problem*/tests)"
+          black --check $CODE
+          isort --check-only $CODE
+          flake8 $CODE
+          mypy
 
-  unit-tests:
-    name: Unit tests (shared/ + each Problem's tests/)
+  tests:
+    name: Tests (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - run: pip install -r requirements-dev.txt && pip install -e . --no-deps
+      # every suite runs in its own session: each Problem's conftest loads its own service module.
+      # The platform suite scores the REAL committed models (Problems 5, 6, 9) and frozen policies.
+      - name: Platform, shared and all 14 problem test suites
+        run: |
+          set -e
+          for s in tests shared/tests [01][0-9]_Problem*/tests; do
+            echo "::group::$s"; python -m pytest -o addopts="" -q --junitxml="junit-$(echo $s | tr / _).xml" "$s"; echo "::endgroup::"
+          done
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: pytest-report-${{ matrix.python-version }}
+          path: junit-*.xml
+
+  generated:
+    name: Notebooks, website and generated files are current
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
-          python-version: "3.11"
-      - run: pip install -r requirements-dev.txt
-      - run: python -m pytest shared/tests -v
-      - name: Problem 1 tests
-        run: python -m pytest 01_Problem1_Credit_Scoring_PD_Prediction/tests -v
-        if: hashFiles('01_Problem1_Credit_Scoring_PD_Prediction/tests/**') != ''
-      - name: Problem 2 tests
-        run: python -m pytest 02_Problem2_Risk_Tier_Classification/tests -v
-        if: hashFiles('02_Problem2_Risk_Tier_Classification/tests/**') != ''
-      - name: Problem 3 tests
-        run: python -m pytest 03_Problem3_Expected_Credit_Loss_IFRS9_CECL/tests -v
-        if: hashFiles('03_Problem3_Expected_Credit_Loss_IFRS9_CECL/tests/**') != ''
-      - name: Problem 4 tests
-        run: python -m pytest 04_Problem4_Delinquency_Escalation_Loss_Severity/tests -v
-        if: hashFiles('04_Problem4_Delinquency_Escalation_Loss_Severity/tests/**') != ''
-      - name: Problem 5 tests
-        run: python -m pytest 05_Problem5_Early_Payment_Default_Detection/tests -v
-        if: hashFiles('05_Problem5_Early_Payment_Default_Detection/tests/**') != ''
-      - name: Problem 6 tests
-        run: python -m pytest 06_Problem6_Dynamic_Behavioral_Credit_Scoring/tests -v
-        if: hashFiles('06_Problem6_Dynamic_Behavioral_Credit_Scoring/tests/**') != ''
-      - name: Problem 7 tests
-        run: python -m pytest 07_Problem7_Early_Warning_System/tests -v
-        if: hashFiles('07_Problem7_Early_Warning_System/tests/**') != ''
-      - name: Problem 8 tests
-        run: python -m pytest 08_Problem8_Roll_Rate_Modeling/tests -v
-        if: hashFiles('08_Problem8_Roll_Rate_Modeling/tests/**') != ''
-      - name: Problem 9 tests
-        run: python -m pytest 09_Problem9_Collections_Optimization/tests -v
-        if: hashFiles('09_Problem9_Collections_Optimization/tests/**') != ''
-      - name: Problem 10 tests
-        run: python -m pytest 10_Problem10_Credit_Line_Management/tests -v
-        if: hashFiles('10_Problem10_Credit_Line_Management/tests/**') != ''
-      - name: Problem 11 tests
-        run: python -m pytest 11_Problem11_Real_Time_Portfolio_Monitoring/tests -v
-        if: hashFiles('11_Problem11_Real_Time_Portfolio_Monitoring/tests/**') != ''
-      - name: Problem 12 tests
-        run: python -m pytest 12_Problem12_360_Customer_Intelligence/tests -v
-        if: hashFiles('12_Problem12_360_Customer_Intelligence/tests/**') != ''
-      - name: Problem 13 tests
-        run: python -m pytest 13_Problem13_Risk_Adjusted_Profitability_Modeling/tests -v
-        if: hashFiles('13_Problem13_Risk_Adjusted_Profitability_Modeling/tests/**') != ''
-      - name: Problem 14 tests
-        run: python -m pytest 14_Problem14_Executive_Decision_Support_Dashboard/tests -v
-        if: hashFiles('14_Problem14_Executive_Decision_Support_Dashboard/tests/**') != ''
+          python-version: "3.12"
+      - run: pip install packaging
+      - run: python scripts/check_notebook_syntax.py .
+      - run: python scripts/build_site.py --check
+      - run: python scripts/gen_platform.py --check
+      - run: python scripts/sync_gateway.py --check
+      - run: python scripts/fingerprint_artifacts.py --check
+      - run: python scripts/build_architecture.py --check
+      - run: python scripts/sanitize_paths.py --check
+      - name: Pinned requirements are installable on each image's Python version
+        run: python .github/scripts/check_pinned_python_compat.py
+
+  infrastructure:
+    name: Compose, Kubernetes and observability validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: docker compose config
+        run: API_KEY=ci docker compose config -q
+      - name: Install kustomize and kubeconform
+        run: |
+          curl -fsSL https://github.com/kubernetes-sigs/kustomize/releases/download/kustomize%2Fv5.6.0/kustomize_v5.6.0_linux_amd64.tar.gz | tar -xz
+          curl -fsSL https://github.com/yannh/kubeconform/releases/download/v0.8.0/kubeconform-linux-amd64.tar.gz | tar -xz
+      - name: Validate Kubernetes manifests (base, staging and production)
+        # schemas come from raw.githubusercontent.com, which throttles shared runners: cache them and retry
+        run: |
+          mkdir -p .kubeconform-cache
+          for k in deploy/k8s/base deploy/k8s/overlays/staging deploy/k8s/overlays/production; do
+            ./kustomize build "$k" > rendered.yaml
+            for attempt in 1 2 3 4; do
+              if ./kubeconform -strict -summary -kubernetes-version 1.31.0 -cache .kubeconform-cache rendered.yaml; then
+                break
+              fi
+              if [ "$attempt" = 4 ]; then exit 1; fi
+              echo "schema download failed - retry $attempt in $((attempt * 15)) s"; sleep $((attempt * 15))
+            done
+          done
+      - name: Validate the Kyverno image-signature policy (CRD schema)
+        run: |
+          for attempt in 1 2 3 4; do
+            if ./kubeconform -strict -summary -schema-location default \
+              -schema-location 'https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/{{.Group}}/{{.ResourceKind}}_{{.ResourceAPIVersion}}.json' \
+              deploy/k8s/policies/; then exit 0; fi
+            sleep $((attempt * 15))
+          done
+          exit 1
+      - name: Grafana dashboard, Prometheus config, alert rules (with unit tests) and Alertmanager config are valid
+        run: |
+          python3 -c "import json; d=json.load(open('deploy/observability/grafana/dashboards/amex-riskiq.json')); assert d['panels']"
+          P=prom/prometheus:v3.5.0@sha256:63805ebb8d2b3920190daf1cb14a60871b16fd38bed42b857a3182bc621f4996
+          docker run --rm -v "$PWD/deploy/observability:/etc/prometheus:ro" --entrypoint promtool $P \
+            check config /etc/prometheus/prometheus.yml
+          docker run --rm -v "$PWD/deploy/observability:/etc/prometheus:ro" -w /etc/prometheus --entrypoint promtool $P \
+            test rules alerts_test.yml
+          docker run --rm -v "$PWD/deploy/observability/alertmanager:/cfg:ro" --entrypoint amtool \
+            prom/alertmanager:v0.28.1@sha256:27c475db5fb156cab31d5c18a4251ac7ed567746a2483ff264516437a39b15ba \
+            check-config /cfg/alertmanager.yml
+
+  matrix:
+    name: Service matrix
+    runs-on: ubuntu-latest
+    outputs:
+      services: ${{ steps.m.outputs.services }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: m
+        run: echo "services=$(cat .github/service-matrix.json)" >> "$GITHUB_OUTPUT"
+
+  containers:
+    name: Container ${{ matrix.service.key }} (build, smoke, load test)
+    # build each image exactly as released, start it read-only, smoke-test it, then load-test it against the
+    # 50 ms p95 objective. Problems 1-2 run DEGRADED by design (their real champion model is not in this public
+    # repository): the smoke test proves they start, explain why and refuse to score; they are not load-tested.
+    needs: matrix
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        service: ${{ fromJSON(needs.matrix.outputs.services) }}
+    env:
+      KEY: ci-smoke-key-0123456789abcdef0123456789abcdef
+      PORT: ${{ matrix.service.port }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: ${{ matrix.service.context }}
+          file: ${{ matrix.service.dockerfile }}
+          tags: ${{ matrix.service.image }}:ci
+          load: true
+          cache-from: type=gha,scope=${{ matrix.service.image }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.service.image }}
+      - name: SYNTHETIC two-row profile fixture (Problems 12-13 only; the real profile is not in this repository)
+        if: matrix.service.mount == 'profile'
+        run: |
+          pip install "polars==1.43.2"
+          mkdir -p /tmp/profile && chmod 755 /tmp/profile
+          python3 .github/scripts/make_ci_fixture_parquet.py --module ${{ matrix.service.fixture_module }} \
+            --out /tmp/profile/${{ matrix.service.fixture_file }}
+      - name: Start the container (read-only root filesystem, API key on, rate limit off for the load test)
+        run: |
+          MOUNT=""
+          if [ "${{ matrix.service.mount }}" = "profile" ]; then MOUNT="-v /tmp/profile:/app/data:ro"; fi
+          docker run -d --name svc --read-only --tmpfs /tmp -p "$PORT:$PORT" $MOUNT \
+            -e API_KEY="$KEY" -e AMEX_RATE_LIMIT_RPS=0 ${{ matrix.service.image }}:ci
+          PROBE=/ready; if [ "${{ matrix.service.mount }}" = "model" ]; then PROBE=/health; fi
+          for i in $(seq 1 45); do
+            if curl -fs "http://127.0.0.1:$PORT$PROBE"; then echo; exit 0; fi
+            sleep 2
+          done
+          docker logs svc
+          exit 1
+      - name: Smoke test (health, readiness, auth, real request, headers, request id, metrics)
+        run: |
+          DEG=""; if [ "${{ matrix.service.mount }}" = "model" ]; then DEG="--expect-degraded"; fi
+          python3 scripts/smoke_test.py --service ${{ matrix.service.key }} --url "http://127.0.0.1:$PORT" --key "$KEY" $DEG
+      - name: Load test - 100 requests/s for 30 s, p95 under 50 ms, under 1% errors (k6)
+        if: matrix.service.mount != 'model'
+        run: |
+          set -o pipefail
+          docker run --rm --network host -v "$PWD/loadtest:/loadtest:ro" \
+            -e SERVICE=${{ matrix.service.key }} -e BASE_URL="http://127.0.0.1:$PORT" -e API_KEY="$KEY" \
+            grafana/k6:1.8.3@sha256:2cd9cd09e4119340a122aaf06f30cf3009c19db23b87954909fba0d3eda58e08 \
+            run --quiet /loadtest/score_load.js | tee loadtest-summary.json
+      - name: Load-test results in the job summary
+        if: always() && matrix.service.mount != 'model'
+        run: |
+          {
+            echo "### ${{ matrix.service.key }} load test - 100 requests/s for 30 s, one container, one worker"
+            echo '```json'; cat loadtest-summary.json 2>/dev/null || echo "{}"; echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Container log (JSON lines)
+        if: always()
+        run: docker logs svc 2>&1 | tail -n 20

@@ -1,5 +1,7 @@
 # Authentication Hardening -- Platform-Wide
 
+> **Update 2026-12-29:** authentication now comes from `shared/riskiq_gateway.py` on all 14 services - named, rotatable keys (`AMEX_API_KEYS`), constant-time compare, fail-closed with no published fallback key, per-client rate limiting (which now also protects Problem 7's `/token`). Problem 7's OAuth2/JWT pilot remains and no longer falls back to a published signing secret. The text below is the historical record of the pilot.
+
 Real, current state, verified 2026-09-09 (`grep -rln require_api_key
 --include="*.py"` for the 13 unchanged services; the OAuth2/JWT pilot
 below verified via a real running server, not just unit tests).
