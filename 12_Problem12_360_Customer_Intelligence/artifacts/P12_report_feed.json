@@ -1,0 +1,81 @@
+{
+  "bullets": [
+    "One unified score (ROC-AUC 0.9590) stays within the documented tolerance of the best single signal (0.9626); gap 95% CI -0.0040 to -0.0032.",
+    "The dollar figure is operational efficiency (one lookup instead of four), designed not to double-count Problems 9 and 10. The notebook's SMART text quotes the gross figure before hosting cost."
+  ],
+  "code": "P12",
+  "criteria": [
+    {
+      "criterion": "Profile completeness (no null field)",
+      "id": "P12-C1",
+      "observed": "true",
+      "source": "12_Problem12_360_Customer_Intelligence/src/customer_intelligence_deployment_policy.json",
+      "status": "Pass",
+      "threshold": "true"
+    },
+    {
+      "criterion": "Composite non-inferiority: gap CI lower bound",
+      "id": "P12-C2",
+      "observed": "-0.0040",
+      "source": "12_Problem12_360_Customer_Intelligence/src/customer_intelligence_deployment_policy.json",
+      "status": "Pass",
+      "threshold": ">= -0.005"
+    },
+    {
+      "criterion": "Every unified grade >= 10% of the population",
+      "id": "P12-C3",
+      "observed": "true",
+      "source": "12_Problem12_360_Customer_Intelligence/reports/modeling/customer_intelligence_modeling_results.json",
+      "status": "Pass",
+      "threshold": "true"
+    }
+  ],
+  "findings": [],
+  "kpis": [
+    {
+      "label": "Net benefit per cycle",
+      "note": "exact $1,275,022.00; Problem 14 aggregation (internal management estimate, unaudited)",
+      "tone": "good",
+      "value": "$1.28M"
+    },
+    {
+      "label": "Composite ROC-AUC",
+      "note": "unified score, reproduced holdout",
+      "tone": null,
+      "value": "0.9590"
+    },
+    {
+      "label": "Best single-signal AUC",
+      "note": "static PD (Problem 1 re-score)",
+      "tone": null,
+      "value": "0.9626"
+    },
+    {
+      "label": "Customers profiled",
+      "note": "303,660 in collections",
+      "tone": null,
+      "value": "447,695"
+    }
+  ],
+  "same_truth_sha256": "dc455ecde436584508103a1103a1a10ff2b9d7564054d275b11aef26a05a30a9",
+  "tables": {
+    "signals": {
+      "rows": [
+        {
+          "ROC-AUC": 0.959,
+          "signal": "unified composite"
+        },
+        {
+          "ROC-AUC": 0.9626,
+          "signal": "static PD"
+        },
+        {
+          "ROC-AUC": 0.9541,
+          "signal": "dynamic PD"
+        }
+      ],
+      "title": "Composite vs single signals (holdout)"
+    }
+  },
+  "verdict": "RECOMMENDED - every documented gate met"
+}

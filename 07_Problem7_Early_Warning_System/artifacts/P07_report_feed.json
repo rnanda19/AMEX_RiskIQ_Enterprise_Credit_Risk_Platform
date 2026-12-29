@@ -1,0 +1,252 @@
+{
+  "bullets": [
+    "Alerting at 10 or more deviations flags 24.24% of customers; their default rate is 1.67 times the base rate.",
+    "The superseded first run (lift below its own target) is kept as a dated historical record in the problem README."
+  ],
+  "code": "P07",
+  "criteria": [
+    {
+      "criterion": "Default-rate lift @ candidate=10 (reproduced)",
+      "id": "P07-V01",
+      "observed": "1.671",
+      "source": "07_Problem7_Early_Warning_System/reports/validation_deployment/early_warning_statistical_validation.csv",
+      "status": "Pass",
+      "threshold": ">=1.5x"
+    },
+    {
+      "criterion": "Lift 95% CI lower bound",
+      "id": "P07-V02",
+      "observed": "1.65",
+      "source": "07_Problem7_Early_Warning_System/reports/validation_deployment/early_warning_statistical_validation.csv",
+      "status": "Pass",
+      "threshold": ">1.0x"
+    },
+    {
+      "criterion": "Score-rank calibration monotonicity",
+      "id": "P07-V13",
+      "observed": "True",
+      "source": "07_Problem7_Early_Warning_System/reports/validation_deployment/early_warning_statistical_validation.csv",
+      "status": "Pass",
+      "threshold": "True"
+    },
+    {
+      "criterion": "Split-half score PSI",
+      "id": "P07-V14",
+      "observed": "0.0002",
+      "source": "07_Problem7_Early_Warning_System/reports/validation_deployment/early_warning_statistical_validation.csv",
+      "status": "Pass",
+      "threshold": "<0.1"
+    },
+    {
+      "criterion": "Default-rate lift KPI (Notebook 42 target)",
+      "id": "P07-V15",
+      "observed": "1.671",
+      "source": "07_Problem7_Early_Warning_System/reports/validation_deployment/early_warning_statistical_validation.csv",
+      "status": "Pass",
+      "threshold": ">=1.5x"
+    }
+  ],
+  "findings": [],
+  "kpis": [
+    {
+      "label": "Net benefit per cycle",
+      "note": "exact $2,912,145.00; Problem 14 aggregation (internal management estimate, unaudited)",
+      "tone": "good",
+      "value": "$2.91M"
+    },
+    {
+      "label": "Default-rate lift",
+      "note": "alerted vs base; 24.24% alerted",
+      "tone": null,
+      "value": "1.67x"
+    },
+    {
+      "label": "Alert capture rate",
+      "note": "share of defaulters alerted (recall)",
+      "tone": null,
+      "value": "0.4051"
+    },
+    {
+      "label": "Customers alerted",
+      "note": "min deviation count 10",
+      "tone": null,
+      "value": "21,428"
+    }
+  ],
+  "same_truth_sha256": "03e707f706bec38282d2c02cd3ee30a7d8584fdeb06985aab6972fb65391b2a7",
+  "tables": {
+    "candidates": {
+      "rows": [
+        {
+          "candidate_min_deviation_count": 1,
+          "default_rate_lift": 1.0011271047,
+          "meets_kpi_target": false,
+          "n_alerted": 88192,
+          "pct_alerted": 99.7771215875,
+          "recall": 0.9988958085
+        },
+        {
+          "candidate_min_deviation_count": 2,
+          "default_rate_lift": 1.0081746508,
+          "meets_kpi_target": false,
+          "n_alerted": 87045,
+          "pct_alerted": 98.4794488002,
+          "recall": 0.992844839
+        },
+        {
+          "candidate_min_deviation_count": 3,
+          "default_rate_lift": 1.0269948171,
+          "meets_kpi_target": false,
+          "n_alerted": 84127,
+          "pct_alerted": 95.1781330256,
+          "recall": 0.9774744932
+        },
+        {
+          "candidate_min_deviation_count": 5,
+          "default_rate_lift": 1.1221299183,
+          "meets_kpi_target": false,
+          "n_alerted": 69466,
+          "pct_alerted": 78.5912274152,
+          "recall": 0.881895676
+        },
+        {
+          "candidate_min_deviation_count": 8,
+          "default_rate_lift": 1.4075927708,
+          "meets_kpi_target": false,
+          "n_alerted": 37675,
+          "pct_alerted": 42.6240821822,
+          "recall": 0.5999734994
+        },
+        {
+          "candidate_min_deviation_count": 10,
+          "default_rate_lift": 1.6708508022,
+          "meets_kpi_target": true,
+          "n_alerted": 21428,
+          "pct_alerted": 24.242835647,
+          "recall": 0.4050616139
+        },
+        {
+          "candidate_min_deviation_count": 12,
+          "default_rate_lift": 1.9503967394,
+          "meets_kpi_target": true,
+          "n_alerted": 11183,
+          "pct_alerted": 12.6520268359,
+          "recall": 0.2467647189
+        },
+        {
+          "candidate_min_deviation_count": 15,
+          "default_rate_lift": 2.2548503079,
+          "meets_kpi_target": true,
+          "n_alerted": 3783,
+          "pct_alerted": 4.279944337,
+          "recall": 0.0965063381
+        },
+        {
+          "candidate_min_deviation_count": 20,
+          "default_rate_lift": 2.619523712,
+          "meets_kpi_target": true,
+          "n_alerted": 462,
+          "pct_alerted": 0.5226894749,
+          "recall": 0.0136919747
+        }
+      ],
+      "title": "Alert threshold candidates (Notebook 43)"
+    },
+    "validation": {
+      "rows": [
+        {
+          "pass": true,
+          "target": ">=1.5x",
+          "test": "Default-rate lift @ candidate=10 (reproduced)",
+          "value": "1.671"
+        },
+        {
+          "pass": true,
+          "target": ">1.0x",
+          "test": "Lift 95% CI lower bound",
+          "value": "1.65"
+        },
+        {
+          "pass": true,
+          "target": ">0.5 (reported)",
+          "test": "ROC-AUC (reproduced, secondary)",
+          "value": "0.6607"
+        },
+        {
+          "pass": true,
+          "target": ">0.5 (reported)",
+          "test": "ROC-AUC 95% CI lower bound",
+          "value": "0.6566"
+        },
+        {
+          "pass": true,
+          "target": ">0.2562 (no-skill, reported)",
+          "test": "PR-AUC (reproduced, secondary)",
+          "value": "0.4014"
+        },
+        {
+          "pass": true,
+          "target": "<0.6931 (reported)",
+          "test": "Log Loss (reproduced, secondary)",
+          "value": "0.6793"
+        },
+        {
+          "pass": true,
+          "target": "reported",
+          "test": "Accuracy @ candidate=10",
+          "value": "0.7089"
+        },
+        {
+          "pass": true,
+          "target": "reported",
+          "test": "Precision @ candidate=10",
+          "value": "0.428"
+        },
+        {
+          "pass": true,
+          "target": "reported",
+          "test": "Recall @ candidate=10",
+          "value": "0.4051"
+        },
+        {
+          "pass": true,
+          "target": "reported",
+          "test": "F1 @ candidate=10",
+          "value": "0.4162"
+        },
+        {
+          "pass": true,
+          "target": "reported",
+          "test": "Specificity @ candidate=10",
+          "value": "0.8136"
+        },
+        {
+          "pass": true,
+          "target": "reported",
+          "test": "MCC @ candidate=10",
+          "value": "0.2227"
+        },
+        {
+          "pass": true,
+          "target": "True",
+          "test": "Score-rank calibration monotonicity",
+          "value": "True"
+        },
+        {
+          "pass": true,
+          "target": "<0.1",
+          "test": "Split-half score PSI",
+          "value": "0.0002"
+        },
+        {
+          "pass": true,
+          "target": ">=1.5x",
+          "test": "Default-rate lift KPI (Notebook 42 target)",
+          "value": "1.671"
+        }
+      ],
+      "title": "Statistical validation (Notebook 44)"
+    }
+  },
+  "verdict": "RECOMMENDED - validated operating point meets the 1.5x lift target"
+}

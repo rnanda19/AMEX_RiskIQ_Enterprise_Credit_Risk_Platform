@@ -1,0 +1,4 @@
+indicator,value,note
+Loss prevented per cycle,$9.69M,"exact $9,690,840.00; Problem 14 aggregation (internal management estimate, unaudited)"
+Severe-to-Low default ratio,48.66x,"observed default rate, Severe vs Low tier"
+Tier-LGD loss estimate,$72.91M,flat-LGD estimate $53.47M

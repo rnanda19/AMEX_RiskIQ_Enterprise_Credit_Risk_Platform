@@ -1,0 +1,152 @@
+{
+  "bullets": [
+    "From only the first 3 statements the model reaches holdout AUC 0.9265 - 96.3% of the full-history champion.",
+    "All four K values meet the 80% retention target: K=3, K=6, K=9, K=12."
+  ],
+  "code": "P05",
+  "criteria": [
+    {
+      "criterion": "Holdout AUC (reproduced)",
+      "id": "P05-V01",
+      "observed": "0.9265",
+      "source": "05_Problem5_Early_Payment_Default_Detection/reports/validation_deployment/early_default_statistical_validation.csv",
+      "status": "Pass",
+      "threshold": ">0.5"
+    },
+    {
+      "criterion": "Holdout AUC 95% CI lower bound",
+      "id": "P05-V02",
+      "observed": "0.9248",
+      "source": "05_Problem5_Early_Payment_Default_Detection/reports/validation_deployment/early_default_statistical_validation.csv",
+      "status": "Pass",
+      "threshold": ">0.5"
+    },
+    {
+      "criterion": "Mean calibration gap (deciles)",
+      "id": "P05-V03",
+      "observed": "0.0026",
+      "source": "05_Problem5_Early_Payment_Default_Detection/reports/validation_deployment/early_default_statistical_validation.csv",
+      "status": "Pass",
+      "threshold": "<0.05"
+    },
+    {
+      "criterion": "Split-half score PSI",
+      "id": "P05-V04",
+      "observed": "0.0004",
+      "source": "05_Problem5_Early_Payment_Default_Detection/reports/validation_deployment/early_default_statistical_validation.csv",
+      "status": "Pass",
+      "threshold": "<0.1"
+    },
+    {
+      "criterion": "AUC retention vs. full history (K=3)",
+      "id": "P05-V05",
+      "observed": "96.3",
+      "source": "05_Problem5_Early_Payment_Default_Detection/reports/validation_deployment/early_default_statistical_validation.csv",
+      "status": "Pass",
+      "threshold": ">=80%"
+    }
+  ],
+  "findings": [],
+  "kpis": [
+    {
+      "label": "Loss prevented per cycle",
+      "note": "exact $4,898,250.00; Problem 14 aggregation (internal management estimate, unaudited)",
+      "tone": "good",
+      "value": "$4.90M"
+    },
+    {
+      "label": "Holdout AUC (K=3)",
+      "note": "91,783 holdout customers",
+      "tone": null,
+      "value": "0.9265"
+    },
+    {
+      "label": "AUC retention",
+      "note": "of the full-history champion AUC",
+      "tone": null,
+      "value": "96.3%"
+    },
+    {
+      "label": "Top-4% capture (K=3)",
+      "note": "share of defaulters in the riskiest 4%",
+      "tone": null,
+      "value": "0.4580"
+    }
+  ],
+  "same_truth_sha256": "f1355685dc8ca1f442b2b3bac8f4bc092d265f4b28451078fcb4e3eb3ca9bcab",
+  "tables": {
+    "by_k": {
+      "rows": [
+        {
+          "auc_retention_pct_of_full_history": 96.3086590758,
+          "holdout_amex_metric": 0.6555090642,
+          "holdout_auc": 0.926527492,
+          "holdout_top4pct_capture": 0.4579651603,
+          "k": 3,
+          "meets_kpi_target": true
+        },
+        {
+          "auc_retention_pct_of_full_history": 97.4354693068,
+          "holdout_amex_metric": 0.6925003758,
+          "holdout_auc": 0.9373678533,
+          "holdout_top4pct_capture": 0.5102667677,
+          "k": 6,
+          "meets_kpi_target": true
+        },
+        {
+          "auc_retention_pct_of_full_history": 98.4552360037,
+          "holdout_amex_metric": 0.7309654531,
+          "holdout_auc": 0.9471784133,
+          "holdout_top4pct_capture": 0.5675755281,
+          "k": 9,
+          "meets_kpi_target": true
+        },
+        {
+          "auc_retention_pct_of_full_history": 99.5400267739,
+          "holdout_amex_metric": 0.772812133,
+          "holdout_auc": 0.9576145307,
+          "holdout_top4pct_capture": 0.6303963646,
+          "k": 12,
+          "meets_kpi_target": true
+        }
+      ],
+      "title": "Early-window results by K statements"
+    },
+    "validation": {
+      "rows": [
+        {
+          "pass": true,
+          "target": ">0.5",
+          "test": "Holdout AUC (reproduced)",
+          "value": 0.9265
+        },
+        {
+          "pass": true,
+          "target": ">0.5",
+          "test": "Holdout AUC 95% CI lower bound",
+          "value": 0.9248
+        },
+        {
+          "pass": true,
+          "target": "<0.05",
+          "test": "Mean calibration gap (deciles)",
+          "value": 0.0026
+        },
+        {
+          "pass": true,
+          "target": "<0.1",
+          "test": "Split-half score PSI",
+          "value": 0.0004
+        },
+        {
+          "pass": true,
+          "target": ">=80%",
+          "test": "AUC retention vs. full history (K=3)",
+          "value": 96.3
+        }
+      ],
+      "title": "Statistical validation (Notebook 36)"
+    }
+  },
+  "verdict": "RECOMMENDED - early-window model meets every documented threshold"
+}

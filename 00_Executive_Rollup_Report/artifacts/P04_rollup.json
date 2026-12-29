@@ -1,0 +1,78 @@
+{
+  "criteria": [
+    {
+      "criterion": "Default-rate ratio top to bottom tier",
+      "id": "P04-C1",
+      "observed": "48.66",
+      "source": "04_Problem4_Delinquency_Escalation_Loss_Severity/docs/lgd_policy.json + reports/lgd_modeling/tier_validation_summary.json",
+      "status": "Pass",
+      "threshold": ">= 1.5"
+    },
+    {
+      "criterion": "Smallest tier population share (%)",
+      "id": "P04-C2",
+      "observed": "33.04",
+      "source": "04_Problem4_Delinquency_Escalation_Loss_Severity/docs/lgd_policy.json + reports/lgd_modeling/tier_validation_summary.json",
+      "status": "Pass",
+      "threshold": ">= 15.0"
+    },
+    {
+      "criterion": "Strictly monotonic default rate",
+      "id": "P04-C3",
+      "observed": "true",
+      "source": "04_Problem4_Delinquency_Escalation_Loss_Severity/docs/lgd_policy.json + reports/lgd_modeling/tier_validation_summary.json",
+      "status": "Pass",
+      "threshold": "true"
+    }
+  ],
+  "criteria_met": 3,
+  "criteria_total": 3,
+  "findings": [],
+  "folder": "04_Problem4_Delinquency_Escalation_Loss_Severity",
+  "headline_kpi": {
+    "label": "Loss prevented per cycle",
+    "note": "exact $9,690,840.00; Problem 14 aggregation (internal management estimate, unaudited)",
+    "tone": "good",
+    "value": "$9.69M"
+  },
+  "kpis": [
+    {
+      "label": "Loss prevented per cycle",
+      "note": "exact $9,690,840.00; Problem 14 aggregation (internal management estimate, unaudited)",
+      "tone": "good",
+      "value": "$9.69M"
+    },
+    {
+      "label": "Severe-to-Low default ratio",
+      "note": "observed default rate, Severe vs Low tier",
+      "tone": null,
+      "value": "48.66x"
+    },
+    {
+      "label": "Tier-LGD loss estimate",
+      "note": "flat-LGD estimate $53.47M",
+      "tone": null,
+      "value": "$72.91M"
+    }
+  ],
+  "method": "Severity score with tiered LGD",
+  "problem_number": 4,
+  "question": "How severe will a default be (loss given default by tier)?",
+  "recommended_for_production": true,
+  "report_pack": {
+    "charts": "04_Problem4_Delinquency_Escalation_Loss_Severity/reports/charts",
+    "excel": "04_Problem4_Delinquency_Escalation_Loss_Severity/reports/excel/P04_Executive_Report.xlsx",
+    "html": "04_Problem4_Delinquency_Escalation_Loss_Severity/reports/html/P04_Executive_Report.html",
+    "pdf": "04_Problem4_Delinquency_Escalation_Loss_Severity/reports/pdf/P04_Executive_Report.pdf",
+    "powerbi": "04_Problem4_Delinquency_Escalation_Loss_Severity/reports/powerbi/P04_Power_BI_Dashboard.pbix",
+    "powerbi_dir": "04_Problem4_Delinquency_Escalation_Loss_Severity/reports/powerbi",
+    "powerpoint": "04_Problem4_Delinquency_Escalation_Loss_Severity/reports/powerpoint/P04_Executive_Report.pptx",
+    "word": "04_Problem4_Delinquency_Escalation_Loss_Severity/reports/word/P04_Executive_Report.docx"
+  },
+  "same_truth_sha256": "9c99e3fb6d2f43cb04edb3ec73c3c7a3df01974b9273ee6e8d716bd5fa8ecb1b",
+  "title": "Delinquency Escalation / Loss Severity",
+  "unit": "P04",
+  "value_per_cycle": "$9.69M",
+  "value_per_cycle_usd": 9690840.0,
+  "verdict": "RECOMMENDED - severity tiers validated"
+}

@@ -1,0 +1,2 @@
+model,holdout ROC-AUC,holdout AMEX metric,source
+xgboost,0.962,0.7936,01_.../models/README.md; 02_.../docs/risk_tier_rollup.json

@@ -1,0 +1,61 @@
+{
+  "criteria": [],
+  "criteria_met": 0,
+  "criteria_total": 0,
+  "findings": [
+    "Source conflict: Problems 7, 11-13 and Problem 14's aggregation record a re-scored reference AUC of 0.9615; Problem 1's own registry records 0.9620. Reports use the registry value; confirm the current run on the laptop."
+  ],
+  "folder": "01_Problem1_Credit_Scoring_PD_Prediction",
+  "headline_kpi": {
+    "label": "Champion holdout ROC-AUC",
+    "note": "xgboost (Notebook 05 registry)",
+    "tone": null,
+    "value": "0.9620"
+  },
+  "kpis": [
+    {
+      "label": "Champion holdout ROC-AUC",
+      "note": "xgboost (Notebook 05 registry)",
+      "tone": null,
+      "value": "0.9620"
+    },
+    {
+      "label": "Holdout AMEX metric",
+      "note": "0.5 x normalised Gini + 0.5 x top-4% capture",
+      "tone": null,
+      "value": "0.7936"
+    },
+    {
+      "label": "Champion model",
+      "note": "selected in Notebook 05, registered in Notebook 09",
+      "tone": null,
+      "value": "xgboost"
+    },
+    {
+      "label": "Value per cycle",
+      "note": "no standalone dollar figure exists for this problem",
+      "tone": null,
+      "value": "N/A (foundational)"
+    }
+  ],
+  "method": "XGBoost champion",
+  "problem_number": 1,
+  "question": "Which customers will default? A static probability of default (PD) for every customer.",
+  "recommended_for_production": null,
+  "report_pack": {
+    "charts": "01_Problem1_Credit_Scoring_PD_Prediction/reports/charts",
+    "excel": "01_Problem1_Credit_Scoring_PD_Prediction/reports/excel/P01_Executive_Report.xlsx",
+    "html": "01_Problem1_Credit_Scoring_PD_Prediction/reports/html/P01_Executive_Report.html",
+    "pdf": "01_Problem1_Credit_Scoring_PD_Prediction/reports/pdf/P01_Executive_Report.pdf",
+    "powerbi": "01_Problem1_Credit_Scoring_PD_Prediction/reports/powerbi/P01_Power_BI_Dashboard.pbix",
+    "powerbi_dir": "01_Problem1_Credit_Scoring_PD_Prediction/reports/powerbi",
+    "powerpoint": "01_Problem1_Credit_Scoring_PD_Prediction/reports/powerpoint/P01_Executive_Report.pptx",
+    "word": "01_Problem1_Credit_Scoring_PD_Prediction/reports/word/P01_Executive_Report.docx"
+  },
+  "same_truth_sha256": "6f11cee94349485b8a5a54a79fd51e9e4624b4395aee8d6a52e41fd0d1f2da65",
+  "title": "Credit Scoring (Static PD)",
+  "unit": "P01",
+  "value_per_cycle": "N/A (foundational)",
+  "value_per_cycle_usd": null,
+  "verdict": "FOUNDATIONAL MODEL - champion registered; feeds Problems 2, 3, 6, 10, 12, 13"
+}

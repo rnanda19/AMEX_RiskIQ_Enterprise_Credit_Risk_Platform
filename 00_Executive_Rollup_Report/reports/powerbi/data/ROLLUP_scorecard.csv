@@ -1,0 +1,15 @@
+#,problem,value per cycle,headline KPI,criteria met,verdict
+1,Credit Scoring (Static PD),N/A (foundational),Champion holdout ROC-AUC: 0.9620,0 of 0,"FOUNDATIONAL MODEL - champion registered; feeds Problems 2, 3, 6, 10, 12, 13"
+2,Risk Tier Classification,N/A (foundational),"Spearman(tier, default): 0.7266",4 of 4,FOUNDATIONAL - tiers validated (rank ordering and stability)
+3,Expected Credit Loss (IFRS9/CECL),$4.62M,Reserve accuracy gain: $4.62M,2 of 2,RECOMMENDED - IFRS 9 / CECL engine validated
+4,Delinquency Escalation / Loss Severity,$9.69M,Loss prevented per cycle: $9.69M,3 of 3,RECOMMENDED - severity tiers validated
+5,Early Payment Default Detection,$4.90M,Loss prevented per cycle: $4.90M,5 of 5,RECOMMENDED - early-window model meets every documented threshold
+6,Dynamic / Behavioral Credit Scoring,$8.49M,Net benefit per cycle: $8.49M,11 of 11,RECOMMENDED - behavioral score meets every documented threshold
+7,Early Warning System,$2.91M,Net benefit per cycle: $2.91M,5 of 5,RECOMMENDED - validated operating point meets the 1.5x lift target
+8,Roll-Rate Modeling,$315.8K,Net benefit per cycle: $315.8K,11 of 11,RECOMMENDED - monotonicity and coherence gates met
+9,Collections Optimization,$341.91M,Net benefit per cycle: $341.91M,1 of 1,RECOMMENDED - propensity model meets its documented threshold
+10,Credit Line Management,$2.21M,Net benefit per cycle: $2.21M,1 of 3,SOURCE CONFLICT - committed validation not met; Problem 14 aggregation counts it as recommended
+11,Real-Time Portfolio Monitoring,$2.37M,Net benefit per cycle: $2.37M,5 of 5,RECOMMENDED - cohort lift meets the 1.3x target
+12,360 Degree Customer Intelligence,$1.28M,Net benefit per cycle: $1.28M,3 of 3,RECOMMENDED - every documented gate met
+13,Risk-Adjusted Profitability Modeling,$58.06M,Net benefit per cycle: $58.06M,3 of 3,RECOMMENDED - every documented gate met
+14,Executive Decision Support Dashboard,$432.13M,Total platform net value per cycle: $432.13M,3 of 3,RECOMMENDED - aggregation gates met

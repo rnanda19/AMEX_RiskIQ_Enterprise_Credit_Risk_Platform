@@ -1,0 +1,21 @@
+{
+  "criteria": [
+    {
+      "criterion": "Default rate strictly rises Stage 1 -> 2 -> 3",
+      "id": "P03-C1",
+      "source": "03_Problem3_Expected_Credit_Loss_IFRS9_CECL/docs/ecl_policy.json + reports/ecl_modeling/ecl_stage_summary.csv",
+      "threshold": "true"
+    },
+    {
+      "criterion": "Stage 3 share of portfolio (%)",
+      "id": "P03-C2",
+      "source": "03_Problem3_Expected_Credit_Loss_IFRS9_CECL/docs/ecl_policy.json + reports/ecl_modeling/ecl_stage_summary.csv",
+      "threshold": "0.5 to 25.0"
+    }
+  ],
+  "criteria_label": "documented thresholds",
+  "no_criteria_note": null,
+  "note": "Thresholds as documented by the problem's policy notebook (docs/*policy*.json) and its saved statistical-validation table; not frozen with a hash before modelling. Observed values live in the criteria CSV.",
+  "problem": "Expected Credit Loss (IFRS9/CECL)",
+  "unit": "P03"
+}

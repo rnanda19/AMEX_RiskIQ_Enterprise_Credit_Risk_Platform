@@ -1,0 +1,148 @@
+{
+  "criteria": [
+    {
+      "criterion": "Holdout AUC-ROC (reproduced)",
+      "id": "P06-V01",
+      "observed": "0.9541",
+      "source": "06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/validation_deployment/dynamic_behavioral_statistical_validation.csv",
+      "status": "Pass",
+      "threshold": ">0.5"
+    },
+    {
+      "criterion": "Holdout AUC-ROC 95% CI lower bound",
+      "id": "P06-V02",
+      "observed": "0.9528",
+      "source": "06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/validation_deployment/dynamic_behavioral_statistical_validation.csv",
+      "status": "Pass",
+      "threshold": ">0.5"
+    },
+    {
+      "criterion": "Holdout PR-AUC (reproduced)",
+      "id": "P06-V03",
+      "observed": "0.8796",
+      "source": "06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/validation_deployment/dynamic_behavioral_statistical_validation.csv",
+      "status": "Pass",
+      "threshold": ">0.2575 (no-skill)"
+    },
+    {
+      "criterion": "Holdout PR-AUC 95% CI lower bound",
+      "id": "P06-V04",
+      "observed": "0.8759",
+      "source": "06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/validation_deployment/dynamic_behavioral_statistical_validation.csv",
+      "status": "Pass",
+      "threshold": ">0.2575 (no-skill)"
+    },
+    {
+      "criterion": "Holdout Log Loss (reproduced)",
+      "id": "P06-V05",
+      "observed": "0.2367",
+      "source": "06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/validation_deployment/dynamic_behavioral_statistical_validation.csv",
+      "status": "Pass",
+      "threshold": "<0.6931"
+    },
+    {
+      "criterion": "Holdout AMEX competition metric (reproduced)",
+      "id": "P06-V06",
+      "observed": "0.7609",
+      "source": "06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/validation_deployment/dynamic_behavioral_statistical_validation.csv",
+      "status": "Pass",
+      "threshold": ">0"
+    },
+    {
+      "criterion": "MCC @ 0.50 threshold",
+      "id": "P06-V12",
+      "observed": "0.7203",
+      "source": "06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/validation_deployment/dynamic_behavioral_statistical_validation.csv",
+      "status": "Pass",
+      "threshold": ">0"
+    },
+    {
+      "criterion": "MCC @ F1-optimal threshold (0.411)",
+      "id": "P06-V18",
+      "observed": "0.7267",
+      "source": "06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/validation_deployment/dynamic_behavioral_statistical_validation.csv",
+      "status": "Pass",
+      "threshold": ">0"
+    },
+    {
+      "criterion": "Mean calibration gap (deciles)",
+      "id": "P06-V19",
+      "observed": "0.0037",
+      "source": "06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/validation_deployment/dynamic_behavioral_statistical_validation.csv",
+      "status": "Pass",
+      "threshold": "<0.05"
+    },
+    {
+      "criterion": "Split-half score PSI",
+      "id": "P06-V20",
+      "observed": "0.0003",
+      "source": "06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/validation_deployment/dynamic_behavioral_statistical_validation.csv",
+      "status": "Pass",
+      "threshold": "<0.1"
+    },
+    {
+      "criterion": "AUC retention vs. full history (W=3)",
+      "id": "P06-V21",
+      "observed": "99.2",
+      "source": "06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/validation_deployment/dynamic_behavioral_statistical_validation.csv",
+      "status": "Pass",
+      "threshold": ">=80%"
+    }
+  ],
+  "criteria_met": 11,
+  "criteria_total": 11,
+  "findings": [],
+  "folder": "06_Problem6_Dynamic_Behavioral_Credit_Scoring",
+  "headline_kpi": {
+    "label": "Net benefit per cycle",
+    "note": "exact $8,491,170.00; Problem 14 aggregation (internal management estimate, unaudited)",
+    "tone": "good",
+    "value": "$8.49M"
+  },
+  "kpis": [
+    {
+      "label": "Net benefit per cycle",
+      "note": "exact $8,491,170.00; Problem 14 aggregation (internal management estimate, unaudited)",
+      "tone": "good",
+      "value": "$8.49M"
+    },
+    {
+      "label": "Holdout AUC-ROC (W=3)",
+      "note": "89,569 holdout customers",
+      "tone": null,
+      "value": "0.9541"
+    },
+    {
+      "label": "Defaulter capture rate",
+      "note": "recall at the F1-optimal threshold",
+      "tone": null,
+      "value": "0.8385"
+    },
+    {
+      "label": "AUC retention",
+      "note": "of the full-history champion AUC",
+      "tone": null,
+      "value": "99.2%"
+    }
+  ],
+  "method": "XGBoost on the last W=3 statements",
+  "problem_number": 6,
+  "question": "Does a recency-weighted behavioral score keep its power?",
+  "recommended_for_production": true,
+  "report_pack": {
+    "charts": "06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/charts",
+    "excel": "06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/excel/P06_Executive_Report.xlsx",
+    "html": "06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/html/P06_Executive_Report.html",
+    "pdf": "06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/pdf/P06_Executive_Report.pdf",
+    "powerbi": "06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/powerbi/P06_Power_BI_Dashboard.pbix",
+    "powerbi_dir": "06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/powerbi",
+    "powerpoint": "06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/powerpoint/P06_Executive_Report.pptx",
+    "word": "06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/word/P06_Executive_Report.docx"
+  },
+  "same_truth_sha256": "fe4c7e914e14262b97cf4a8eab6dcae6c7a2bfa887cc0030761506f4cdb60565",
+  "title": "Dynamic / Behavioral Credit Scoring",
+  "unit": "P06",
+  "value_per_cycle": "$8.49M",
+  "value_per_cycle_usd": 8491170.0,
+  "verdict": "RECOMMENDED - behavioral score meets every documented threshold"
+}

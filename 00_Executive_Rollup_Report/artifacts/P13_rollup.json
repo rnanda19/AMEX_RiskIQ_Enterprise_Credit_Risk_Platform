@@ -1,0 +1,72 @@
+{
+  "criteria": [
+    {
+      "criterion": "Default rate falls Low -> High profitability",
+      "id": "P13-C1",
+      "observed": "true",
+      "source": "13_Problem13_Risk_Adjusted_Profitability_Modeling/src/profitability_deployment_policy.json",
+      "status": "Pass",
+      "threshold": "true"
+    },
+    {
+      "criterion": "Risk-adjustment materiality (Spearman, with CI)",
+      "id": "P13-C2",
+      "observed": "-0.9784",
+      "source": "13_Problem13_Risk_Adjusted_Profitability_Modeling/src/profitability_deployment_policy.json",
+      "status": "Pass",
+      "threshold": "<= -0.15"
+    },
+    {
+      "criterion": "Every profitability tier >= 10% of the population",
+      "id": "P13-C3",
+      "observed": "true",
+      "source": "13_Problem13_Risk_Adjusted_Profitability_Modeling/reports/modeling/profitability_modeling_results.json",
+      "status": "Pass",
+      "threshold": "true"
+    }
+  ],
+  "criteria_met": 3,
+  "criteria_total": 3,
+  "findings": [],
+  "folder": "13_Problem13_Risk_Adjusted_Profitability_Modeling",
+  "headline_kpi": {
+    "label": "Net benefit per cycle",
+    "note": "exact $58,060,687.58; Problem 14 aggregation (internal management estimate, unaudited)",
+    "tone": "good",
+    "value": "$58.06M"
+  },
+  "kpis": [
+    {
+      "label": "Net benefit per cycle",
+      "note": "exact $58,060,687.58; Problem 14 aggregation (internal management estimate, unaudited)",
+      "tone": "good",
+      "value": "$58.06M"
+    },
+    {
+      "label": "Spearman(risk, profitability)",
+      "note": "reproduced holdout; target <= -0.15",
+      "tone": null,
+      "value": "-0.9784"
+    }
+  ],
+  "method": "PD-adjusted revenue minus expected loss",
+  "problem_number": 13,
+  "question": "Which customers are profitable after risk?",
+  "recommended_for_production": true,
+  "report_pack": {
+    "charts": "13_Problem13_Risk_Adjusted_Profitability_Modeling/reports/charts",
+    "excel": "13_Problem13_Risk_Adjusted_Profitability_Modeling/reports/excel/P13_Executive_Report.xlsx",
+    "html": "13_Problem13_Risk_Adjusted_Profitability_Modeling/reports/html/P13_Executive_Report.html",
+    "pdf": "13_Problem13_Risk_Adjusted_Profitability_Modeling/reports/pdf/P13_Executive_Report.pdf",
+    "powerbi": "13_Problem13_Risk_Adjusted_Profitability_Modeling/reports/powerbi/P13_Power_BI_Dashboard.pbix",
+    "powerbi_dir": "13_Problem13_Risk_Adjusted_Profitability_Modeling/reports/powerbi",
+    "powerpoint": "13_Problem13_Risk_Adjusted_Profitability_Modeling/reports/powerpoint/P13_Executive_Report.pptx",
+    "word": "13_Problem13_Risk_Adjusted_Profitability_Modeling/reports/word/P13_Executive_Report.docx"
+  },
+  "same_truth_sha256": "f3c1329b0da784fc98382e22308b4837f83047141c3ee0f81ae1481ccdeb9863",
+  "title": "Risk-Adjusted Profitability Modeling",
+  "unit": "P13",
+  "value_per_cycle": "$58.06M",
+  "value_per_cycle_usd": 58060687.58,
+  "verdict": "RECOMMENDED - every documented gate met"
+}

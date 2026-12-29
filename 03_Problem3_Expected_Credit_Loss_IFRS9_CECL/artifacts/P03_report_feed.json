@@ -1,0 +1,135 @@
+{
+  "bullets": [
+    "IFRS 9 staged provision $72.45M vs CECL $73.05M on 91,783 holdout customers; flat-LGD baseline $67.83M.",
+    "Reserve accuracy gain $4.62M - a provisioning-accuracy figure, kept beside (never added to) the platform's value total.",
+    "Standalone calculator self-test: 91,783 customers, 0 mismatches; stage PSI 1.28e-05 (stable)."
+  ],
+  "code": "P03",
+  "criteria": [
+    {
+      "criterion": "Default rate strictly rises Stage 1 -> 2 -> 3",
+      "id": "P03-C1",
+      "observed": "true",
+      "source": "03_Problem3_Expected_Credit_Loss_IFRS9_CECL/docs/ecl_policy.json + reports/ecl_modeling/ecl_stage_summary.csv",
+      "status": "Pass",
+      "threshold": "true"
+    },
+    {
+      "criterion": "Stage 3 share of portfolio (%)",
+      "id": "P03-C2",
+      "observed": "23.13",
+      "source": "03_Problem3_Expected_Credit_Loss_IFRS9_CECL/docs/ecl_policy.json + reports/ecl_modeling/ecl_stage_summary.csv",
+      "status": "Pass",
+      "threshold": "0.5 to 25.0"
+    }
+  ],
+  "findings": [],
+  "kpis": [
+    {
+      "label": "Reserve accuracy gain",
+      "note": "exact $4,617,593.08; Problem 14 aggregation (internal management estimate, unaudited)",
+      "tone": "good",
+      "value": "$4.62M"
+    },
+    {
+      "label": "IFRS 9 ECL",
+      "note": "holdout portfolio of 91,783",
+      "tone": null,
+      "value": "$72.45M"
+    },
+    {
+      "label": "CECL ECL",
+      "note": "lifetime loss for every account",
+      "tone": null,
+      "value": "$73.05M"
+    },
+    {
+      "label": "Flat-LGD baseline",
+      "note": "Notebook 08, flat 45% LGD",
+      "tone": null,
+      "value": "$67.83M"
+    },
+    {
+      "label": "Stage PSI (holdout)",
+      "note": "stable",
+      "tone": null,
+      "value": "1.28e-05"
+    }
+  ],
+  "same_truth_sha256": "3ed297ae390f7ac7c5ecd3ef509be4176f7777c9303a3c0faa20f632e8eacb8c",
+  "tables": {
+    "comparison": {
+      "rows": [
+        {
+          "change vs Notebook 08 (USD)": 0.0,
+          "methodology": "Notebook 08: Basel/IFRS9, flat 45% LGD, outcome-based Stage 3",
+          "total (USD)": 67830905.87421922
+        },
+        {
+          "change vs Notebook 08 (USD)": 4617593.071269497,
+          "methodology": "Notebook 31: IFRS9 staged, tier-LGD, outcome-free staging",
+          "total (USD)": 72448498.94548872
+        },
+        {
+          "change vs Notebook 08 (USD)": 5221016.69374232,
+          "methodology": "Notebook 31: CECL lifetime-for-all, tier-LGD, no staging",
+          "total (USD)": 73051922.56796154
+        }
+      ],
+      "title": "ECL by methodology"
+    },
+    "macro": {
+      "rows": [
+        {
+          "pd_multiplier": 0.85,
+          "probability": 0.2,
+          "scenario": "Upside",
+          "scenario provision (USD)": 62509011.40669476
+        },
+        {
+          "pd_multiplier": 1.0,
+          "probability": 0.5,
+          "scenario": "Baseline",
+          "scenario provision (USD)": 73540013.4196409
+        },
+        {
+          "pd_multiplier": 1.35,
+          "probability": 0.3,
+          "scenario": "Downside",
+          "scenario provision (USD)": 77255633.18109769
+        }
+      ],
+      "title": "Macro scenario sensitivity"
+    },
+    "stages": {
+      "rows": [
+        {
+          "average 12m PD": 0.0138937662,
+          "customers": 30281,
+          "observed default rate": 0.0124170272,
+          "share of portfolio": 0.329919484,
+          "stage": 1,
+          "stage ECL (USD)": 622565.5529249646
+        },
+        {
+          "average 12m PD": 0.1415964516,
+          "customers": 40277,
+          "observed default rate": 0.1422648161,
+          "share of portfolio": 0.4388285412,
+          "stage": 2,
+          "stage ECL (USD)": 25425068.3402996
+        },
+        {
+          "average 12m PD": 0.8291819293,
+          "customers": 21225,
+          "observed default rate": 0.8320376914,
+          "share of portfolio": 0.2312519748,
+          "stage": 3,
+          "stage ECL (USD)": 46400865.05226416
+        }
+      ],
+      "title": "IFRS 9 stage summary"
+    }
+  },
+  "verdict": "RECOMMENDED - IFRS 9 / CECL engine validated"
+}

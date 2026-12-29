@@ -1,0 +1,5 @@
+item,detail
+dataset,Kaggle American Express Default Prediction (amex-default-prediction)
+licence,Kaggle competition rules; the raw data is not redistributed here
+source 1,06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/modeling/dynamic_behavioral_scoring_modeling_results.json
+source 2,06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/validation_deployment/dynamic_behavioral_statistical_validation.csv

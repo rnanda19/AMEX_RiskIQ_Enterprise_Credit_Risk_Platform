@@ -1,0 +1,8 @@
+{
+  "criteria": [],
+  "criteria_label": "documented thresholds",
+  "no_criteria_note": "Problem 1's notebooks state KPI definitions but no numeric pass/fail threshold.",
+  "note": "Thresholds as documented by the problem's policy notebook (docs/*policy*.json) and its saved statistical-validation table; not frozen with a hash before modelling. Observed values live in the criteria CSV.",
+  "problem": "Credit Scoring (Static PD)",
+  "unit": "P01"
+}

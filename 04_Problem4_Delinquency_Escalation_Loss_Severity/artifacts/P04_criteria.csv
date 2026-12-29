@@ -1,0 +1,4 @@
+id,criterion,threshold,observed,status,source
+P04-C1,Default-rate ratio top to bottom tier,>= 1.5,48.66,Pass,04_Problem4_Delinquency_Escalation_Loss_Severity/docs/lgd_policy.json + reports/lgd_modeling/tier_validation_summary.json
+P04-C2,Smallest tier population share (%),>= 15.0,33.04,Pass,04_Problem4_Delinquency_Escalation_Loss_Severity/docs/lgd_policy.json + reports/lgd_modeling/tier_validation_summary.json
+P04-C3,Strictly monotonic default rate,true,true,Pass,04_Problem4_Delinquency_Escalation_Loss_Severity/docs/lgd_policy.json + reports/lgd_modeling/tier_validation_summary.json

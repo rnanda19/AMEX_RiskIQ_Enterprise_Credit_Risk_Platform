@@ -1,0 +1,15 @@
+{
+  "criteria": [
+    {
+      "criterion": "Propensity-to-cure holdout ROC-AUC (reproduced)",
+      "id": "P09-C1",
+      "source": "09_Problem9_Collections_Optimization/src/collections_deployment_policy.json",
+      "threshold": ">= 0.6"
+    }
+  ],
+  "criteria_label": "documented thresholds",
+  "no_criteria_note": null,
+  "note": "Thresholds as documented by the problem's policy notebook (docs/*policy*.json) and its saved statistical-validation table; not frozen with a hash before modelling. Observed values live in the criteria CSV.",
+  "problem": "Collections Optimization",
+  "unit": "P09"
+}

@@ -1,0 +1,45 @@
+{
+  "columns": [
+    {
+      "name": "customer_ID",
+      "nullable": false,
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    {
+      "name": "S_2",
+      "nullable": false,
+      "type": "date"
+    },
+    {
+      "allowed": [
+        0,
+        1
+      ],
+      "file": "train_labels.csv",
+      "name": "target",
+      "nullable": false,
+      "type": "int"
+    },
+    {
+      "name": "D_*, S_*, P_*, B_*, R_*",
+      "note": "masked, normalised by Kaggle",
+      "nullable": true,
+      "type": "float"
+    }
+  ],
+  "dataset": "Kaggle American Express Default Prediction",
+  "engineered_features": {
+    "count": 243,
+    "dictionary": "governance/data_dictionary.csv"
+  },
+  "grain": "one row per customer per monthly statement",
+  "source": "https://www.kaggle.com/competitions/amex-default-prediction",
+  "statements_per_customer": {
+    "customers": 458913,
+    "max": 13,
+    "median": 13.0,
+    "min": 1,
+    "source": "05_.../docs/early_default_policy.json"
+  }
+}

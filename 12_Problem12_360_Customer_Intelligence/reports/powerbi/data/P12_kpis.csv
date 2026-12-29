@@ -1,0 +1,5 @@
+indicator,value,note
+Net benefit per cycle,$1.28M,"exact $1,275,022.00; Problem 14 aggregation (internal management estimate, unaudited)"
+Composite ROC-AUC,0.9590,"unified score, reproduced holdout"
+Best single-signal AUC,0.9626,static PD (Problem 1 re-score)
+Customers profiled,"447,695","303,660 in collections"

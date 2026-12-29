@@ -1,0 +1,4 @@
+from state,Low Severity,Moderate Severity,Severe
+Low Severity,0.9421,0.0578,0.0
+Moderate Severity,0.0613,0.8747,0.064
+Severe,0.0001,0.0442,0.9558

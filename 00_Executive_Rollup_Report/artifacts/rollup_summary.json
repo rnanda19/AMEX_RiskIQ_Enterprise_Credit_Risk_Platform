@@ -1,0 +1,180 @@
+{
+  "criteria_label": "documented thresholds",
+  "criteria_met": "57 of 59",
+  "criteria_met_n": 57,
+  "criteria_total_n": 59,
+  "included_problems": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "open_findings": 2,
+  "reserve_optimization_value_usd": 4617593.08,
+  "rollup": "00_Executive_Rollup_Report",
+  "same_truth_sha256": "56b08101e0c18e05a49031ce572682500612b604295d4bed89238acb67fe3ce2",
+  "total_platform_net_value": "$432.13M",
+  "total_platform_net_value_usd": 432132848.85,
+  "units": [
+    {
+      "criteria_met": 0,
+      "criteria_total": 0,
+      "problem_number": 1,
+      "same_truth_sha256": "6f11cee94349485b8a5a54a79fd51e9e4624b4395aee8d6a52e41fd0d1f2da65",
+      "title": "Credit Scoring (Static PD)",
+      "unit": "P01",
+      "value_per_cycle": "N/A (foundational)",
+      "value_per_cycle_usd": null,
+      "verdict": "FOUNDATIONAL MODEL - champion registered; feeds Problems 2, 3, 6, 10, 12, 13"
+    },
+    {
+      "criteria_met": 4,
+      "criteria_total": 4,
+      "problem_number": 2,
+      "same_truth_sha256": "dacf1cc2cd6bc42dc987bba7279908d73fe9fd9494f048e2cc85579accaace30",
+      "title": "Risk Tier Classification",
+      "unit": "P02",
+      "value_per_cycle": "N/A (foundational)",
+      "value_per_cycle_usd": null,
+      "verdict": "FOUNDATIONAL - tiers validated (rank ordering and stability)"
+    },
+    {
+      "criteria_met": 2,
+      "criteria_total": 2,
+      "problem_number": 3,
+      "same_truth_sha256": "3ed297ae390f7ac7c5ecd3ef509be4176f7777c9303a3c0faa20f632e8eacb8c",
+      "title": "Expected Credit Loss (IFRS9/CECL)",
+      "unit": "P03",
+      "value_per_cycle": "$4.62M",
+      "value_per_cycle_usd": 4617593.08,
+      "verdict": "RECOMMENDED - IFRS 9 / CECL engine validated"
+    },
+    {
+      "criteria_met": 3,
+      "criteria_total": 3,
+      "problem_number": 4,
+      "same_truth_sha256": "9c99e3fb6d2f43cb04edb3ec73c3c7a3df01974b9273ee6e8d716bd5fa8ecb1b",
+      "title": "Delinquency Escalation / Loss Severity",
+      "unit": "P04",
+      "value_per_cycle": "$9.69M",
+      "value_per_cycle_usd": 9690840.0,
+      "verdict": "RECOMMENDED - severity tiers validated"
+    },
+    {
+      "criteria_met": 5,
+      "criteria_total": 5,
+      "problem_number": 5,
+      "same_truth_sha256": "f1355685dc8ca1f442b2b3bac8f4bc092d265f4b28451078fcb4e3eb3ca9bcab",
+      "title": "Early Payment Default Detection",
+      "unit": "P05",
+      "value_per_cycle": "$4.90M",
+      "value_per_cycle_usd": 4898250.0,
+      "verdict": "RECOMMENDED - early-window model meets every documented threshold"
+    },
+    {
+      "criteria_met": 11,
+      "criteria_total": 11,
+      "problem_number": 6,
+      "same_truth_sha256": "fe4c7e914e14262b97cf4a8eab6dcae6c7a2bfa887cc0030761506f4cdb60565",
+      "title": "Dynamic / Behavioral Credit Scoring",
+      "unit": "P06",
+      "value_per_cycle": "$8.49M",
+      "value_per_cycle_usd": 8491170.0,
+      "verdict": "RECOMMENDED - behavioral score meets every documented threshold"
+    },
+    {
+      "criteria_met": 5,
+      "criteria_total": 5,
+      "problem_number": 7,
+      "same_truth_sha256": "03e707f706bec38282d2c02cd3ee30a7d8584fdeb06985aab6972fb65391b2a7",
+      "title": "Early Warning System",
+      "unit": "P07",
+      "value_per_cycle": "$2.91M",
+      "value_per_cycle_usd": 2912145.0,
+      "verdict": "RECOMMENDED - validated operating point meets the 1.5x lift target"
+    },
+    {
+      "criteria_met": 11,
+      "criteria_total": 11,
+      "problem_number": 8,
+      "same_truth_sha256": "d00be30eb3d1a8dd15558495dc76c84e2099af36c195b18d45796b0df5f41c84",
+      "title": "Roll-Rate Modeling",
+      "unit": "P08",
+      "value_per_cycle": "$315.8K",
+      "value_per_cycle_usd": 315820.0,
+      "verdict": "RECOMMENDED - monotonicity and coherence gates met"
+    },
+    {
+      "criteria_met": 1,
+      "criteria_total": 1,
+      "problem_number": 9,
+      "same_truth_sha256": "a193a0a8b9683632fd9526a1a67203fca60c01d5a3eeeb31c69ee1346fe6b90d",
+      "title": "Collections Optimization",
+      "unit": "P09",
+      "value_per_cycle": "$341.91M",
+      "value_per_cycle_usd": 341908210.0,
+      "verdict": "RECOMMENDED - propensity model meets its documented threshold"
+    },
+    {
+      "criteria_met": 1,
+      "criteria_total": 3,
+      "problem_number": 10,
+      "same_truth_sha256": "c3cdfe7e2c4d593ec24e90c93a119fb07abb4389e6cc3663bddfe4c15d212e39",
+      "title": "Credit Line Management",
+      "unit": "P10",
+      "value_per_cycle": "$2.21M",
+      "value_per_cycle_usd": 2206596.12,
+      "verdict": "SOURCE CONFLICT - committed validation not met; Problem 14 aggregation counts it as recommended"
+    },
+    {
+      "criteria_met": 5,
+      "criteria_total": 5,
+      "problem_number": 11,
+      "same_truth_sha256": "9a5bde53d4061274aee4ae6c379baea5449e23fc964f6dfb29dee1d763186cf0",
+      "title": "Real-Time Portfolio Monitoring",
+      "unit": "P11",
+      "value_per_cycle": "$2.37M",
+      "value_per_cycle_usd": 2374108.15,
+      "verdict": "RECOMMENDED - cohort lift meets the 1.3x target"
+    },
+    {
+      "criteria_met": 3,
+      "criteria_total": 3,
+      "problem_number": 12,
+      "same_truth_sha256": "dc455ecde436584508103a1103a1a10ff2b9d7564054d275b11aef26a05a30a9",
+      "title": "360 Degree Customer Intelligence",
+      "unit": "P12",
+      "value_per_cycle": "$1.28M",
+      "value_per_cycle_usd": 1275022.0,
+      "verdict": "RECOMMENDED - every documented gate met"
+    },
+    {
+      "criteria_met": 3,
+      "criteria_total": 3,
+      "problem_number": 13,
+      "same_truth_sha256": "f3c1329b0da784fc98382e22308b4837f83047141c3ee0f81ae1481ccdeb9863",
+      "title": "Risk-Adjusted Profitability Modeling",
+      "unit": "P13",
+      "value_per_cycle": "$58.06M",
+      "value_per_cycle_usd": 58060687.58,
+      "verdict": "RECOMMENDED - every documented gate met"
+    },
+    {
+      "criteria_met": 3,
+      "criteria_total": 3,
+      "problem_number": 14,
+      "same_truth_sha256": "be20b28663198b062711d309baf94883a06c873ee15267160550b94eb10291af",
+      "title": "Executive Decision Support Dashboard",
+      "unit": "P14",
+      "value_per_cycle": "$432.13M",
+      "value_per_cycle_usd": 432132848.85,
+      "verdict": "RECOMMENDED - aggregation gates met"
+    }
+  ]
+}

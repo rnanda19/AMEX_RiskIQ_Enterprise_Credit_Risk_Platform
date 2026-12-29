@@ -1,0 +1,5 @@
+indicator,value,note
+Platform net value per cycle,$432.13M,"exact $432,132,848.85; 10 problems"
+Documented thresholds met,57 of 59,"across the 14 problems, from saved results"
+Reserve accuracy gain (Problem 3),$4.62M,"reported beside, never added to, the total"
+Open findings,2,source conflicts to resolve on the laptop

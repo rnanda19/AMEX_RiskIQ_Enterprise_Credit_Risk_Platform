@@ -1,0 +1,4 @@
+tier,population,population_pct_of_holdout,defaulters_in_tier,pct_of_all_defaulters,observed_default_rate,lgd_assigned
+Low Severity,30328,33.04,407,1.71,0.01342,0.3015
+Moderate Severity,30924,33.69,3422,14.4,0.110658,0.45
+Severe,30531,33.26,19937,83.89,0.653008,0.648

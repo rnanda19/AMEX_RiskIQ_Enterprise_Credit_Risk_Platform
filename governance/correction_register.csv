@@ -1,0 +1,7 @@
+release,file,figure,old,new,why
+1.0.1 (PR #26),"07_.../README.md, MODEL_CARD.md",Problem 7 operating point,"candidate 8, 1.41x lift, NOT recommended, $4,224,135","candidate 10, 1.67x, recommended, $2,912,145",described the superseded v1 run; saved deployment policy is the validated run
+1.0.1 (PR #26),10_.../MODEL_CARD.md,Problem 10 status and platform total,NOT recommended; 9-problem total,recommended; 10-problem total (Problem 14 aggregation),aligned with Problem 14's aggregation; see finding F-P10-001 for the conflicting committed policy
+1.0.1 (PR #26),14_.../MODEL_CARD.md; 00_Executive_Rollup_Report/README.md,Platform net value per cycle,"$429,926,252.73","$432,132,848.85 ($432.13M)",stale total; saved aggregation value
+1.0.1 (PR #26),README.md; index.html,Problem 1 quality metric,0.9615 shown as Problem 1's own AUC,0.9620 (Notebook 05 registry) with the 0.9615 re-score noted,Problem 1's own registry is the source of truth
+1.0.1 (PR #26),14_.../notebooks (Notebook 70 registry text),Problem 7 note,NOT recommended / EXCLUDED,"recommended, included",stale note; four roll-up reports PENDING a laptop re-run
+1.0.0 (PR #24),README.md; index.html,headline counts and statuses,hand-typed figures,generated from the saved results by scripts/build_site.py,accuracy rule: only saved results

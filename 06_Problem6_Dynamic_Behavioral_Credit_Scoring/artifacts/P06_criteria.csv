@@ -1,0 +1,12 @@
+id,criterion,threshold,observed,status,source
+P06-V01,Holdout AUC-ROC (reproduced),>0.5,0.9541,Pass,06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/validation_deployment/dynamic_behavioral_statistical_validation.csv
+P06-V02,Holdout AUC-ROC 95% CI lower bound,>0.5,0.9528,Pass,06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/validation_deployment/dynamic_behavioral_statistical_validation.csv
+P06-V03,Holdout PR-AUC (reproduced),>0.2575 (no-skill),0.8796,Pass,06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/validation_deployment/dynamic_behavioral_statistical_validation.csv
+P06-V04,Holdout PR-AUC 95% CI lower bound,>0.2575 (no-skill),0.8759,Pass,06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/validation_deployment/dynamic_behavioral_statistical_validation.csv
+P06-V05,Holdout Log Loss (reproduced),<0.6931,0.2367,Pass,06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/validation_deployment/dynamic_behavioral_statistical_validation.csv
+P06-V06,Holdout AMEX competition metric (reproduced),>0,0.7609,Pass,06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/validation_deployment/dynamic_behavioral_statistical_validation.csv
+P06-V12,MCC @ 0.50 threshold,>0,0.7203,Pass,06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/validation_deployment/dynamic_behavioral_statistical_validation.csv
+P06-V18,MCC @ F1-optimal threshold (0.411),>0,0.7267,Pass,06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/validation_deployment/dynamic_behavioral_statistical_validation.csv
+P06-V19,Mean calibration gap (deciles),<0.05,0.0037,Pass,06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/validation_deployment/dynamic_behavioral_statistical_validation.csv
+P06-V20,Split-half score PSI,<0.1,0.0003,Pass,06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/validation_deployment/dynamic_behavioral_statistical_validation.csv
+P06-V21,AUC retention vs. full history (W=3),>=80%,99.2,Pass,06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/validation_deployment/dynamic_behavioral_statistical_validation.csv

@@ -1,0 +1,87 @@
+{
+  "bullets": [
+    "Profitability after PD-adjusted revenue and expected loss ranks customers almost exactly opposite to risk (Spearman -0.9784).",
+    "The benefit targets the High Risk + Low Profitability segment only, so it does not double-count Problems 9-10. The notebook's SMART text quotes the gross figure before review cost."
+  ],
+  "code": "P13",
+  "criteria": [
+    {
+      "criterion": "Default rate falls Low -> High profitability",
+      "id": "P13-C1",
+      "observed": "true",
+      "source": "13_Problem13_Risk_Adjusted_Profitability_Modeling/src/profitability_deployment_policy.json",
+      "status": "Pass",
+      "threshold": "true"
+    },
+    {
+      "criterion": "Risk-adjustment materiality (Spearman, with CI)",
+      "id": "P13-C2",
+      "observed": "-0.9784",
+      "source": "13_Problem13_Risk_Adjusted_Profitability_Modeling/src/profitability_deployment_policy.json",
+      "status": "Pass",
+      "threshold": "<= -0.15"
+    },
+    {
+      "criterion": "Every profitability tier >= 10% of the population",
+      "id": "P13-C3",
+      "observed": "true",
+      "source": "13_Problem13_Risk_Adjusted_Profitability_Modeling/reports/modeling/profitability_modeling_results.json",
+      "status": "Pass",
+      "threshold": "true"
+    }
+  ],
+  "findings": [],
+  "kpis": [
+    {
+      "label": "Net benefit per cycle",
+      "note": "exact $58,060,687.58; Problem 14 aggregation (internal management estimate, unaudited)",
+      "tone": "good",
+      "value": "$58.06M"
+    },
+    {
+      "label": "Spearman(risk, profitability)",
+      "note": "reproduced holdout; target <= -0.15",
+      "tone": null,
+      "value": "-0.9784"
+    }
+  ],
+  "same_truth_sha256": "f3c1329b0da784fc98382e22308b4837f83047141c3ee0f81ae1481ccdeb9863",
+  "tables": {
+    "tiers": {
+      "rows": [
+        {
+          "mean_expected_loss_usd": 1622.8410812903,
+          "mean_pd_adjusted_revenue_usd": 21.3683335621,
+          "mean_profitability_score_usd": -1601.4727477282,
+          "mean_revenue_per_account_usd": 76.1865022806,
+          "mean_unified_risk_score": 0.7212627028,
+          "n": 30026,
+          "real_default_rate": 0.7062878838,
+          "tier": "Low Profitability"
+        },
+        {
+          "mean_expected_loss_usd": 323.3495358371,
+          "mean_pd_adjusted_revenue_usd": 57.5293612665,
+          "mean_profitability_score_usd": -265.8201745706,
+          "mean_revenue_per_account_usd": 67.6703699965,
+          "mean_unified_risk_score": 0.1437109048,
+          "n": 29884,
+          "real_default_rate": 0.0591955562,
+          "tier": "Medium Profitability"
+        },
+        {
+          "mean_expected_loss_usd": 20.9233758857,
+          "mean_pd_adjusted_revenue_usd": 68.9157204959,
+          "mean_profitability_score_usd": 47.9923446102,
+          "mean_revenue_per_account_usd": 69.6602838462,
+          "mean_unified_risk_score": 0.0092992782,
+          "n": 29659,
+          "real_default_rate": 0.0028996257,
+          "tier": "High Profitability"
+        }
+      ],
+      "title": "Profitability tiers (holdout)"
+    }
+  },
+  "verdict": "RECOMMENDED - every documented gate met"
+}

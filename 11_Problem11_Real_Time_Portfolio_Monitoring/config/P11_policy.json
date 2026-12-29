@@ -1,0 +1,39 @@
+{
+  "criteria": [
+    {
+      "criterion": "Cohort default-rate lift @ candidate=1 (reproduced)",
+      "id": "P11-V01",
+      "source": "11_Problem11_Real_Time_Portfolio_Monitoring/reports/validation_deployment/portfolio_monitoring_statistical_validation.csv",
+      "threshold": ">=1.3x"
+    },
+    {
+      "criterion": "Lift 95% CI lower bound",
+      "id": "P11-V02",
+      "source": "11_Problem11_Real_Time_Portfolio_Monitoring/reports/validation_deployment/portfolio_monitoring_statistical_validation.csv",
+      "threshold": ">1.0x"
+    },
+    {
+      "criterion": "Score-rank calibration monotonicity",
+      "id": "P11-V11",
+      "source": "11_Problem11_Real_Time_Portfolio_Monitoring/reports/validation_deployment/portfolio_monitoring_statistical_validation.csv",
+      "threshold": "True"
+    },
+    {
+      "criterion": "Split-half score PSI",
+      "id": "P11-V12",
+      "source": "11_Problem11_Real_Time_Portfolio_Monitoring/reports/validation_deployment/portfolio_monitoring_statistical_validation.csv",
+      "threshold": "<0.1"
+    },
+    {
+      "criterion": "Cohort default-rate lift KPI (Notebook 58 target)",
+      "id": "P11-V13",
+      "source": "11_Problem11_Real_Time_Portfolio_Monitoring/reports/validation_deployment/portfolio_monitoring_statistical_validation.csv",
+      "threshold": ">=1.3x"
+    }
+  ],
+  "criteria_label": "documented thresholds",
+  "no_criteria_note": null,
+  "note": "Thresholds as documented by the problem's policy notebook (docs/*policy*.json) and its saved statistical-validation table; not frozen with a hash before modelling. Observed values live in the criteria CSV.",
+  "problem": "Real-Time Portfolio Monitoring",
+  "unit": "P11"
+}

@@ -1,0 +1,53 @@
+{
+  "bullets": [
+    "The xgboost champion scores every customer with a holdout ROC-AUC of 0.9620 and an AMEX competition metric of 0.7936.",
+    "Problem 1 is foundational: its PD feeds Problems 2, 3, 6, 10, 12 and 13, so it carries no dollar figure of its own.",
+    "The trained model (multi-GB) is not committed; the PD scoring service stays degraded (/ready 503) until the fingerprinted model is mounted."
+  ],
+  "code": "P01",
+  "criteria": [],
+  "findings": [
+    "Source conflict: Problems 7, 11-13 and Problem 14's aggregation record a re-scored reference AUC of 0.9615; Problem 1's own registry records 0.9620. Reports use the registry value; confirm the current run on the laptop."
+  ],
+  "kpis": [
+    {
+      "label": "Champion holdout ROC-AUC",
+      "note": "xgboost (Notebook 05 registry)",
+      "tone": null,
+      "value": "0.9620"
+    },
+    {
+      "label": "Holdout AMEX metric",
+      "note": "0.5 x normalised Gini + 0.5 x top-4% capture",
+      "tone": null,
+      "value": "0.7936"
+    },
+    {
+      "label": "Champion model",
+      "note": "selected in Notebook 05, registered in Notebook 09",
+      "tone": null,
+      "value": "xgboost"
+    },
+    {
+      "label": "Value per cycle",
+      "note": "no standalone dollar figure exists for this problem",
+      "tone": null,
+      "value": "N/A (foundational)"
+    }
+  ],
+  "same_truth_sha256": "6f11cee94349485b8a5a54a79fd51e9e4624b4395aee8d6a52e41fd0d1f2da65",
+  "tables": {
+    "registry": {
+      "rows": [
+        {
+          "holdout AMEX metric": 0.7936,
+          "holdout ROC-AUC": 0.962,
+          "model": "xgboost",
+          "source": "01_.../models/README.md; 02_.../docs/risk_tier_rollup.json"
+        }
+      ],
+      "title": "Model registry (Notebook 09)"
+    }
+  },
+  "verdict": "FOUNDATIONAL MODEL - champion registered; feeds Problems 2, 3, 6, 10, 12, 13"
+}

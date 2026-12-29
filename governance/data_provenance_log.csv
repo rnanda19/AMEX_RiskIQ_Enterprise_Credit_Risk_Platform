@@ -1,0 +1,5 @@
+dataset,file,source_url,bytes,sha256,status
+Kaggle American Express Default Prediction,train_data.csv,https://www.kaggle.com/competitions/amex-default-prediction,pending laptop run,pending laptop run,not redistributed; fill with: sha256sum <file> on the machine holding the data
+Kaggle American Express Default Prediction,train_labels.csv,https://www.kaggle.com/competitions/amex-default-prediction,pending laptop run,pending laptop run,not redistributed; fill with: sha256sum <file> on the machine holding the data
+Kaggle American Express Default Prediction,test_data.csv,https://www.kaggle.com/competitions/amex-default-prediction,pending laptop run,pending laptop run,not redistributed; fill with: sha256sum <file> on the machine holding the data
+Kaggle American Express Default Prediction,sample_submission.csv,https://www.kaggle.com/competitions/amex-default-prediction,pending laptop run,pending laptop run,not redistributed; fill with: sha256sum <file> on the machine holding the data

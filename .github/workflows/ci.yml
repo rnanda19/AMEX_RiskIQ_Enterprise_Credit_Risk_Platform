@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  CODE: shared scripts tests mlops orchestration agents .github/scripts
+  CODE: shared scripts tests mlops orchestration agents .github/scripts src/reporting/amex_feeds.py
 
 jobs:
   quality:
@@ -70,10 +70,14 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - run: pip install packaging pypdf==7.4.2 python-pptx==1.0.2 python-docx==1.2.0 openpyxl==3.1.5 beautifulsoup4==4.15.0
+      - run: pip install packaging pypdf==7.4.2 python-pptx==1.0.2 python-docx==1.2.0 openpyxl==3.1.5 beautifulsoup4==4.15.0 pandas==2.3.3 numpy==2.4.6
       - run: python scripts/check_notebook_syntax.py .
       - name: Cross-format consistency (every report vs the saved results; reports/consistency_report.md is current)
         run: python scripts/check_report_consistency.py --check
+      - name: Executive report packs (one feed per problem and roll-up; every format carries the feed hash)
+        run: python scripts/build_exec_reports.py --check
+      - name: Governance pack and platform config are current
+        run: python scripts/build_governance.py --check
       - run: python scripts/build_site.py --check
       - run: python scripts/gen_platform.py --check
       - run: python scripts/sync_gateway.py --check

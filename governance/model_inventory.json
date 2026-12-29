@@ -1,0 +1,393 @@
+{
+  "models": [
+    {
+      "category": "foundational_model",
+      "criteria": "0 of 0 documented thresholds met",
+      "fingerprinted_artifacts": [],
+      "method": "XGBoost champion",
+      "model_card": "01_Problem1_Credit_Scoring_PD_Prediction/MODEL_CARD.md",
+      "model_id": "AMEX-P01",
+      "open_findings": 1,
+      "phase": "Phase 1 -- Foundation",
+      "problem": "Credit Scoring (Static PD)",
+      "recommended_for_production": null,
+      "report_pack": "01_Problem1_Credit_Scoring_PD_Prediction/reports/README.md",
+      "service": {
+        "dir": "01_Problem1_Credit_Scoring_PD_Prediction",
+        "name": "pd-scoring",
+        "port": 8000
+      },
+      "unit": "P01",
+      "verdict": "FOUNDATIONAL MODEL - champion registered; feeds Problems 2, 3, 6, 10, 12, 13"
+    },
+    {
+      "category": "foundational_model",
+      "criteria": "4 of 4 documented thresholds met",
+      "fingerprinted_artifacts": [],
+      "method": "Business-rule tiers on the champion PD",
+      "model_card": "02_Problem2_Risk_Tier_Classification/MODEL_CARD.md",
+      "model_id": "AMEX-P02",
+      "open_findings": 0,
+      "phase": "Phase 1 -- Foundation",
+      "problem": "Risk Tier Classification",
+      "recommended_for_production": null,
+      "report_pack": "02_Problem2_Risk_Tier_Classification/reports/README.md",
+      "service": {
+        "dir": "02_Problem2_Risk_Tier_Classification",
+        "name": "risk-tier",
+        "port": 8001
+      },
+      "unit": "P02",
+      "verdict": "FOUNDATIONAL - tiers validated (rank ordering and stability)"
+    },
+    {
+      "category": "reserve_optimization",
+      "criteria": "2 of 2 documented thresholds met",
+      "fingerprinted_artifacts": [
+        {
+          "file": "03_Problem3_Expected_Credit_Loss_IFRS9_CECL/reports/validation_deployment/ecl_scoring_bundle.json",
+          "sha256": "69955afee5a813e7368cbe6458160193c1ab71e33a05c099d680b2027107fd1e",
+          "sidecar_matches": true
+        },
+        {
+          "file": "03_Problem3_Expected_Credit_Loss_IFRS9_CECL/src/ecl_scoring_bundle.json",
+          "sha256": "69955afee5a813e7368cbe6458160193c1ab71e33a05c099d680b2027107fd1e",
+          "sidecar_matches": true
+        }
+      ],
+      "method": "3-stage IFRS 9 and lifetime CECL engine",
+      "model_card": "03_Problem3_Expected_Credit_Loss_IFRS9_CECL/MODEL_CARD.md",
+      "model_id": "AMEX-P03",
+      "open_findings": 0,
+      "phase": "Phase 2 -- Regulatory & Loss Provisioning",
+      "problem": "Expected Credit Loss (IFRS9/CECL)",
+      "recommended_for_production": true,
+      "report_pack": "03_Problem3_Expected_Credit_Loss_IFRS9_CECL/reports/README.md",
+      "service": {
+        "dir": "03_Problem3_Expected_Credit_Loss_IFRS9_CECL",
+        "name": "ecl",
+        "port": 8003
+      },
+      "unit": "P03",
+      "verdict": "RECOMMENDED - IFRS 9 / CECL engine validated"
+    },
+    {
+      "category": "value_creation",
+      "criteria": "3 of 3 documented thresholds met",
+      "fingerprinted_artifacts": [
+        {
+          "file": "04_Problem4_Delinquency_Escalation_Loss_Severity/reports/validation_deployment/severity_scoring_bundle.json",
+          "sha256": "48c5d1afae4dd59bfc7a003d134572cda85f5161a456877eab33f69b225bbf23",
+          "sidecar_matches": true
+        },
+        {
+          "file": "04_Problem4_Delinquency_Escalation_Loss_Severity/src/severity_scoring_bundle.json",
+          "sha256": "48c5d1afae4dd59bfc7a003d134572cda85f5161a456877eab33f69b225bbf23",
+          "sidecar_matches": true
+        }
+      ],
+      "method": "Severity score with tiered LGD",
+      "model_card": "04_Problem4_Delinquency_Escalation_Loss_Severity/MODEL_CARD.md",
+      "model_id": "AMEX-P04",
+      "open_findings": 0,
+      "phase": "Phase 2 -- Regulatory & Loss Provisioning",
+      "problem": "Delinquency Escalation / Loss Severity",
+      "recommended_for_production": true,
+      "report_pack": "04_Problem4_Delinquency_Escalation_Loss_Severity/reports/README.md",
+      "service": {
+        "dir": "04_Problem4_Delinquency_Escalation_Loss_Severity",
+        "name": "loss-severity",
+        "port": 8004
+      },
+      "unit": "P04",
+      "verdict": "RECOMMENDED - severity tiers validated"
+    },
+    {
+      "category": "value_creation",
+      "criteria": "5 of 5 documented thresholds met",
+      "fingerprinted_artifacts": [
+        {
+          "file": "05_Problem5_Early_Payment_Default_Detection/models/early_default_xgboost_k3.joblib",
+          "sha256": "016ba2afaa629b39688a4bd34524e42279a0fbaf4f987f42306a0a6861c8b93c",
+          "sidecar_matches": true
+        },
+        {
+          "file": "05_Problem5_Early_Payment_Default_Detection/models/preprocessing_artifacts.joblib",
+          "sha256": "8047f9ce5c6e405e5370691e5207fb8306dc5a5ba5316d21e35abbf98bf65e3f",
+          "sidecar_matches": true
+        }
+      ],
+      "method": "XGBoost on the first K=3 statements",
+      "model_card": "05_Problem5_Early_Payment_Default_Detection/MODEL_CARD.md",
+      "model_id": "AMEX-P05",
+      "open_findings": 0,
+      "phase": "Phase 3 -- Behavioral Intelligence",
+      "problem": "Early Payment Default Detection",
+      "recommended_for_production": true,
+      "report_pack": "05_Problem5_Early_Payment_Default_Detection/reports/README.md",
+      "service": {
+        "dir": "05_Problem5_Early_Payment_Default_Detection",
+        "name": "early-default",
+        "port": 8002
+      },
+      "unit": "P05",
+      "verdict": "RECOMMENDED - early-window model meets every documented threshold"
+    },
+    {
+      "category": "value_creation",
+      "criteria": "11 of 11 documented thresholds met",
+      "fingerprinted_artifacts": [
+        {
+          "file": "06_Problem6_Dynamic_Behavioral_Credit_Scoring/models/dynamic_behavioral_xgboost_w3.joblib",
+          "sha256": "82df88d3fc123d3659a63011e18be24b4d10b2ab46c6a5b3cf7bd746228cd90b",
+          "sidecar_matches": true
+        },
+        {
+          "file": "06_Problem6_Dynamic_Behavioral_Credit_Scoring/models/preprocessing_artifacts.joblib",
+          "sha256": "944b16405546c78324305e7be8347bb568dd37b46766948e40f70adc3a12abbb",
+          "sidecar_matches": true
+        }
+      ],
+      "method": "XGBoost on the last W=3 statements",
+      "model_card": "06_Problem6_Dynamic_Behavioral_Credit_Scoring/MODEL_CARD.md",
+      "model_id": "AMEX-P06",
+      "open_findings": 0,
+      "phase": "Phase 3 -- Behavioral Intelligence",
+      "problem": "Dynamic / Behavioral Credit Scoring",
+      "recommended_for_production": true,
+      "report_pack": "06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/README.md",
+      "service": {
+        "dir": "06_Problem6_Dynamic_Behavioral_Credit_Scoring",
+        "name": "dynamic-behavioral",
+        "port": 8006
+      },
+      "unit": "P06",
+      "verdict": "RECOMMENDED - behavioral score meets every documented threshold"
+    },
+    {
+      "category": "value_creation",
+      "criteria": "5 of 5 documented thresholds met",
+      "fingerprinted_artifacts": [
+        {
+          "file": "07_Problem7_Early_Warning_System/src/early_warning_deployment_policy.json",
+          "sha256": "b1acc3bbfc5cd6e6a5974c1b987044ef43643e129951392530968060c6bcbe4f",
+          "sidecar_matches": true
+        }
+      ],
+      "method": "Rolling z-score early-warning alerts",
+      "model_card": "07_Problem7_Early_Warning_System/MODEL_CARD.md",
+      "model_id": "AMEX-P07",
+      "open_findings": 0,
+      "phase": "Phase 3 -- Behavioral Intelligence",
+      "problem": "Early Warning System",
+      "recommended_for_production": true,
+      "report_pack": "07_Problem7_Early_Warning_System/reports/README.md",
+      "service": {
+        "dir": "07_Problem7_Early_Warning_System",
+        "name": "early-warning",
+        "port": 8007
+      },
+      "unit": "P07",
+      "verdict": "RECOMMENDED - validated operating point meets the 1.5x lift target"
+    },
+    {
+      "category": "value_creation",
+      "criteria": "11 of 11 documented thresholds met",
+      "fingerprinted_artifacts": [
+        {
+          "file": "08_Problem8_Roll_Rate_Modeling/src/roll_rate_deployment_policy.json",
+          "sha256": "356bfd13771a441d97ffbe851ba7469adbd076c151a64f44655344000c99a1a3",
+          "sidecar_matches": true
+        }
+      ],
+      "method": "Markov transition matrix",
+      "model_card": "08_Problem8_Roll_Rate_Modeling/MODEL_CARD.md",
+      "model_id": "AMEX-P08",
+      "open_findings": 0,
+      "phase": "Phase 3 -- Behavioral Intelligence",
+      "problem": "Roll-Rate Modeling",
+      "recommended_for_production": true,
+      "report_pack": "08_Problem8_Roll_Rate_Modeling/reports/README.md",
+      "service": {
+        "dir": "08_Problem8_Roll_Rate_Modeling",
+        "name": "roll-rate",
+        "port": 8005
+      },
+      "unit": "P08",
+      "verdict": "RECOMMENDED - monotonicity and coherence gates met"
+    },
+    {
+      "category": "value_creation",
+      "criteria": "1 of 1 documented thresholds met",
+      "fingerprinted_artifacts": [
+        {
+          "file": "09_Problem9_Collections_Optimization/models/collections_propensity_xgboost.joblib",
+          "sha256": "60c8d2104ca91d5e57e41e121d32fadf0e6b65de368a0b7f2acf41e89ecbea5d",
+          "sidecar_matches": true
+        },
+        {
+          "file": "09_Problem9_Collections_Optimization/src/collections_deployment_policy.json",
+          "sha256": "bb26743c5e9fca75e7aac4e6aee3f7a42f49837553ceb5affb84390d0d048a52",
+          "sidecar_matches": true
+        },
+        {
+          "file": "09_Problem9_Collections_Optimization/src/collections_propensity_xgboost.joblib",
+          "sha256": "60c8d2104ca91d5e57e41e121d32fadf0e6b65de368a0b7f2acf41e89ecbea5d",
+          "sidecar_matches": true
+        }
+      ],
+      "method": "Propensity-to-cure XGBoost + treatment tiers",
+      "model_card": "09_Problem9_Collections_Optimization/MODEL_CARD.md",
+      "model_id": "AMEX-P09",
+      "open_findings": 0,
+      "phase": "Phase 4 -- Operational Risk Management",
+      "problem": "Collections Optimization",
+      "recommended_for_production": true,
+      "report_pack": "09_Problem9_Collections_Optimization/reports/README.md",
+      "service": {
+        "dir": "09_Problem9_Collections_Optimization",
+        "name": "collections",
+        "port": 8009
+      },
+      "unit": "P09",
+      "verdict": "RECOMMENDED - propensity model meets its documented threshold"
+    },
+    {
+      "category": "value_creation",
+      "criteria": "1 of 3 documented thresholds met",
+      "fingerprinted_artifacts": [
+        {
+          "file": "10_Problem10_Credit_Line_Management/src/credit_line_deployment_policy.json",
+          "sha256": "fb81234a0b489546a1263ca11b645180d6eeb585f68aac79f5e26fd8047d7619",
+          "sidecar_matches": true
+        }
+      ],
+      "method": "Risk level x PD trend action matrix",
+      "model_card": "10_Problem10_Credit_Line_Management/MODEL_CARD.md",
+      "model_id": "AMEX-P10",
+      "open_findings": 3,
+      "phase": "Phase 4 -- Operational Risk Management",
+      "problem": "Credit Line Management",
+      "recommended_for_production": true,
+      "report_pack": "10_Problem10_Credit_Line_Management/reports/README.md",
+      "service": {
+        "dir": "10_Problem10_Credit_Line_Management",
+        "name": "credit-line",
+        "port": 8010
+      },
+      "unit": "P10",
+      "verdict": "SOURCE CONFLICT - committed validation not met; Problem 14 aggregation counts it as recommended"
+    },
+    {
+      "category": "value_creation",
+      "criteria": "5 of 5 documented thresholds met",
+      "fingerprinted_artifacts": [
+        {
+          "file": "11_Problem11_Real_Time_Portfolio_Monitoring/src/portfolio_monitoring_deployment_policy.json",
+          "sha256": "12a0390322b39172c01ae5c5dc03f5fa14b7e5ae5ad3311a1e64c8567db7186e",
+          "sidecar_matches": true
+        }
+      ],
+      "method": "Streaming control limits + breach alerts",
+      "model_card": "11_Problem11_Real_Time_Portfolio_Monitoring/MODEL_CARD.md",
+      "model_id": "AMEX-P11",
+      "open_findings": 0,
+      "phase": "Phase 4 -- Operational Risk Management",
+      "problem": "Real-Time Portfolio Monitoring",
+      "recommended_for_production": true,
+      "report_pack": "11_Problem11_Real_Time_Portfolio_Monitoring/reports/README.md",
+      "service": {
+        "dir": "11_Problem11_Real_Time_Portfolio_Monitoring",
+        "name": "portfolio-monitoring",
+        "port": 8011
+      },
+      "unit": "P11",
+      "verdict": "RECOMMENDED - cohort lift meets the 1.3x target"
+    },
+    {
+      "category": "value_creation",
+      "criteria": "3 of 3 documented thresholds met",
+      "fingerprinted_artifacts": [
+        {
+          "file": "12_Problem12_360_Customer_Intelligence/src/customer_intelligence_deployment_policy.json",
+          "sha256": "9cf4b670663488c364251062db318c8e8b3159ab778d04ae73493e466854ecbb",
+          "sidecar_matches": true
+        }
+      ],
+      "method": "Unified risk score over Problems 1, 6, 9, 10",
+      "model_card": "12_Problem12_360_Customer_Intelligence/MODEL_CARD.md",
+      "model_id": "AMEX-P12",
+      "open_findings": 0,
+      "phase": "Phase 5 -- Customer & Business Intelligence",
+      "problem": "360 Degree Customer Intelligence",
+      "recommended_for_production": true,
+      "report_pack": "12_Problem12_360_Customer_Intelligence/reports/README.md",
+      "service": {
+        "dir": "12_Problem12_360_Customer_Intelligence",
+        "name": "customer-intelligence",
+        "port": 8012
+      },
+      "unit": "P12",
+      "verdict": "RECOMMENDED - every documented gate met"
+    },
+    {
+      "category": "value_creation",
+      "criteria": "3 of 3 documented thresholds met",
+      "fingerprinted_artifacts": [
+        {
+          "file": "13_Problem13_Risk_Adjusted_Profitability_Modeling/src/profitability_deployment_policy.json",
+          "sha256": "581817856f5b028a4d0a676379635098cbcb28078f12007bb7c0b82f2aed5824",
+          "sidecar_matches": true
+        }
+      ],
+      "method": "PD-adjusted revenue minus expected loss",
+      "model_card": "13_Problem13_Risk_Adjusted_Profitability_Modeling/MODEL_CARD.md",
+      "model_id": "AMEX-P13",
+      "open_findings": 0,
+      "phase": "Phase 5 -- Customer & Business Intelligence",
+      "problem": "Risk-Adjusted Profitability Modeling",
+      "recommended_for_production": true,
+      "report_pack": "13_Problem13_Risk_Adjusted_Profitability_Modeling/reports/README.md",
+      "service": {
+        "dir": "13_Problem13_Risk_Adjusted_Profitability_Modeling",
+        "name": "profitability",
+        "port": 8013
+      },
+      "unit": "P13",
+      "verdict": "RECOMMENDED - every documented gate met"
+    },
+    {
+      "category": "bi_aggregation",
+      "criteria": "3 of 3 documented thresholds met",
+      "fingerprinted_artifacts": [
+        {
+          "file": "14_Problem14_Executive_Decision_Support_Dashboard/src/executive_dashboard_data.json",
+          "sha256": "ee702e783ee6ab383d6fdfc6c9a88d8a60dd462d1ebaae9b156a18f6e190d60b",
+          "sidecar_matches": true
+        },
+        {
+          "file": "14_Problem14_Executive_Decision_Support_Dashboard/src/executive_dashboard_deployment_policy.json",
+          "sha256": "7dcb7652d85663728679e00ca783c06f7e6e94ed7ec37218fbdec6e9463d7799",
+          "sidecar_matches": true
+        }
+      ],
+      "method": "Aggregation of Problems 1-13",
+      "model_card": "14_Problem14_Executive_Decision_Support_Dashboard/MODEL_CARD.md",
+      "model_id": "AMEX-P14",
+      "open_findings": 0,
+      "phase": "Phase 5 -- Customer & Business Intelligence",
+      "problem": "Executive Decision Support Dashboard",
+      "recommended_for_production": true,
+      "report_pack": "14_Problem14_Executive_Decision_Support_Dashboard/reports/README.md",
+      "service": {
+        "dir": "14_Problem14_Executive_Decision_Support_Dashboard",
+        "name": "executive-dashboard",
+        "port": 8014
+      },
+      "unit": "P14",
+      "verdict": "RECOMMENDED - aggregation gates met"
+    }
+  ],
+  "note": "Built by scripts/build_governance.py from the saved results, policies and SHA-256 sidecars.",
+  "platform": "AMEX RiskIQ Enterprise Credit Risk Platform"
+}

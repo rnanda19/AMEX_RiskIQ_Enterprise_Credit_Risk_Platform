@@ -1,0 +1,5 @@
+indicator,value,note
+Net benefit per cycle,$315.8K,"exact $315,820.00; Problem 14 aggregation (internal management estimate, unaudited)"
+Severe-to-Low default ratio,107.21x,"observed, holdout"
+P(Severe -> Severe),0.9558,persistence of the worst state
+Transition pairs,"1,014,535",real month-to-month transitions observed

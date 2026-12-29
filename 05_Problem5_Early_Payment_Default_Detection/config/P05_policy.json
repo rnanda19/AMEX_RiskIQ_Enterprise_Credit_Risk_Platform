@@ -1,0 +1,39 @@
+{
+  "criteria": [
+    {
+      "criterion": "Holdout AUC (reproduced)",
+      "id": "P05-V01",
+      "source": "05_Problem5_Early_Payment_Default_Detection/reports/validation_deployment/early_default_statistical_validation.csv",
+      "threshold": ">0.5"
+    },
+    {
+      "criterion": "Holdout AUC 95% CI lower bound",
+      "id": "P05-V02",
+      "source": "05_Problem5_Early_Payment_Default_Detection/reports/validation_deployment/early_default_statistical_validation.csv",
+      "threshold": ">0.5"
+    },
+    {
+      "criterion": "Mean calibration gap (deciles)",
+      "id": "P05-V03",
+      "source": "05_Problem5_Early_Payment_Default_Detection/reports/validation_deployment/early_default_statistical_validation.csv",
+      "threshold": "<0.05"
+    },
+    {
+      "criterion": "Split-half score PSI",
+      "id": "P05-V04",
+      "source": "05_Problem5_Early_Payment_Default_Detection/reports/validation_deployment/early_default_statistical_validation.csv",
+      "threshold": "<0.1"
+    },
+    {
+      "criterion": "AUC retention vs. full history (K=3)",
+      "id": "P05-V05",
+      "source": "05_Problem5_Early_Payment_Default_Detection/reports/validation_deployment/early_default_statistical_validation.csv",
+      "threshold": ">=80%"
+    }
+  ],
+  "criteria_label": "documented thresholds",
+  "no_criteria_note": null,
+  "note": "Thresholds as documented by the problem's policy notebook (docs/*policy*.json) and its saved statistical-validation table; not frozen with a hash before modelling. Observed values live in the criteria CSV.",
+  "problem": "Early Payment Default Detection",
+  "unit": "P05"
+}

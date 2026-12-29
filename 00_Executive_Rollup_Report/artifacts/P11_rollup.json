@@ -1,0 +1,100 @@
+{
+  "criteria": [
+    {
+      "criterion": "Cohort default-rate lift @ candidate=1 (reproduced)",
+      "id": "P11-V01",
+      "observed": "2.671",
+      "source": "11_Problem11_Real_Time_Portfolio_Monitoring/reports/validation_deployment/portfolio_monitoring_statistical_validation.csv",
+      "status": "Pass",
+      "threshold": ">=1.3x"
+    },
+    {
+      "criterion": "Lift 95% CI lower bound",
+      "id": "P11-V02",
+      "observed": "2.64",
+      "source": "11_Problem11_Real_Time_Portfolio_Monitoring/reports/validation_deployment/portfolio_monitoring_statistical_validation.csv",
+      "status": "Pass",
+      "threshold": ">1.0x"
+    },
+    {
+      "criterion": "Score-rank calibration monotonicity",
+      "id": "P11-V11",
+      "observed": "True",
+      "source": "11_Problem11_Real_Time_Portfolio_Monitoring/reports/validation_deployment/portfolio_monitoring_statistical_validation.csv",
+      "status": "Pass",
+      "threshold": "True"
+    },
+    {
+      "criterion": "Split-half score PSI",
+      "id": "P11-V12",
+      "observed": "0.0",
+      "source": "11_Problem11_Real_Time_Portfolio_Monitoring/reports/validation_deployment/portfolio_monitoring_statistical_validation.csv",
+      "status": "Pass",
+      "threshold": "<0.1"
+    },
+    {
+      "criterion": "Cohort default-rate lift KPI (Notebook 58 target)",
+      "id": "P11-V13",
+      "observed": "2.671",
+      "source": "11_Problem11_Real_Time_Portfolio_Monitoring/reports/validation_deployment/portfolio_monitoring_statistical_validation.csv",
+      "status": "Pass",
+      "threshold": ">=1.3x"
+    }
+  ],
+  "criteria_met": 5,
+  "criteria_total": 5,
+  "findings": [],
+  "folder": "11_Problem11_Real_Time_Portfolio_Monitoring",
+  "headline_kpi": {
+    "label": "Net benefit per cycle",
+    "note": "exact $2,374,108.15; Problem 14 aggregation (internal management estimate, unaudited)",
+    "tone": "good",
+    "value": "$2.37M"
+  },
+  "kpis": [
+    {
+      "label": "Net benefit per cycle",
+      "note": "exact $2,374,108.15; Problem 14 aggregation (internal management estimate, unaudited)",
+      "tone": "good",
+      "value": "$2.37M"
+    },
+    {
+      "label": "Cohort default-rate lift",
+      "note": "14.13% of customers in alert cohorts",
+      "tone": null,
+      "value": "2.67x"
+    },
+    {
+      "label": "Cohort capture rate",
+      "note": "share of defaulters in alert cohorts",
+      "tone": null,
+      "value": "0.3775"
+    },
+    {
+      "label": "MCC",
+      "note": "Matthews correlation at the chosen candidate",
+      "tone": null,
+      "value": "0.4008"
+    }
+  ],
+  "method": "Streaming control limits + breach alerts",
+  "problem_number": 11,
+  "question": "Is the portfolio as a whole deteriorating this month?",
+  "recommended_for_production": true,
+  "report_pack": {
+    "charts": "11_Problem11_Real_Time_Portfolio_Monitoring/reports/charts",
+    "excel": "11_Problem11_Real_Time_Portfolio_Monitoring/reports/excel/P11_Executive_Report.xlsx",
+    "html": "11_Problem11_Real_Time_Portfolio_Monitoring/reports/html/P11_Executive_Report.html",
+    "pdf": "11_Problem11_Real_Time_Portfolio_Monitoring/reports/pdf/P11_Executive_Report.pdf",
+    "powerbi": "11_Problem11_Real_Time_Portfolio_Monitoring/reports/powerbi/P11_Power_BI_Dashboard.pbix",
+    "powerbi_dir": "11_Problem11_Real_Time_Portfolio_Monitoring/reports/powerbi",
+    "powerpoint": "11_Problem11_Real_Time_Portfolio_Monitoring/reports/powerpoint/P11_Executive_Report.pptx",
+    "word": "11_Problem11_Real_Time_Portfolio_Monitoring/reports/word/P11_Executive_Report.docx"
+  },
+  "same_truth_sha256": "9a5bde53d4061274aee4ae6c379baea5449e23fc964f6dfb29dee1d763186cf0",
+  "title": "Real-Time Portfolio Monitoring",
+  "unit": "P11",
+  "value_per_cycle": "$2.37M",
+  "value_per_cycle_usd": 2374108.15,
+  "verdict": "RECOMMENDED - cohort lift meets the 1.3x target"
+}

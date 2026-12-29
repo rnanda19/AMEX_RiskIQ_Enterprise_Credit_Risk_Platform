@@ -1,0 +1,6 @@
+item,detail
+dataset,Kaggle American Express Default Prediction (amex-default-prediction)
+licence,Kaggle competition rules; the raw data is not redistributed here
+source 1,02_Problem2_Risk_Tier_Classification/data/risk_tier_assignments.csv
+source 2,02_Problem2_Risk_Tier_Classification/docs/risk_tier_policy.json
+source 3,02_Problem2_Risk_Tier_Classification/docs/risk_tier_rollup.json

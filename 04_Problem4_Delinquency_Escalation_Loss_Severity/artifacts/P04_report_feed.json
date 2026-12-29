@@ -1,0 +1,91 @@
+{
+  "bullets": [
+    "Three severity tiers; Severe accounts default 48.66 times as often as Low.",
+    "Tiered LGD raises the loss estimate from $53.47M to $72.91M.",
+    "Loss prevented per cycle $9.69M (early intervention success rate is an ASSUMPTION)."
+  ],
+  "code": "P04",
+  "criteria": [
+    {
+      "criterion": "Default-rate ratio top to bottom tier",
+      "id": "P04-C1",
+      "observed": "48.66",
+      "source": "04_Problem4_Delinquency_Escalation_Loss_Severity/docs/lgd_policy.json + reports/lgd_modeling/tier_validation_summary.json",
+      "status": "Pass",
+      "threshold": ">= 1.5"
+    },
+    {
+      "criterion": "Smallest tier population share (%)",
+      "id": "P04-C2",
+      "observed": "33.04",
+      "source": "04_Problem4_Delinquency_Escalation_Loss_Severity/docs/lgd_policy.json + reports/lgd_modeling/tier_validation_summary.json",
+      "status": "Pass",
+      "threshold": ">= 15.0"
+    },
+    {
+      "criterion": "Strictly monotonic default rate",
+      "id": "P04-C3",
+      "observed": "true",
+      "source": "04_Problem4_Delinquency_Escalation_Loss_Severity/docs/lgd_policy.json + reports/lgd_modeling/tier_validation_summary.json",
+      "status": "Pass",
+      "threshold": "true"
+    }
+  ],
+  "findings": [],
+  "kpis": [
+    {
+      "label": "Loss prevented per cycle",
+      "note": "exact $9,690,840.00; Problem 14 aggregation (internal management estimate, unaudited)",
+      "tone": "good",
+      "value": "$9.69M"
+    },
+    {
+      "label": "Severe-to-Low default ratio",
+      "note": "observed default rate, Severe vs Low tier",
+      "tone": null,
+      "value": "48.66x"
+    },
+    {
+      "label": "Tier-LGD loss estimate",
+      "note": "flat-LGD estimate $53.47M",
+      "tone": null,
+      "value": "$72.91M"
+    }
+  ],
+  "same_truth_sha256": "9c99e3fb6d2f43cb04edb3ec73c3c7a3df01974b9273ee6e8d716bd5fa8ecb1b",
+  "tables": {
+    "tiers": {
+      "rows": [
+        {
+          "defaulters_in_tier": 407,
+          "lgd_assigned": 0.3015,
+          "observed_default_rate": 0.01342,
+          "pct_of_all_defaulters": 1.71,
+          "population": 30328,
+          "population_pct_of_holdout": 33.04,
+          "tier": "Low Severity"
+        },
+        {
+          "defaulters_in_tier": 3422,
+          "lgd_assigned": 0.45,
+          "observed_default_rate": 0.110658,
+          "pct_of_all_defaulters": 14.4,
+          "population": 30924,
+          "population_pct_of_holdout": 33.69,
+          "tier": "Moderate Severity"
+        },
+        {
+          "defaulters_in_tier": 19937,
+          "lgd_assigned": 0.648,
+          "observed_default_rate": 0.653008,
+          "pct_of_all_defaulters": 83.89,
+          "population": 30531,
+          "population_pct_of_holdout": 33.26,
+          "tier": "Severe"
+        }
+      ],
+      "title": "Severity tiers (holdout)"
+    }
+  },
+  "verdict": "RECOMMENDED - severity tiers validated"
+}

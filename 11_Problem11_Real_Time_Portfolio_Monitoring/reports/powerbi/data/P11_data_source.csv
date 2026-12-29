@@ -1,0 +1,6 @@
+item,detail
+dataset,Kaggle American Express Default Prediction (amex-default-prediction)
+licence,Kaggle competition rules; the raw data is not redistributed here
+source 1,11_Problem11_Real_Time_Portfolio_Monitoring/reports/modeling/portfolio_monitoring_modeling_results.json
+source 2,11_Problem11_Real_Time_Portfolio_Monitoring/reports/validation_deployment/portfolio_monitoring_statistical_validation.csv
+source 3,11_Problem11_Real_Time_Portfolio_Monitoring/src/portfolio_monitoring_deployment_policy.json

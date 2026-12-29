@@ -1,0 +1,285 @@
+{
+  "bullets": [
+    "The last 3 statements alone give holdout AUC-ROC 0.9541 (99.2% of full history).",
+    "This is an existing-book monitoring signal refreshed each month, not a new-account screen."
+  ],
+  "code": "P06",
+  "criteria": [
+    {
+      "criterion": "Holdout AUC-ROC (reproduced)",
+      "id": "P06-V01",
+      "observed": "0.9541",
+      "source": "06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/validation_deployment/dynamic_behavioral_statistical_validation.csv",
+      "status": "Pass",
+      "threshold": ">0.5"
+    },
+    {
+      "criterion": "Holdout AUC-ROC 95% CI lower bound",
+      "id": "P06-V02",
+      "observed": "0.9528",
+      "source": "06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/validation_deployment/dynamic_behavioral_statistical_validation.csv",
+      "status": "Pass",
+      "threshold": ">0.5"
+    },
+    {
+      "criterion": "Holdout PR-AUC (reproduced)",
+      "id": "P06-V03",
+      "observed": "0.8796",
+      "source": "06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/validation_deployment/dynamic_behavioral_statistical_validation.csv",
+      "status": "Pass",
+      "threshold": ">0.2575 (no-skill)"
+    },
+    {
+      "criterion": "Holdout PR-AUC 95% CI lower bound",
+      "id": "P06-V04",
+      "observed": "0.8759",
+      "source": "06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/validation_deployment/dynamic_behavioral_statistical_validation.csv",
+      "status": "Pass",
+      "threshold": ">0.2575 (no-skill)"
+    },
+    {
+      "criterion": "Holdout Log Loss (reproduced)",
+      "id": "P06-V05",
+      "observed": "0.2367",
+      "source": "06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/validation_deployment/dynamic_behavioral_statistical_validation.csv",
+      "status": "Pass",
+      "threshold": "<0.6931"
+    },
+    {
+      "criterion": "Holdout AMEX competition metric (reproduced)",
+      "id": "P06-V06",
+      "observed": "0.7609",
+      "source": "06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/validation_deployment/dynamic_behavioral_statistical_validation.csv",
+      "status": "Pass",
+      "threshold": ">0"
+    },
+    {
+      "criterion": "MCC @ 0.50 threshold",
+      "id": "P06-V12",
+      "observed": "0.7203",
+      "source": "06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/validation_deployment/dynamic_behavioral_statistical_validation.csv",
+      "status": "Pass",
+      "threshold": ">0"
+    },
+    {
+      "criterion": "MCC @ F1-optimal threshold (0.411)",
+      "id": "P06-V18",
+      "observed": "0.7267",
+      "source": "06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/validation_deployment/dynamic_behavioral_statistical_validation.csv",
+      "status": "Pass",
+      "threshold": ">0"
+    },
+    {
+      "criterion": "Mean calibration gap (deciles)",
+      "id": "P06-V19",
+      "observed": "0.0037",
+      "source": "06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/validation_deployment/dynamic_behavioral_statistical_validation.csv",
+      "status": "Pass",
+      "threshold": "<0.05"
+    },
+    {
+      "criterion": "Split-half score PSI",
+      "id": "P06-V20",
+      "observed": "0.0003",
+      "source": "06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/validation_deployment/dynamic_behavioral_statistical_validation.csv",
+      "status": "Pass",
+      "threshold": "<0.1"
+    },
+    {
+      "criterion": "AUC retention vs. full history (W=3)",
+      "id": "P06-V21",
+      "observed": "99.2",
+      "source": "06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/validation_deployment/dynamic_behavioral_statistical_validation.csv",
+      "status": "Pass",
+      "threshold": ">=80%"
+    }
+  ],
+  "findings": [],
+  "kpis": [
+    {
+      "label": "Net benefit per cycle",
+      "note": "exact $8,491,170.00; Problem 14 aggregation (internal management estimate, unaudited)",
+      "tone": "good",
+      "value": "$8.49M"
+    },
+    {
+      "label": "Holdout AUC-ROC (W=3)",
+      "note": "89,569 holdout customers",
+      "tone": null,
+      "value": "0.9541"
+    },
+    {
+      "label": "Defaulter capture rate",
+      "note": "recall at the F1-optimal threshold",
+      "tone": null,
+      "value": "0.8385"
+    },
+    {
+      "label": "AUC retention",
+      "note": "of the full-history champion AUC",
+      "tone": null,
+      "value": "99.2%"
+    }
+  ],
+  "same_truth_sha256": "fe4c7e914e14262b97cf4a8eab6dcae6c7a2bfa887cc0030761506f4cdb60565",
+  "tables": {
+    "by_w": {
+      "rows": [
+        {
+          "PR-AUC": 0.8796,
+          "W": 3,
+          "early (first-K) AUC": 0.9265,
+          "holdout AUC-ROC": 0.9541,
+          "meets target": true
+        },
+        {
+          "PR-AUC": 0.8824,
+          "W": 6,
+          "early (first-K) AUC": 0.9374,
+          "holdout AUC-ROC": 0.9562,
+          "meets target": true
+        },
+        {
+          "PR-AUC": 0.8818,
+          "W": 9,
+          "early (first-K) AUC": 0.9472,
+          "holdout AUC-ROC": 0.9575,
+          "meets target": true
+        }
+      ],
+      "title": "Recent (last W) vs early (first K) statements"
+    },
+    "validation": {
+      "rows": [
+        {
+          "pass": true,
+          "target": ">0.5",
+          "test": "Holdout AUC-ROC (reproduced)",
+          "value": 0.9541
+        },
+        {
+          "pass": true,
+          "target": ">0.5",
+          "test": "Holdout AUC-ROC 95% CI lower bound",
+          "value": 0.9528
+        },
+        {
+          "pass": true,
+          "target": ">0.2575 (no-skill)",
+          "test": "Holdout PR-AUC (reproduced)",
+          "value": 0.8796
+        },
+        {
+          "pass": true,
+          "target": ">0.2575 (no-skill)",
+          "test": "Holdout PR-AUC 95% CI lower bound",
+          "value": 0.8759
+        },
+        {
+          "pass": true,
+          "target": "<0.6931",
+          "test": "Holdout Log Loss (reproduced)",
+          "value": 0.2367
+        },
+        {
+          "pass": true,
+          "target": ">0",
+          "test": "Holdout AMEX competition metric (reproduced)",
+          "value": 0.7609
+        },
+        {
+          "pass": true,
+          "target": "reported",
+          "test": "Accuracy @ 0.50 threshold",
+          "value": 0.8937
+        },
+        {
+          "pass": true,
+          "target": "reported",
+          "test": "Precision @ 0.50 threshold",
+          "value": 0.7991
+        },
+        {
+          "pass": true,
+          "target": "reported",
+          "test": "Recall @ 0.50 threshold",
+          "value": 0.7843
+        },
+        {
+          "pass": true,
+          "target": "reported",
+          "test": "F1 @ 0.50 threshold",
+          "value": 0.7916
+        },
+        {
+          "pass": true,
+          "target": "reported",
+          "test": "Specificity @ 0.50 threshold",
+          "value": 0.9316
+        },
+        {
+          "pass": true,
+          "target": ">0",
+          "test": "MCC @ 0.50 threshold",
+          "value": 0.7203
+        },
+        {
+          "pass": true,
+          "target": "reported",
+          "test": "Accuracy @ F1-optimal threshold (0.411)",
+          "value": 0.8916
+        },
+        {
+          "pass": true,
+          "target": "reported",
+          "test": "Precision @ F1-optimal threshold (0.411)",
+          "value": 0.7636
+        },
+        {
+          "pass": true,
+          "target": "reported",
+          "test": "Recall @ F1-optimal threshold (0.411)",
+          "value": 0.8385
+        },
+        {
+          "pass": true,
+          "target": "reported",
+          "test": "F1 @ F1-optimal threshold (0.411)",
+          "value": 0.7993
+        },
+        {
+          "pass": true,
+          "target": "reported",
+          "test": "Specificity @ F1-optimal threshold (0.411)",
+          "value": 0.91
+        },
+        {
+          "pass": true,
+          "target": ">0",
+          "test": "MCC @ F1-optimal threshold (0.411)",
+          "value": 0.7267
+        },
+        {
+          "pass": true,
+          "target": "<0.05",
+          "test": "Mean calibration gap (deciles)",
+          "value": 0.0037
+        },
+        {
+          "pass": true,
+          "target": "<0.1",
+          "test": "Split-half score PSI",
+          "value": 0.0003
+        },
+        {
+          "pass": true,
+          "target": ">=80%",
+          "test": "AUC retention vs. full history (W=3)",
+          "value": 99.2
+        }
+      ],
+      "title": "Statistical validation (Notebook 40)"
+    }
+  },
+  "verdict": "RECOMMENDED - behavioral score meets every documented threshold"
+}

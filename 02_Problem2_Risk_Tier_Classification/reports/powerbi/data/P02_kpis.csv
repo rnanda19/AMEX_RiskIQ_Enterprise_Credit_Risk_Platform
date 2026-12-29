@@ -1,0 +1,6 @@
+indicator,value,note
+"Spearman(tier, default)",0.7266,"holdout, Problem 14 aggregation"
+Cramer's V (tier vs default),0.7637,Notebook 21 chi-square effect size
+Split-half PSI,0.0002,target <= 0.1
+Customers tiered,"91,783",4 tiers (business_rule method)
+Value per cycle,N/A (foundational),no standalone dollar figure exists for this problem

@@ -1,0 +1,6 @@
+indicator,value,note
+Reserve accuracy gain,$4.62M,"exact $4,617,593.08; Problem 14 aggregation (internal management estimate, unaudited)"
+IFRS 9 ECL,$72.45M,"holdout portfolio of 91,783"
+CECL ECL,$73.05M,lifetime loss for every account
+Flat-LGD baseline,$67.83M,"Notebook 08, flat 45% LGD"
+Stage PSI (holdout),1.28e-05,stable

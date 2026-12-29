@@ -1,0 +1,80 @@
+{
+  "criteria": [
+    {
+      "criterion": "Risk-level default rate strictly monotonic (with CI)",
+      "id": "P10-C1",
+      "observed": "true",
+      "source": "10_Problem10_Credit_Line_Management/src/credit_line_deployment_policy.json",
+      "status": "Pass",
+      "threshold": "true"
+    },
+    {
+      "criterion": "Trend coherence within every risk level (with CI)",
+      "id": "P10-C2",
+      "observed": "false",
+      "source": "10_Problem10_Credit_Line_Management/src/credit_line_deployment_policy.json",
+      "status": "Fail",
+      "threshold": "true"
+    },
+    {
+      "criterion": "Every risk x trend cell >= 10% of its expected share",
+      "id": "P10-C3",
+      "observed": "false",
+      "source": "10_Problem10_Credit_Line_Management/reports/modeling/credit_line_modeling_results.json",
+      "status": "Fail",
+      "threshold": "true"
+    }
+  ],
+  "criteria_met": 1,
+  "criteria_total": 3,
+  "findings": [
+    "Source conflict: the committed Notebook 56 deployment policy records meets_kpi_with_ci = false and recommended_for_production = false (trend coherence fails with CI), while Problem 14's aggregation (read from Notebook 57's summary, not committed) counts Problem 10 as recommended and includes its value. The problem README carries both statements. Laptop action: re-run Notebooks 54-57 and then 70-73."
+  ],
+  "folder": "10_Problem10_Credit_Line_Management",
+  "headline_kpi": {
+    "label": "Net benefit per cycle",
+    "note": "exact $2,206,596.12; Problem 14 aggregation (internal management estimate, unaudited)",
+    "tone": "warning",
+    "value": "$2.21M"
+  },
+  "kpis": [
+    {
+      "label": "Net benefit per cycle",
+      "note": "exact $2,206,596.12; Problem 14 aggregation (internal management estimate, unaudited)",
+      "tone": "warning",
+      "value": "$2.21M"
+    },
+    {
+      "label": "Risk-level default ratio",
+      "note": "High vs Low risk level",
+      "tone": null,
+      "value": "461.02x"
+    },
+    {
+      "label": "Dynamic PD ROC-AUC",
+      "note": "reused from Problem 6, reproduced",
+      "tone": null,
+      "value": "0.9541"
+    }
+  ],
+  "method": "Risk level x PD trend action matrix",
+  "problem_number": 10,
+  "question": "Which credit lines should be raised, held, cut or frozen?",
+  "recommended_for_production": true,
+  "report_pack": {
+    "charts": "10_Problem10_Credit_Line_Management/reports/charts",
+    "excel": "10_Problem10_Credit_Line_Management/reports/excel/P10_Executive_Report.xlsx",
+    "html": "10_Problem10_Credit_Line_Management/reports/html/P10_Executive_Report.html",
+    "pdf": "10_Problem10_Credit_Line_Management/reports/pdf/P10_Executive_Report.pdf",
+    "powerbi": "10_Problem10_Credit_Line_Management/reports/powerbi/P10_Power_BI_Dashboard.pbix",
+    "powerbi_dir": "10_Problem10_Credit_Line_Management/reports/powerbi",
+    "powerpoint": "10_Problem10_Credit_Line_Management/reports/powerpoint/P10_Executive_Report.pptx",
+    "word": "10_Problem10_Credit_Line_Management/reports/word/P10_Executive_Report.docx"
+  },
+  "same_truth_sha256": "c3cdfe7e2c4d593ec24e90c93a119fb07abb4389e6cc3663bddfe4c15d212e39",
+  "title": "Credit Line Management",
+  "unit": "P10",
+  "value_per_cycle": "$2.21M",
+  "value_per_cycle_usd": 2206596.12,
+  "verdict": "SOURCE CONFLICT - committed validation not met; Problem 14 aggregation counts it as recommended"
+}

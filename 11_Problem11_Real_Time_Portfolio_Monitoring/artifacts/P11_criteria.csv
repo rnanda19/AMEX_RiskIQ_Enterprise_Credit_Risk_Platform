@@ -1,0 +1,6 @@
+id,criterion,threshold,observed,status,source
+P11-V01,Cohort default-rate lift @ candidate=1 (reproduced),>=1.3x,2.671,Pass,11_Problem11_Real_Time_Portfolio_Monitoring/reports/validation_deployment/portfolio_monitoring_statistical_validation.csv
+P11-V02,Lift 95% CI lower bound,>1.0x,2.64,Pass,11_Problem11_Real_Time_Portfolio_Monitoring/reports/validation_deployment/portfolio_monitoring_statistical_validation.csv
+P11-V11,Score-rank calibration monotonicity,True,True,Pass,11_Problem11_Real_Time_Portfolio_Monitoring/reports/validation_deployment/portfolio_monitoring_statistical_validation.csv
+P11-V12,Split-half score PSI,<0.1,0.0,Pass,11_Problem11_Real_Time_Portfolio_Monitoring/reports/validation_deployment/portfolio_monitoring_statistical_validation.csv
+P11-V13,Cohort default-rate lift KPI (Notebook 58 target),>=1.3x,2.671,Pass,11_Problem11_Real_Time_Portfolio_Monitoring/reports/validation_deployment/portfolio_monitoring_statistical_validation.csv

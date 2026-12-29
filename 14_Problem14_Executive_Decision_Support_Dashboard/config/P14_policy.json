@@ -1,0 +1,27 @@
+{
+  "criteria": [
+    {
+      "criterion": "Aggregation completeness (13 summaries present)",
+      "id": "P14-C1",
+      "source": "14_Problem14_Executive_Decision_Support_Dashboard/reports/modeling/executive_dashboard_modeling_results.json",
+      "threshold": "true"
+    },
+    {
+      "criterion": "Aggregation scope (only recommended value creation summed)",
+      "id": "P14-C2",
+      "source": "14_Problem14_Executive_Decision_Support_Dashboard/reports/modeling/executive_dashboard_modeling_results.json",
+      "threshold": "true"
+    },
+    {
+      "criterion": "Population consistency (Problems 12 and 13)",
+      "id": "P14-C3",
+      "source": "14_Problem14_Executive_Decision_Support_Dashboard/reports/modeling/executive_dashboard_modeling_results.json",
+      "threshold": "true"
+    }
+  ],
+  "criteria_label": "documented thresholds",
+  "no_criteria_note": null,
+  "note": "Thresholds as documented by the problem's policy notebook (docs/*policy*.json) and its saved statistical-validation table; not frozen with a hash before modelling. Observed values live in the criteria CSV.",
+  "problem": "Executive Decision Support Dashboard",
+  "unit": "P14"
+}

@@ -1,0 +1,78 @@
+{
+  "criteria": [
+    {
+      "criterion": "Aggregation completeness (13 summaries present)",
+      "id": "P14-C1",
+      "observed": "true",
+      "source": "14_Problem14_Executive_Decision_Support_Dashboard/reports/modeling/executive_dashboard_modeling_results.json",
+      "status": "Pass",
+      "threshold": "true"
+    },
+    {
+      "criterion": "Aggregation scope (only recommended value creation summed)",
+      "id": "P14-C2",
+      "observed": "true",
+      "source": "14_Problem14_Executive_Decision_Support_Dashboard/reports/modeling/executive_dashboard_modeling_results.json",
+      "status": "Pass",
+      "threshold": "true"
+    },
+    {
+      "criterion": "Population consistency (Problems 12 and 13)",
+      "id": "P14-C3",
+      "observed": "true",
+      "source": "14_Problem14_Executive_Decision_Support_Dashboard/reports/modeling/executive_dashboard_modeling_results.json",
+      "status": "Pass",
+      "threshold": "true"
+    }
+  ],
+  "criteria_met": 3,
+  "criteria_total": 3,
+  "findings": [],
+  "folder": "14_Problem14_Executive_Decision_Support_Dashboard",
+  "headline_kpi": {
+    "label": "Total platform net value per cycle",
+    "note": "exact $432,132,848.85",
+    "tone": "good",
+    "value": "$432.13M"
+  },
+  "kpis": [
+    {
+      "label": "Total platform net value per cycle",
+      "note": "exact $432,132,848.85",
+      "tone": "good",
+      "value": "$432.13M"
+    },
+    {
+      "label": "Reserve optimization value",
+      "note": "Problem 3, reported beside the total",
+      "tone": null,
+      "value": "$4.62M"
+    },
+    {
+      "label": "Problems in the total",
+      "note": "value-creation problems marked recommended",
+      "tone": null,
+      "value": "10"
+    }
+  ],
+  "method": "Aggregation of Problems 1-13",
+  "problem_number": 14,
+  "question": "What is the whole platform worth, and what is in production?",
+  "recommended_for_production": true,
+  "report_pack": {
+    "charts": "14_Problem14_Executive_Decision_Support_Dashboard/reports/charts",
+    "excel": "14_Problem14_Executive_Decision_Support_Dashboard/reports/excel/P14_Executive_Report.xlsx",
+    "html": "14_Problem14_Executive_Decision_Support_Dashboard/reports/html/P14_Executive_Report.html",
+    "pdf": "14_Problem14_Executive_Decision_Support_Dashboard/reports/pdf/P14_Executive_Report.pdf",
+    "powerbi": "14_Problem14_Executive_Decision_Support_Dashboard/reports/powerbi/P14_Power_BI_Dashboard.pbix",
+    "powerbi_dir": "14_Problem14_Executive_Decision_Support_Dashboard/reports/powerbi",
+    "powerpoint": "14_Problem14_Executive_Decision_Support_Dashboard/reports/powerpoint/P14_Executive_Report.pptx",
+    "word": "14_Problem14_Executive_Decision_Support_Dashboard/reports/word/P14_Executive_Report.docx"
+  },
+  "same_truth_sha256": "be20b28663198b062711d309baf94883a06c873ee15267160550b94eb10291af",
+  "title": "Executive Decision Support Dashboard",
+  "unit": "P14",
+  "value_per_cycle": "$432.13M",
+  "value_per_cycle_usd": 432132848.85,
+  "verdict": "RECOMMENDED - aggregation gates met"
+}

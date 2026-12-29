@@ -1,0 +1,3 @@
+unit,finding
+P01,"Source conflict: Problems 7, 11-13 and Problem 14's aggregation record a re-scored reference AUC of 0.9615; Problem 1's own registry records 0.9620. Reports use the registry value; confirm the current run on the laptop."
+P10,"Source conflict: the committed Notebook 56 deployment policy records meets_kpi_with_ci = false and recommended_for_production = false (trend coherence fails with CI), while Problem 14's aggregation (read from Notebook 57's summary, not committed) counts Problem 10 as recommended and includes its value. The problem README carries both statements. Laptop action: re-run Notebooks 54-57 and then 70-73."

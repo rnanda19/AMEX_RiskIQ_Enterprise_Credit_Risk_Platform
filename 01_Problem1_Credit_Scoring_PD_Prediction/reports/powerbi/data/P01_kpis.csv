@@ -1,0 +1,5 @@
+indicator,value,note
+Champion holdout ROC-AUC,0.9620,xgboost (Notebook 05 registry)
+Holdout AMEX metric,0.7936,0.5 x normalised Gini + 0.5 x top-4% capture
+Champion model,xgboost,"selected in Notebook 05, registered in Notebook 09"
+Value per cycle,N/A (foundational),no standalone dollar figure exists for this problem

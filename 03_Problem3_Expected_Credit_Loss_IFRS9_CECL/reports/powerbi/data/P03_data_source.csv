@@ -1,0 +1,9 @@
+item,detail
+dataset,Kaggle American Express Default Prediction (amex-default-prediction)
+licence,Kaggle competition rules; the raw data is not redistributed here
+source 1,03_Problem3_Expected_Credit_Loss_IFRS9_CECL/artifacts/notebook_31_summary.json
+source 2,03_Problem3_Expected_Credit_Loss_IFRS9_CECL/artifacts/notebook_32_summary.json
+source 3,03_Problem3_Expected_Credit_Loss_IFRS9_CECL/artifacts/notebook_33_summary.json
+source 4,03_Problem3_Expected_Credit_Loss_IFRS9_CECL/docs/ecl_policy.json
+source 5,03_Problem3_Expected_Credit_Loss_IFRS9_CECL/reports/ecl_modeling/ecl_stage_summary.csv
+source 6,03_Problem3_Expected_Credit_Loss_IFRS9_CECL/reports/validation_deployment/p3_macro_sensitivity.csv

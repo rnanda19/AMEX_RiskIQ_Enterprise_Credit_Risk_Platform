@@ -1,0 +1,112 @@
+{
+  "bullets": [
+    "4 tiers from the champion PD; bad rate rises from 0.76% (Prime) to 75.72% (High Risk).",
+    "Tiers are stable: split-half PSI 0.0002; Cramer's V 0.7637.",
+    "Fair-lending testing: Not Possible -- Data Limitation (see Section 9)."
+  ],
+  "code": "P02",
+  "criteria": [
+    {
+      "criterion": "Bad-rate ratio top to bottom tier",
+      "id": "P02-C1",
+      "observed": "99.6",
+      "source": "02_.../docs/risk_tier_policy.json + data/risk_tier_assignments.csv",
+      "status": "Pass",
+      "threshold": ">= 3.0"
+    },
+    {
+      "criterion": "Split-half tier-population PSI",
+      "id": "P02-C2",
+      "observed": "0.0002",
+      "source": "02_.../docs/risk_tier_rollup.json",
+      "status": "Pass",
+      "threshold": "<= 0.1"
+    },
+    {
+      "criterion": "Smallest tier population share (%)",
+      "id": "P02-C3",
+      "observed": "7.29",
+      "source": "02_.../docs/risk_tier_policy.json + data/risk_tier_assignments.csv",
+      "status": "Pass",
+      "threshold": ">= 5.0"
+    },
+    {
+      "criterion": "Strictly monotonic bad rate across tiers",
+      "id": "P02-C4",
+      "observed": "true",
+      "source": "02_.../docs/risk_tier_policy.json + data/risk_tier_assignments.csv",
+      "status": "Pass",
+      "threshold": "true"
+    }
+  ],
+  "findings": [],
+  "kpis": [
+    {
+      "label": "Spearman(tier, default)",
+      "note": "holdout, Problem 14 aggregation",
+      "tone": null,
+      "value": "0.7266"
+    },
+    {
+      "label": "Cramer's V (tier vs default)",
+      "note": "Notebook 21 chi-square effect size",
+      "tone": null,
+      "value": "0.7637"
+    },
+    {
+      "label": "Split-half PSI",
+      "note": "target <= 0.1",
+      "tone": null,
+      "value": "0.0002"
+    },
+    {
+      "label": "Customers tiered",
+      "note": "4 tiers (business_rule method)",
+      "tone": null,
+      "value": "91,783"
+    },
+    {
+      "label": "Value per cycle",
+      "note": "no standalone dollar figure exists for this problem",
+      "tone": null,
+      "value": "N/A (foundational)"
+    }
+  ],
+  "same_truth_sha256": "dacf1cc2cd6bc42dc987bba7279908d73fe9fd9494f048e2cc85579accaace30",
+  "tables": {
+    "tiers": {
+      "rows": [
+        {
+          "bad_rate": 0.0076,
+          "customers": 50264,
+          "defaults": 382,
+          "population_pct": 54.76,
+          "tier": "Prime"
+        },
+        {
+          "bad_rate": 0.0945,
+          "customers": 7013,
+          "defaults": 663,
+          "population_pct": 7.64,
+          "tier": "Near-Prime"
+        },
+        {
+          "bad_rate": 0.2481,
+          "customers": 6694,
+          "defaults": 1661,
+          "population_pct": 7.29,
+          "tier": "Subprime"
+        },
+        {
+          "bad_rate": 0.7572,
+          "customers": 27812,
+          "defaults": 21060,
+          "population_pct": 30.3,
+          "tier": "High Risk"
+        }
+      ],
+      "title": "Default rate by risk tier (saved assignments)"
+    }
+  },
+  "verdict": "FOUNDATIONAL - tiers validated (rank ordering and stability)"
+}

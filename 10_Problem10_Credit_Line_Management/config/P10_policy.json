@@ -1,0 +1,27 @@
+{
+  "criteria": [
+    {
+      "criterion": "Risk-level default rate strictly monotonic (with CI)",
+      "id": "P10-C1",
+      "source": "10_Problem10_Credit_Line_Management/src/credit_line_deployment_policy.json",
+      "threshold": "true"
+    },
+    {
+      "criterion": "Trend coherence within every risk level (with CI)",
+      "id": "P10-C2",
+      "source": "10_Problem10_Credit_Line_Management/src/credit_line_deployment_policy.json",
+      "threshold": "true"
+    },
+    {
+      "criterion": "Every risk x trend cell >= 10% of its expected share",
+      "id": "P10-C3",
+      "source": "10_Problem10_Credit_Line_Management/reports/modeling/credit_line_modeling_results.json",
+      "threshold": "true"
+    }
+  ],
+  "criteria_label": "documented thresholds",
+  "no_criteria_note": null,
+  "note": "Thresholds as documented by the problem's policy notebook (docs/*policy*.json) and its saved statistical-validation table; not frozen with a hash before modelling. Observed values live in the criteria CSV.",
+  "problem": "Credit Line Management",
+  "unit": "P10"
+}

@@ -1,0 +1,167 @@
+{
+  "bullets": [
+    "10 value-creation problems sum to $432.13M per cycle (internal management estimate, unaudited).",
+    "Problem 3's reserve accuracy gain ($4.62M) is a different kind of number and is never added to the total; Problems 1-2 are foundational."
+  ],
+  "code": "P14",
+  "criteria": [
+    {
+      "criterion": "Aggregation completeness (13 summaries present)",
+      "id": "P14-C1",
+      "observed": "true",
+      "source": "14_Problem14_Executive_Decision_Support_Dashboard/reports/modeling/executive_dashboard_modeling_results.json",
+      "status": "Pass",
+      "threshold": "true"
+    },
+    {
+      "criterion": "Aggregation scope (only recommended value creation summed)",
+      "id": "P14-C2",
+      "observed": "true",
+      "source": "14_Problem14_Executive_Decision_Support_Dashboard/reports/modeling/executive_dashboard_modeling_results.json",
+      "status": "Pass",
+      "threshold": "true"
+    },
+    {
+      "criterion": "Population consistency (Problems 12 and 13)",
+      "id": "P14-C3",
+      "observed": "true",
+      "source": "14_Problem14_Executive_Decision_Support_Dashboard/reports/modeling/executive_dashboard_modeling_results.json",
+      "status": "Pass",
+      "threshold": "true"
+    }
+  ],
+  "findings": [],
+  "kpis": [
+    {
+      "label": "Total platform net value per cycle",
+      "note": "exact $432,132,848.85",
+      "tone": "good",
+      "value": "$432.13M"
+    },
+    {
+      "label": "Reserve optimization value",
+      "note": "Problem 3, reported beside the total",
+      "tone": null,
+      "value": "$4.62M"
+    },
+    {
+      "label": "Problems in the total",
+      "note": "value-creation problems marked recommended",
+      "tone": null,
+      "value": "10"
+    }
+  ],
+  "same_truth_sha256": "be20b28663198b062711d309baf94883a06c873ee15267160550b94eb10291af",
+  "tables": {
+    "aggregation": {
+      "rows": [
+        {
+          "category": "foundational_model",
+          "financial_value_usd": null,
+          "problem_name": "Credit Scoring (Static PD)",
+          "problem_number": 1,
+          "recommended_for_production": null,
+          "value per cycle": "N/A"
+        },
+        {
+          "category": "foundational_model",
+          "financial_value_usd": null,
+          "problem_name": "Risk Tier Classification",
+          "problem_number": 2,
+          "recommended_for_production": null,
+          "value per cycle": "N/A"
+        },
+        {
+          "category": "reserve_optimization",
+          "financial_value_usd": 4617593.08,
+          "problem_name": "Expected Credit Loss (IFRS9/CECL)",
+          "problem_number": 3,
+          "recommended_for_production": true,
+          "value per cycle": "$4.62M"
+        },
+        {
+          "category": "value_creation",
+          "financial_value_usd": 9690840.0,
+          "problem_name": "Delinquency Escalation / Loss Severity",
+          "problem_number": 4,
+          "recommended_for_production": true,
+          "value per cycle": "$9.69M"
+        },
+        {
+          "category": "value_creation",
+          "financial_value_usd": 4898250.0,
+          "problem_name": "Early Payment Default Detection",
+          "problem_number": 5,
+          "recommended_for_production": true,
+          "value per cycle": "$4.90M"
+        },
+        {
+          "category": "value_creation",
+          "financial_value_usd": 8491170.0,
+          "problem_name": "Dynamic / Behavioral Credit Scoring",
+          "problem_number": 6,
+          "recommended_for_production": true,
+          "value per cycle": "$8.49M"
+        },
+        {
+          "category": "value_creation",
+          "financial_value_usd": 2912145.0,
+          "problem_name": "Early Warning System",
+          "problem_number": 7,
+          "recommended_for_production": true,
+          "value per cycle": "$2.91M"
+        },
+        {
+          "category": "value_creation",
+          "financial_value_usd": 315820.0,
+          "problem_name": "Roll-Rate Modeling",
+          "problem_number": 8,
+          "recommended_for_production": true,
+          "value per cycle": "$315.8K"
+        },
+        {
+          "category": "value_creation",
+          "financial_value_usd": 341908210.0,
+          "problem_name": "Collections Optimization",
+          "problem_number": 9,
+          "recommended_for_production": true,
+          "value per cycle": "$341.91M"
+        },
+        {
+          "category": "value_creation",
+          "financial_value_usd": 2206596.12,
+          "problem_name": "Credit Line Management",
+          "problem_number": 10,
+          "recommended_for_production": true,
+          "value per cycle": "$2.21M"
+        },
+        {
+          "category": "value_creation",
+          "financial_value_usd": 2374108.15,
+          "problem_name": "Real-Time Portfolio Monitoring",
+          "problem_number": 11,
+          "recommended_for_production": true,
+          "value per cycle": "$2.37M"
+        },
+        {
+          "category": "value_creation",
+          "financial_value_usd": 1275022.0,
+          "problem_name": "360 Degree Customer Intelligence",
+          "problem_number": 12,
+          "recommended_for_production": true,
+          "value per cycle": "$1.28M"
+        },
+        {
+          "category": "value_creation",
+          "financial_value_usd": 58060687.58,
+          "problem_name": "Risk-Adjusted Profitability Modeling",
+          "problem_number": 13,
+          "recommended_for_production": true,
+          "value per cycle": "$58.06M"
+        }
+      ],
+      "title": "Problem 14 aggregation (saved)"
+    }
+  },
+  "verdict": "RECOMMENDED - aggregation gates met"
+}

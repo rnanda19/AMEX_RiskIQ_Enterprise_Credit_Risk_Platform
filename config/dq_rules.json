@@ -1,0 +1,30 @@
+{
+  "results": "pending laptop run - the raw data is not in the repository; Problem 1 Notebook 03 runs the validation",
+  "rules": [
+    {
+      "id": "DQ01",
+      "rule": "customer_ID matches ^[0-9a-f]{64}$",
+      "source": "data_contract.json"
+    },
+    {
+      "id": "DQ02",
+      "rule": "target in {0, 1}, one label row per customer",
+      "source": "Kaggle data description"
+    },
+    {
+      "id": "DQ03",
+      "rule": "statements per customer between 1 and 13",
+      "source": "05_.../docs/early_default_policy.json"
+    },
+    {
+      "id": "DQ04",
+      "rule": "S_2 parses as a date",
+      "source": "data_contract.json"
+    },
+    {
+      "id": "DQ05",
+      "rule": "every scored customer of Problems 12 and 13 is in the same eligible population",
+      "source": "14_.../executive_dashboard_data.json population_consistency_passed"
+    }
+  ]
+}

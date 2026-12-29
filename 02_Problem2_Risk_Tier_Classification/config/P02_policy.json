@@ -1,0 +1,33 @@
+{
+  "criteria": [
+    {
+      "criterion": "Bad-rate ratio top to bottom tier",
+      "id": "P02-C1",
+      "source": "02_.../docs/risk_tier_policy.json + data/risk_tier_assignments.csv",
+      "threshold": ">= 3.0"
+    },
+    {
+      "criterion": "Split-half tier-population PSI",
+      "id": "P02-C2",
+      "source": "02_.../docs/risk_tier_rollup.json",
+      "threshold": "<= 0.1"
+    },
+    {
+      "criterion": "Smallest tier population share (%)",
+      "id": "P02-C3",
+      "source": "02_.../docs/risk_tier_policy.json + data/risk_tier_assignments.csv",
+      "threshold": ">= 5.0"
+    },
+    {
+      "criterion": "Strictly monotonic bad rate across tiers",
+      "id": "P02-C4",
+      "source": "02_.../docs/risk_tier_policy.json + data/risk_tier_assignments.csv",
+      "threshold": "true"
+    }
+  ],
+  "criteria_label": "documented thresholds",
+  "no_criteria_note": null,
+  "note": "Thresholds as documented by the problem's policy notebook (docs/*policy*.json) and its saved statistical-validation table; not frozen with a hash before modelling. Observed values live in the criteria CSV.",
+  "problem": "Risk Tier Classification",
+  "unit": "P02"
+}

@@ -1,0 +1,2 @@
+id,criterion,threshold,observed,status,source
+P09-C1,Propensity-to-cure holdout ROC-AUC (reproduced),>= 0.6,0.8236,Pass,09_Problem9_Collections_Optimization/src/collections_deployment_policy.json
