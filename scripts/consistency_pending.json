@@ -1,0 +1,30 @@
+{
+  "_source_conflicts": [
+    "Problem 1 champion: Problem 1's own registry (Notebook 05/09, models/README.md, MODEL_CARD.md, and Problems 2-6 and 10) records xgboost with holdout ROC-AUC 0.9620; the saved results of Problems 7, 11, 12 and 13 and Problem 14's aggregation (executive_dashboard_data.json row 1) record 0.9615 (Problems 12-13 label it catboost) - a later Problem 1 re-score. No report prints 0.9615. README and website show 0.9620 with this note. Laptop action: confirm which Problem 1 run is current, re-run Notebook 05/09 or Notebooks 70-73 so both agree.",
+    "Problem 7 note: executive_dashboard_data.json (saved by Notebook 71 from Notebook 70's registry) still carries the v1 'NOT recommended / EXCLUDED' note although its own recommended_for_production is true and the value is included in the total. Notebook 70's registry text is fixed in the source; re-running Notebooks 70-73 on the laptop regenerates the JSON and the roll-up reports."
+  ],
+  "00_Executive_Rollup_Report/AMEX_RiskIQ_Platform_Executive_Rollup_Report.pdf": {
+    "kpis": [
+      "Production status"
+    ],
+    "regenerate": "Problem 7's row repeats a stale v1 'NOT recommended / EXCLUDED' note from Notebook 70's registry (fixed in the notebook source 2026-12-29). Re-run Notebooks 70 -> 71 -> 72 -> 73 (14_Problem14_Executive_Decision_Support_Dashboard/notebooks) on the laptop; they read the other problems' summary JSONs from the local platform folder, so they cannot be re-run in the cloud."
+  },
+  "14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/Executive_Decision_Support_Financial_Impact_Report.pdf": {
+    "kpis": [
+      "Production status"
+    ],
+    "regenerate": "Same root cause and fix as the Executive Rollup Report PDF: re-run Notebooks 70-73 on the laptop."
+  },
+  "00_Executive_Rollup_Report/AMEX_RiskIQ_Platform_Executive_Rollup_Dashboard.html": {
+    "kpis": [
+      "Production status"
+    ],
+    "regenerate": "Same root cause as the Executive Rollup Report PDF: the dashboard embeds Notebook 70's stale Problem 7 note. Re-run Notebooks 70-73 on the laptop."
+  },
+  "14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/Problem14_Executive_Dashboard.html": {
+    "kpis": [
+      "Production status"
+    ],
+    "regenerate": "Same root cause and fix: re-run Notebooks 70-73 on the laptop."
+  }
+}

@@ -15,14 +15,21 @@ A lightweight, explainable, no-retraining-required complement to Problem 6's tra
 
 - Source: Kaggle -- American Express Default Prediction (same real customer population as Problem 1).
 - Real holdout customers scored: 88,389. Base holdout default rate: 25.62%.
-- Candidate minimum-deviation-count thresholds swept: 1, 2, 3, 5, 8 (all real, reproduced).
+- Candidate minimum-deviation-count thresholds swept: 1, 2, 3, 5, 8, 10, 12, 15, 20 (all real, reproduced).
 
 ## Evaluation (real, measured)
 
-- Secondary threshold-free metrics (reproduced): ROC-AUC 0.6607, PR-AUC 0.4014, AUC retention vs. Problem 1's full-history champion 68.68%.
-- Winning candidate (min. deviation count = 8, reproduced): 37,675 accounts alerted (42.6% of holdout), default rate among alerted 36.06%, lift 1.41x, precision 0.3606, recall 0.6000, F1 0.4504, MCC 0.2062.
-- **No candidate met the KPI target on this run.**
-- **Deployment status: NOT RECOMMENDED FOR PRODUCTION** -- reported honestly in every deliverable (report, dashboard, SMART suggestions, this card), not glossed over. Estimated Net Benefit / Cycle if deployed as-is anyway (measured, net of false-positive review cost): $4,224,135; illustrative ROI/payback 168,865% / ~0.0 months -- shown for completeness, but the statistical KPI gate was not cleared.
+Read from the saved results (`src/early_warning_deployment_policy.json`, `reports/modeling/early_warning_modeling_results.json`):
+
+- Secondary threshold-free metrics (reproduced): ROC-AUC 0.6607, PR-AUC 0.4014, AUC retention vs. Problem 1's full-history champion 68.72%.
+- Winning candidate (min. deviation count = 10, reproduced): 21,428 accounts alerted (24.24% of holdout), default rate among alerted 42.80%, lift 1.67x (KPI target >= 1.5x - met), precision 0.4280, recall 0.4051, F1 0.4162, MCC 0.2227.
+- Net benefit per cycle (ASSUMPTION-driven, net of false-positive review cost): $2,912,145 ($2.91M).
+- **Deployment status: RECOMMENDED FOR PRODUCTION.**
+
+### Historical record - first (v1) run, superseded
+
+The v1 sweep (candidates 1-8) found no candidate meeting the KPI (best: min. deviation count 8, lift 1.41x) and was
+reported as NOT recommended at the time, with an illustrative $4,224,135 net benefit shown for completeness.
 
 ## Limitations
 
@@ -33,7 +40,7 @@ A lightweight, explainable, no-retraining-required complement to Problem 6's tra
 
 ## How this is tested going forward
 
-`tests/` drives the REAL deployed FastAPI alert service end-to-end via `TestClient` against the real, measured `early_warning_deployment_policy.json` -- covering `/health`, `/model-info` (asserting the real, honestly-not-recommended result), a bit-exact match between the API and calling `compute_early_warning()` directly, the alert-threshold boundary logic, the too-few-statements 422 error path, and the zero-variance-baseline guard.
+`tests/` drives the REAL deployed FastAPI alert service end-to-end via `TestClient` against the real, measured `early_warning_deployment_policy.json` -- covering `/health`, `/model-info` (asserting the real recommendation in the frozen policy), a bit-exact match between the API and calling `compute_early_warning()` directly, the alert-threshold boundary logic, the too-few-statements 422 error path, and the zero-variance-baseline guard.
 
 ## Deployment
 

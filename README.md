@@ -44,7 +44,7 @@ financial statements.
 
 | # | Problem | Quality metric | Value per cycle | Production | Live dashboard |
 |---|---|---|---|---|---|
-| 1 | [Credit Scoring (Static PD)](01_Problem1_Credit_Scoring_PD_Prediction/README.md) | Champion model holdout ROC-AUC: 0.9615 | N/A (foundational) | foundational | [▶ open](https://rnanda19.github.io/AMEX_RiskIQ_Enterprise_Credit_Risk_Platform/01_Problem1_Credit_Scoring_PD_Prediction/reports/executive_reports/Financial_Impact_Dashboard.html) |
+| 1 | [Credit Scoring (Static PD)](01_Problem1_Credit_Scoring_PD_Prediction/README.md) | Champion holdout ROC-AUC (Notebook 05 registry): 0.9620 | N/A (foundational) | foundational | [▶ open](https://rnanda19.github.io/AMEX_RiskIQ_Enterprise_Credit_Risk_Platform/01_Problem1_Credit_Scoring_PD_Prediction/reports/executive_reports/Financial_Impact_Dashboard.html) |
 | 2 | [Risk Tier Classification](02_Problem2_Risk_Tier_Classification/README.md) | Spearman(tier, actual default) on holdout: 0.7266 | N/A (foundational) | foundational | [▶ open](https://rnanda19.github.io/AMEX_RiskIQ_Enterprise_Credit_Risk_Platform/02_Problem2_Risk_Tier_Classification/reports/financial_impact_reporting_packaging/risk_tier_classification_dashboard.html) |
 | 3 | [Expected Credit Loss (IFRS9/CECL)](03_Problem3_Expected_Credit_Loss_IFRS9_CECL/README.md) | Population Stability Index (holdout): 1.28e-05 | $4.62M (reserve accuracy) | ✅ recommended | [▶ open](https://rnanda19.github.io/AMEX_RiskIQ_Enterprise_Credit_Risk_Platform/03_Problem3_Expected_Credit_Loss_IFRS9_CECL/reports/financial_impact_reporting_packaging/ecl_financial_impact_dashboard.html) |
 | 4 | [Delinquency Escalation / Loss Severity](04_Problem4_Delinquency_Escalation_Loss_Severity/README.md) | Population Stability Index (holdout): 6.87e-06 | $9.69M | ✅ recommended | [▶ open](https://rnanda19.github.io/AMEX_RiskIQ_Enterprise_Credit_Risk_Platform/04_Problem4_Delinquency_Escalation_Loss_Severity/reports/financial_impact_reporting_packaging/financial_impact_dashboard.html) |
@@ -80,6 +80,7 @@ financial statements.
 | Containers | `python:3.11-slim` pinned by digest, non-root uid/gid 10001, read-only root filesystem, `HEALTHCHECK` on `/ready`, one worker per container |
 | Kubernetes | Kustomize base + staging + production overlays: restricted Pod Security, default-deny NetworkPolicy, HPA (Horizontal Pod Autoscaler), PDB (Pod Disruption Budget), TLS (Transport Layer Security) ingress, Kyverno signed-image policy |
 | Supply chain | CodeQL, Trivy, pip-audit on every requirements file, OWASP ZAP (Open Worldwide Application Security Project Zed Attack Proxy) attack scan, SBOM (Software Bill of Materials), OpenSSF Scorecard, cosign-signed images with SLSA (Supply-chain Levels for Software Artifacts) provenance |
+| Consistency | `scripts/check_report_consistency.py` reads every report (PDF, PPTX, DOCX, XLSX, HTML, README, model cards) and checks each problem's headline KPIs and the roll-up against the saved results - [reports/consistency_report.md](reports/consistency_report.md); CI fails on any unresolved conflict |
 | MLOps and agents | MLflow registration of the three committed real models (alias follows the production verdict), Prefect flow over the 73 notebooks with a monthly monitoring schedule, MCP (Model Context Protocol) server with read-only tools |
 
 ### The 14 services
@@ -114,7 +115,7 @@ kubectl create secret generic amex-api-keys -n amex-riskiq --from-literal=API_KE
 kubectl apply -k deploy/k8s/overlays/production
 
 # development
-make install && make check          # lint, type-check, all 342 tests, generated-file checks
+make install && make check          # lint, type-check, all 345 tests, generated-file checks
 python orchestration/pipeline_flow.py --plan   # the 73 notebooks in dependency order
 ```
 

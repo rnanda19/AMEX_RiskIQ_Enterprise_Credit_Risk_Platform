@@ -6,10 +6,13 @@ Phase 3, Problem 7 of a 14-problem enterprise credit risk platform: a **4-notebo
 
 ## 1. Overview
 
+Current result, read from the saved results (`src/early_warning_deployment_policy.json`,
+`reports/modeling/early_warning_modeling_results.json`) - the same figures as the dashboard, Word and Excel reports:
+
 - **Technique (measured):** rolling z-score deviation count against each customer's own trailing baseline (min. 4 prior statements, z-threshold 2.0), across 89 monitored features
-- **Winning candidate (measured):** minimum deviation count = 8
-- **Default-rate lift at the winning candidate (measured):** 1.41x vs. base holdout default rate
-- **Deployment status (measured):** **NOT RECOMMENDED FOR PRODUCTION** -- no candidate met the KPI target on this run (reported honestly, not hidden)
+- **Winning candidate (measured):** minimum deviation count = 10 (candidates meeting the KPI: 10, 12, 15, 20)
+- **Default-rate lift at the winning candidate (measured):** 1.67x vs. the base holdout default rate (KPI target >= 1.5x - met)
+- **Deployment status (measured):** **RECOMMENDED FOR PRODUCTION**
 
 ## Live Dashboard
 
@@ -28,10 +31,15 @@ Notebook 42 (Business Understanding & Policy -- defines the z-score technique, c
 ## 4. Key Results (Real, Measured)
 
 - Holdout customers scored (measured): 88,389; base holdout default rate: 25.62%
-- Secondary threshold-free metrics (reproduced): ROC-AUC 0.6607, PR-AUC 0.4014, AUC retention vs. full-history champion 68.68%
-- Winning candidate (min. deviation count = 8, reproduced): 37,675 accounts alerted (42.6% of holdout), default rate among alerted 36.06%, lift 1.41x, precision 0.3606, recall 0.6000, F1 0.4504, MCC 0.2062
-- **No candidate met the KPI target on this run** -- reported honestly in every deliverable (report, dashboard, SMART suggestions), not glossed over
-- Estimated Net Benefit / Cycle if deployed as-is (measured, net of false-positive review cost): $4,224,135; illustrative ROI/payback: 168,865% / ~0.0 months -- shown for completeness, but the deployment recommendation is **NOT RECOMMENDED** because the statistical KPI gate was not met
+- Secondary threshold-free metrics (reproduced): ROC-AUC 0.6607, PR-AUC 0.4014, AUC retention vs. full-history champion 68.72%
+- Winning candidate (min. deviation count = 10, reproduced): 21,428 accounts alerted (24.24% of holdout), default rate among alerted 42.80%, lift 1.67x, precision 0.4280, recall 0.4051, F1 0.4162, MCC 0.2227
+- Net benefit per cycle (ASSUMPTION-driven, net of false-positive review cost): **$2,912,145** ($2.91M) - included in the platform's value-creation total (`00_Executive_Rollup_Report/`)
+
+### Historical record - first (v1) run, superseded
+
+Kept as provenance. The v1 run's winning candidate (min. deviation count = 8) reached a 1.41x lift, below the KPI target,
+and was reported as not recommended at the time (an illustrative net benefit of $4,224,135 was shown for completeness).
+The candidate sweep was later extended (10, 12, 15, 20) and the current result above replaced it.
 
 ## 5. Repository Structure
 

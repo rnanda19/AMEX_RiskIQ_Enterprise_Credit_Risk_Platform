@@ -33,6 +33,7 @@ generated:       ## every generated file is current; no local paths
 	python scripts/build_architecture.py --check
 	python scripts/build_site.py --check
 	python scripts/sanitize_paths.py --check
+	python scripts/check_report_consistency.py --check
 	python scripts/check_notebook_syntax.py .
 
 check: lint test generated ## everything CI runs on Python code

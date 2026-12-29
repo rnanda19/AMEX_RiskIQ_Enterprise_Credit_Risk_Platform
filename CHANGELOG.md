@@ -7,6 +7,21 @@ this repository's git history (`git log`), grouped here so the platform's
 build story reads as one timeline. Nothing here is estimated or
 reconstructed -- every line traces to a real commit.
 
+## 1.0.1 - 2026-12-29 - cross-format consistency
+
+- New `scripts/check_report_consistency.py` (CI step + tests): every problem's headline KPIs checked across 555
+  file/KPI pairs - PDF, PPTX, DOCX, XLSX, HTML dashboards (including their embedded data), problem READMEs, model
+  cards, the root README and the website - plus every problem's figure in the Executive Rollup. Output:
+  `reports/consistency_report.md`.
+- Fixed at the root (text read from the saved results): Problem 7 README and model card (still described the
+  superseded v1 run: candidate 8, 1.41x lift, "NOT recommended", $4,224,135 - now candidate 10, 1.67x,
+  recommended, $2,912,145), Problem 10 model card ("NOT recommended", 9-problem total), Problem 14 model card and
+  the Executive Rollup README (stale $429,926,252.73 total - now $432,132,848.85), README/website Problem 1 row.
+- Notebook 70's registry carried a stale Problem 7 "NOT recommended / EXCLUDED" note that flows into the saved
+  aggregation and the roll-up PDF/HTML: fixed in the notebook source; the four affected reports are listed as
+  PENDING until Notebooks 70-73 are re-run on the laptop. The Problem 1 AUC difference inside the saved results
+  (0.9620 registry vs 0.9615 re-score) is documented in the report.
+
 ## 1.0.0 - 2026-12-29 - platform upgrade to the FraudShield v1.2.0 standard
 
 - **Shared gateway for all 14 services** (`shared/riskiq_gateway.py`, vendored and drift-checked): SHA-256 fingerprint
