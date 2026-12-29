@@ -1,7 +1,7 @@
 # Dev/CI dependencies -- NOT needed to run the platform's own notebooks (each problem's requirements.txt
 # records the environment its notebooks ran with). This file supports shared/ and every problem's tests,
 # the root platform tests, linting, the site builder and the notebook syntax check.
-pytest==9.0.2
+pytest==9.0.3
 httpx==0.28.1
 fastapi==0.141.1
 uvicorn==0.52.1
