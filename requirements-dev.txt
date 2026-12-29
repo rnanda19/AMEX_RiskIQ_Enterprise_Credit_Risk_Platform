@@ -12,7 +12,7 @@ joblib==1.6.0
 numpy==2.4.6
 pandas==2.3.3
 xgboost==3.2.0
-scipy==1.18.0
+scipy==1.17.1
 polars==1.43.2
 PyJWT==2.15.1
 python-multipart==0.0.33
