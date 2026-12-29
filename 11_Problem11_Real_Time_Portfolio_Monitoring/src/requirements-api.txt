@@ -1,6 +1,6 @@
 # Runtime dependencies of the Real-Time Portfolio Monitoring API image (Problem 11), pinned; updated 2026-12-29.
 # slowapi was removed: rate limiting, API keys and metrics now come from riskiq_gateway.py.
-fastapi==0.141.1
-uvicorn==0.52.1
-pydantic==2.13.4
-prometheus-client==0.26.0
+fastapi==0.168.5
+uvicorn==0.58.0
+pydantic==2.14.4
+prometheus-client==0.27.0

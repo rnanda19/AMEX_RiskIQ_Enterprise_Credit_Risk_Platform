@@ -1,9 +1,9 @@
 # Runtime dependencies of the Early Warning System API (OAuth2/JWT) image (Problem 7), pinned; updated 2026-12-29.
 # slowapi was removed: rate limiting, API keys and metrics now come from riskiq_gateway.py.
-fastapi==0.141.1
-uvicorn==0.52.1
-pydantic==2.13.4
-prometheus-client==0.26.0
-numpy==2.4.6
+fastapi==0.168.5
+uvicorn==0.58.0
+pydantic==2.14.4
+prometheus-client==0.27.0
+numpy==2.5.5
 PyJWT==2.15.1
-python-multipart==0.0.33
+python-multipart==0.0.37

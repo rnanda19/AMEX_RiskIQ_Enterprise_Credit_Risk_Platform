@@ -1,11 +1,11 @@
 # Runtime dependencies of the PD Scoring API image (Problem 1), pinned; updated 2026-12-29.
 # xgboost stays on 3.2.x: 3.3+ needs Python >= 3.12 and the image is python:3.11-slim (see ROADMAP.md).
 # slowapi was removed: rate limiting, API keys and metrics now come from riskiq_gateway.py.
-fastapi==0.141.1
-uvicorn==0.52.1
-pydantic==2.13.4
-prometheus-client==0.26.0
+fastapi==0.168.5
+uvicorn==0.58.0
+pydantic==2.14.4
+prometheus-client==0.27.0
 joblib==1.6.0
-numpy==2.4.6
-scikit-learn==1.9.1
+numpy==2.5.5
+scikit-learn==1.10.0
 xgboost==3.2.0
