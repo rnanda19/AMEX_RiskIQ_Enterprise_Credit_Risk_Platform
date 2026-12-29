@@ -1,27 +1,27 @@
 # Dev/CI dependencies -- NOT needed to run the platform's own notebooks (each problem's requirements.txt
 # records the environment its notebooks ran with). This file supports shared/ and every problem's tests,
 # the root platform tests, linting, the site builder and the notebook syntax check.
-pytest==9.0.3
-httpx==0.28.1
-fastapi==0.141.1
-uvicorn==0.52.1
-pydantic==2.13.4
-prometheus-client==0.26.0
+pytest==9.2.0
+httpx==0.29.0
+fastapi==0.168.5
+uvicorn==0.58.0
+pydantic==2.14.4
+prometheus-client==0.27.0
 scikit-learn==1.9.1
 joblib==1.6.0
 numpy==2.4.6
 pandas==2.3.3
 xgboost==3.2.0
 scipy==1.17.1
-polars==1.43.2
+polars==1.44.2
 PyJWT==2.15.1
-python-multipart==0.0.33
-packaging==26.3
-PyYAML==6.0.3
-black==26.10.1
+python-multipart==0.0.37
+packaging==26.4
+PyYAML==6.0.5
+black==26.12.0
 isort==7.0.0
-flake8==7.3.0
-mypy==1.19.1
+flake8==7.5.0
+mypy==1.20.2
 types-PyYAML==6.0.12.20250915
 # cross-format consistency check (scripts/check_report_consistency.py)
 pypdf==7.4.2
