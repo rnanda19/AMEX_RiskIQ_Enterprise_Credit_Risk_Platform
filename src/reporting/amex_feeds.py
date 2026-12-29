@@ -1416,19 +1416,19 @@ def rollup_feed(summary: dict, recs: list[dict]) -> dict:
         "kpis": kpis,
         "sections": [
             {"title": "Headline", "bullets": bullets, "charts": [], "tables": []},
-            {
-                "title": "Problem scorecard",
-                "bullets": [
-                    f"{r['problem_number']} | {r['title']} | {r['value_per_cycle']} | {r['headline_kpi']['label']} "
-                    f"{r['headline_kpi']['value']} | {r['criteria_met']} of {r['criteria_total']} criteria"
-                    for r in recs
-                ],
-                "charts": [
-                    str(ROOT / paths["charts"] / "ROLLUP_criteria.png"),
-                    str(ROOT / paths["charts"] / "ROLLUP_value.png"),
-                ],
-                "tables": ["scorecard"],
-            },
+            *[
+                {
+                    "title": f"Problem scorecard ({part[0]['problem_number']}-{part[-1]['problem_number']})",
+                    "bullets": [
+                        f"{r['problem_number']} | {r['title']} | {r['value_per_cycle']} | "
+                        f"{r['criteria_met']} of {r['criteria_total']} criteria"
+                        for r in part
+                    ],
+                    "charts": [str(ROOT / paths["charts"] / f"ROLLUP_{chart}.png")],
+                    "tables": ["scorecard"] if chart == "value" else [],
+                }
+                for part, chart in ((recs[:7], "criteria"), (recs[7:], "value"))
+            ],
             {
                 "title": "Findings and source conflicts",
                 "bullets": list(findings["finding"]) or ["none"],
