@@ -25,10 +25,10 @@ reasoning behind that total.
 - Aggregation completeness (reproduced): all 13 prior problems accounted for exactly once --
   **PASSED**.
 - Aggregation scope correctness (reproduced): foundational (Problems 1, 2) and reserve
-  optimization (Problem 3) never summed into the value-creation total; Problem 10 excluded for its
-  real KPI miss -- **PASSED**.
+  optimization (Problem 3) never summed into the value-creation total; no not-recommended system
+  is currently present (Problems 7 and 10 were re-verified to RECOMMENDED) -- **PASSED**.
 - Population consistency (reproduced): **PASSED**.
-- Total platform net value (real): $429,926,252.73/cycle, from 9 production-recommended systems.
+- Total platform net value (real): $432,132,848.85/cycle ($432.13M), from 10 production-recommended systems (Problems 4-13); Problem 3's $4,617,593.08 ($4.62M) reserve-accuracy gain is reported alongside, never summed in.
 - **Deployment status: RECOMMENDED FOR PRODUCTION** -- both real hard-gate KPIs passed.
 
 ## Limitations

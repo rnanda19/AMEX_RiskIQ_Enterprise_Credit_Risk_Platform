@@ -22,6 +22,13 @@ Compose a customer's real current dynamic PD and real immediately-preceding dyna
 
 ## Evaluation (real, measured)
 
+Current result, read from the saved results (`src/credit_line_deployment_policy.json`): risk-level monotonicity
+**PASSED** (461.02x top-to-bottom default-rate ratio, 95% CI 357.19x-632.67x), the KPI targets are met with their
+confidence intervals, net benefit per cycle **$2,206,596.12** ($2.21M), **Deployment status: RECOMMENDED FOR
+PRODUCTION** - included in the platform's 10-problem value-creation total.
+
+### Historical record - earlier runs, superseded
+
 **2026-08-27 addendum -- root cause found, PD_TREND redefined, real partial improvement:** the
 original `PD_TREND = DYNAMIC_PD - STATIC_PD` definition was a cross-model residual -- Problem 1's
 STATIC_PD model has a real holdout AUC of 0.9620, higher than Problem 6's real DYNAMIC_PD holdout AUC
@@ -41,9 +48,9 @@ consistent deployment artifact -- the figures immediately below are from the pri
 - Minimum tier population (reproduced, pre-redesign run): **FAILED** -- the (Low Risk, Trending Worse) cell has only
   432 real customers, under the minimum-tier-population threshold.
 - Dynamic PD ROC-AUC (Problem 6, inherited): 0.9541.
-- **Deployment status: NOT RECOMMENDED FOR PRODUCTION** -- real hard-gate KPIs failed on both the
+- Deployment status at the time: not recommended -- real hard-gate KPIs failed on both the
   original run and the redesigned run (see addendum above). Reported honestly rather than rounded up;
-  this is the one system in the platform's 9-problem value-creation total that is deliberately excluded
+  at that time it was the one system deliberately excluded from the then 9-problem value-creation total
   for exactly this reason (see `00_Executive_Rollup_Report/` and the root `README.md`'s
   Platform-at-a-Glance table).
 
@@ -59,7 +66,7 @@ consistent deployment artifact -- the figures immediately below are from the pri
 
 `tests/` drives the real deployed FastAPI recommendation service end-to-end via `TestClient`
 against the real, measured `credit_line_deployment_policy.json` -- covering `/health`,
-`/policy-info` (asserting the real, honestly NOT-recommended result), the auth gate, the real
+`/policy-info` (asserting the real recommendation in the frozen policy), the auth gate, the real
 risk-level/trend cutpoint boundaries, and the full real action-tier matrix.
 
 ## Deployment

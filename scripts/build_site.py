@@ -183,6 +183,12 @@ def results() -> dict:
             "recommended_for_production": nb73["recommended_for_production"],
         }
     ]:
+        if r["problem_number"] == 1:  # Problem 1's own result (Notebook 05 registry); see the KPI note above
+            r = {
+                **r,
+                "model_quality_value": p2["champion_holdout_auc"],
+                "model_quality_label": "Champion holdout ROC-AUC (Notebook 05 registry)",
+            }
         problems.append({**r, "dir": dirs[r["problem_number"]]})
     return {
         "kpis": kpis,

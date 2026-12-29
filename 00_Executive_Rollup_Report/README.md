@@ -4,7 +4,7 @@
 
 ## 🔴 [▶ OPEN THE LIVE EXECUTIVE ROLLUP DASHBOARD](https://rnanda19.github.io/AMEX_RiskIQ_Enterprise_Credit_Risk_Platform/00_Executive_Rollup_Report/AMEX_RiskIQ_Platform_Executive_Rollup_Dashboard.html)
 
-Platform-wide rollup across all 14 problems — **$429,926,252.73 / cycle real net value**, served live via GitHub Pages.
+Platform-wide rollup across all 14 problems — **$432,132,848.85 / cycle ($432.13M) real net value** (Problem 14's saved aggregation, 10 production-recommended problems), served live via GitHub Pages.
 
 ---
 
