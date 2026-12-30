@@ -1,0 +1,4 @@
+W,holdout AUC-ROC,PR-AUC,early (first-K) AUC,meets target
+3,0.9541,0.8796,0.9265,True
+6,0.9562,0.8824,0.9374,True
+9,0.9575,0.8818,0.9472,True

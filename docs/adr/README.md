@@ -9,3 +9,4 @@
 | [0005](0005-one-worker-per-container.md) | One Uvicorn worker per container; scale with replicas | accepted |
 | [0006](0006-fail-closed-without-keys.md) | Fail closed when no API key is configured; no published fallback key | accepted |
 | [0007](0007-config-driven-platform-files.md) | Generate Dockerfiles, compose, Kubernetes and Prometheus files from one service registry | accepted |
+| [0008](0008-one-feed-every-format.md) | One feed per problem renders every report format (from Corporate Credit Risk IQ) | accepted |

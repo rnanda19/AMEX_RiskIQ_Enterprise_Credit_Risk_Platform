@@ -1,0 +1,12 @@
+id,criterion,threshold,observed,status,source
+P08-V01,Severe/Low default-rate ratio (reproduced),>=1.5x,107.214,Pass,08_Problem8_Roll_Rate_Modeling/reports/validation_deployment/roll_rate_statistical_validation.csv
+P08-V02,Severe/Low ratio 95% CI lower bound,>1.0 (no-effect),92.776,Pass,08_Problem8_Roll_Rate_Modeling/reports/validation_deployment/roll_rate_statistical_validation.csv
+P08-V03,Monotonic default rate Low < Moderate < Severe (reproduced),True,True,Pass,08_Problem8_Roll_Rate_Modeling/reports/validation_deployment/roll_rate_statistical_validation.csv
+P08-V04,Minimum tier population share (reproduced),>=15.0%,31.0,Pass,08_Problem8_Roll_Rate_Modeling/reports/validation_deployment/roll_rate_statistical_validation.csv
+P08-V07,Coherence gap P(Sev->Sev) - P(Low->Sev) (reproduced),>0.0,0.9557,Pass,08_Problem8_Roll_Rate_Modeling/reports/validation_deployment/roll_rate_statistical_validation.csv
+P08-V08,Coherence gap 95% CI lower bound,>0.0 (no-effect),0.955,Pass,08_Problem8_Roll_Rate_Modeling/reports/validation_deployment/roll_rate_statistical_validation.csv
+P08-V09,Escalation-magnitude ROC-AUC (reproduced),>0.5,0.5126,Pass,08_Problem8_Roll_Rate_Modeling/reports/validation_deployment/roll_rate_statistical_validation.csv
+P08-V10,Escalation-magnitude ROC-AUC 95% CI lower bound,>0.5 (random),0.5109,Pass,08_Problem8_Roll_Rate_Modeling/reports/validation_deployment/roll_rate_statistical_validation.csv
+P08-V11,Escalation-magnitude PR-AUC (reproduced),>0.2584 (no-skill),0.2635,Pass,08_Problem8_Roll_Rate_Modeling/reports/validation_deployment/roll_rate_statistical_validation.csv
+P08-V12,Escalation-magnitude PR-AUC 95% CI lower bound,>0.2584 (no-skill),0.2608,Pass,08_Problem8_Roll_Rate_Modeling/reports/validation_deployment/roll_rate_statistical_validation.csv
+P08-V13,Split-half severity-score PSI,<0.1,0.0001,Pass,08_Problem8_Roll_Rate_Modeling/reports/validation_deployment/roll_rate_statistical_validation.csv

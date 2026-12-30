@@ -1,0 +1,98 @@
+{
+  "criteria": [
+    {
+      "criterion": "Bad-rate ratio top to bottom tier",
+      "id": "P02-C1",
+      "observed": "99.6",
+      "source": "02_.../docs/risk_tier_policy.json + data/risk_tier_assignments.csv",
+      "status": "Pass",
+      "threshold": ">= 3.0"
+    },
+    {
+      "criterion": "Split-half tier-population PSI",
+      "id": "P02-C2",
+      "observed": "0.0002",
+      "source": "02_.../docs/risk_tier_rollup.json",
+      "status": "Pass",
+      "threshold": "<= 0.1"
+    },
+    {
+      "criterion": "Smallest tier population share (%)",
+      "id": "P02-C3",
+      "observed": "7.29",
+      "source": "02_.../docs/risk_tier_policy.json + data/risk_tier_assignments.csv",
+      "status": "Pass",
+      "threshold": ">= 5.0"
+    },
+    {
+      "criterion": "Strictly monotonic bad rate across tiers",
+      "id": "P02-C4",
+      "observed": "true",
+      "source": "02_.../docs/risk_tier_policy.json + data/risk_tier_assignments.csv",
+      "status": "Pass",
+      "threshold": "true"
+    }
+  ],
+  "criteria_met": 4,
+  "criteria_total": 4,
+  "findings": [],
+  "folder": "02_Problem2_Risk_Tier_Classification",
+  "headline_kpi": {
+    "label": "Spearman(tier, default)",
+    "note": "holdout, Problem 14 aggregation",
+    "tone": null,
+    "value": "0.7266"
+  },
+  "kpis": [
+    {
+      "label": "Spearman(tier, default)",
+      "note": "holdout, Problem 14 aggregation",
+      "tone": null,
+      "value": "0.7266"
+    },
+    {
+      "label": "Cramer's V (tier vs default)",
+      "note": "Notebook 21 chi-square effect size",
+      "tone": null,
+      "value": "0.7637"
+    },
+    {
+      "label": "Split-half PSI",
+      "note": "target <= 0.1",
+      "tone": null,
+      "value": "0.0002"
+    },
+    {
+      "label": "Customers tiered",
+      "note": "4 tiers (business_rule method)",
+      "tone": null,
+      "value": "91,783"
+    },
+    {
+      "label": "Value per cycle",
+      "note": "no standalone dollar figure exists for this problem",
+      "tone": null,
+      "value": "N/A (foundational)"
+    }
+  ],
+  "method": "Business-rule tiers on the champion PD",
+  "problem_number": 2,
+  "question": "Which risk tier does each customer belong to?",
+  "recommended_for_production": null,
+  "report_pack": {
+    "charts": "02_Problem2_Risk_Tier_Classification/reports/charts",
+    "excel": "02_Problem2_Risk_Tier_Classification/reports/excel/P02_Executive_Report.xlsx",
+    "html": "02_Problem2_Risk_Tier_Classification/reports/html/P02_Executive_Report.html",
+    "pdf": "02_Problem2_Risk_Tier_Classification/reports/pdf/P02_Executive_Report.pdf",
+    "powerbi": "02_Problem2_Risk_Tier_Classification/reports/powerbi/P02_Power_BI_Dashboard.pbix",
+    "powerbi_dir": "02_Problem2_Risk_Tier_Classification/reports/powerbi",
+    "powerpoint": "02_Problem2_Risk_Tier_Classification/reports/powerpoint/P02_Executive_Report.pptx",
+    "word": "02_Problem2_Risk_Tier_Classification/reports/word/P02_Executive_Report.docx"
+  },
+  "same_truth_sha256": "dacf1cc2cd6bc42dc987bba7279908d73fe9fd9494f048e2cc85579accaace30",
+  "title": "Risk Tier Classification",
+  "unit": "P02",
+  "value_per_cycle": "N/A (foundational)",
+  "value_per_cycle_usd": null,
+  "verdict": "FOUNDATIONAL - tiers validated (rank ordering and stability)"
+}

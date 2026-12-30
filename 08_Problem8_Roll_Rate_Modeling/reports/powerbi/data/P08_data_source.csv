@@ -1,0 +1,5 @@
+item,detail
+dataset,Kaggle American Express Default Prediction (amex-default-prediction)
+licence,Kaggle competition rules; the raw data is not redistributed here
+source 1,08_Problem8_Roll_Rate_Modeling/reports/modeling/roll_rate_modeling_results.json
+source 2,08_Problem8_Roll_Rate_Modeling/reports/validation_deployment/roll_rate_statistical_validation.csv

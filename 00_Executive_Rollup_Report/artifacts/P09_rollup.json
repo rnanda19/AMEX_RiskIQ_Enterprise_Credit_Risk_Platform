@@ -1,0 +1,62 @@
+{
+  "criteria": [
+    {
+      "criterion": "Propensity-to-cure holdout ROC-AUC (reproduced)",
+      "id": "P09-C1",
+      "observed": "0.8236",
+      "source": "09_Problem9_Collections_Optimization/src/collections_deployment_policy.json",
+      "status": "Pass",
+      "threshold": ">= 0.6"
+    }
+  ],
+  "criteria_met": 1,
+  "criteria_total": 1,
+  "findings": [],
+  "folder": "09_Problem9_Collections_Optimization",
+  "headline_kpi": {
+    "label": "Net benefit per cycle",
+    "note": "exact $341,908,210.00; Problem 14 aggregation (internal management estimate, unaudited)",
+    "tone": "good",
+    "value": "$341.91M"
+  },
+  "kpis": [
+    {
+      "label": "Net benefit per cycle",
+      "note": "exact $341,908,210.00; Problem 14 aggregation (internal management estimate, unaudited)",
+      "tone": "good",
+      "value": "$341.91M"
+    },
+    {
+      "label": "Propensity ROC-AUC",
+      "note": "reproduced holdout; target >= 0.6",
+      "tone": null,
+      "value": "0.8236"
+    },
+    {
+      "label": "Holdout cure rate",
+      "note": "677,582 eligible statements",
+      "tone": null,
+      "value": "0.0528"
+    }
+  ],
+  "method": "Propensity-to-cure XGBoost + treatment tiers",
+  "problem_number": 9,
+  "question": "Whom should collections call first?",
+  "recommended_for_production": true,
+  "report_pack": {
+    "charts": "09_Problem9_Collections_Optimization/reports/charts",
+    "excel": "09_Problem9_Collections_Optimization/reports/excel/P09_Executive_Report.xlsx",
+    "html": "09_Problem9_Collections_Optimization/reports/html/P09_Executive_Report.html",
+    "pdf": "09_Problem9_Collections_Optimization/reports/pdf/P09_Executive_Report.pdf",
+    "powerbi": "09_Problem9_Collections_Optimization/reports/powerbi/P09_Power_BI_Dashboard.pbix",
+    "powerbi_dir": "09_Problem9_Collections_Optimization/reports/powerbi",
+    "powerpoint": "09_Problem9_Collections_Optimization/reports/powerpoint/P09_Executive_Report.pptx",
+    "word": "09_Problem9_Collections_Optimization/reports/word/P09_Executive_Report.docx"
+  },
+  "same_truth_sha256": "a193a0a8b9683632fd9526a1a67203fca60c01d5a3eeeb31c69ee1346fe6b90d",
+  "title": "Collections Optimization",
+  "unit": "P09",
+  "value_per_cycle": "$341.91M",
+  "value_per_cycle_usd": 341908210.0,
+  "verdict": "RECOMMENDED - propensity model meets its documented threshold"
+}

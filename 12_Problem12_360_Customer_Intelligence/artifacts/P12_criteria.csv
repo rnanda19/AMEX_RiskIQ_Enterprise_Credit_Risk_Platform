@@ -1,0 +1,4 @@
+id,criterion,threshold,observed,status,source
+P12-C1,Profile completeness (no null field),true,true,Pass,12_Problem12_360_Customer_Intelligence/src/customer_intelligence_deployment_policy.json
+P12-C2,Composite non-inferiority: gap CI lower bound,>= -0.005,-0.0040,Pass,12_Problem12_360_Customer_Intelligence/src/customer_intelligence_deployment_policy.json
+P12-C3,Every unified grade >= 10% of the population,true,true,Pass,12_Problem12_360_Customer_Intelligence/reports/modeling/customer_intelligence_modeling_results.json

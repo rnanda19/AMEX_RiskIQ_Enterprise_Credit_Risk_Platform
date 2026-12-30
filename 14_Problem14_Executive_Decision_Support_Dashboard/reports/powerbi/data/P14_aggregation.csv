@@ -1,0 +1,14 @@
+problem_number,problem_name,category,value per cycle,financial_value_usd,recommended_for_production
+1,Credit Scoring (Static PD),foundational_model,N/A,,
+2,Risk Tier Classification,foundational_model,N/A,,
+3,Expected Credit Loss (IFRS9/CECL),reserve_optimization,$4.62M,4617593.08,True
+4,Delinquency Escalation / Loss Severity,value_creation,$9.69M,9690840.0,True
+5,Early Payment Default Detection,value_creation,$4.90M,4898250.0,True
+6,Dynamic / Behavioral Credit Scoring,value_creation,$8.49M,8491170.0,True
+7,Early Warning System,value_creation,$2.91M,2912145.0,True
+8,Roll-Rate Modeling,value_creation,$315.8K,315820.0,True
+9,Collections Optimization,value_creation,$341.91M,341908210.0,True
+10,Credit Line Management,value_creation,$2.21M,2206596.12,True
+11,Real-Time Portfolio Monitoring,value_creation,$2.37M,2374108.15,True
+12,360 Degree Customer Intelligence,value_creation,$1.28M,1275022.0,True
+13,Risk-Adjusted Profitability Modeling,value_creation,$58.06M,58060687.58,True

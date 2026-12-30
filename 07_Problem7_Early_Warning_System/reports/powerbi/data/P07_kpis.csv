@@ -1,0 +1,5 @@
+indicator,value,note
+Net benefit per cycle,$2.91M,"exact $2,912,145.00; Problem 14 aggregation (internal management estimate, unaudited)"
+Default-rate lift,1.67x,alerted vs base; 24.24% alerted
+Alert capture rate,0.4051,share of defaulters alerted (recall)
+Customers alerted,"21,428",min deviation count 10

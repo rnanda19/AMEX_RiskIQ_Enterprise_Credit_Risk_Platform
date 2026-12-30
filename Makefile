@@ -1,7 +1,7 @@
 # make help - one-word commands for the whole platform (Linux, macOS, WSL; on Windows use the commands inside)
-CODE = shared scripts tests mlops orchestration agents .github/scripts $(wildcard [01][0-9]_Problem*/src) $(wildcard [01][0-9]_Problem*/tests)
+CODE = shared scripts tests mlops orchestration agents .github/scripts src/reporting/amex_feeds.py $(wildcard [01][0-9]_Problem*/src) $(wildcard [01][0-9]_Problem*/tests)
 SUITES = tests shared/tests $(wildcard [01][0-9]_Problem*/tests)
-.PHONY: help install ops lint format test generated check up down smoke k8s-validate register pipeline-plan monitor agent site fingerprints clean
+.PHONY: help install ops lint format test generated check up down smoke k8s-validate register pipeline-plan monitor agent reports site fingerprints clean
 
 help:            ## list the commands
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk 'BEGIN {FS=":.*## "}; {printf "  \033[36m%-15s\033[0m %s\n", $$1, $$2}'
@@ -31,6 +31,8 @@ generated:       ## every generated file is current; no local paths
 	python scripts/sync_gateway.py --check
 	python scripts/fingerprint_artifacts.py --check
 	python scripts/build_architecture.py --check
+	python scripts/build_exec_reports.py --check
+	python scripts/build_governance.py --check
 	python scripts/build_site.py --check
 	python scripts/sanitize_paths.py --check
 	python scripts/check_report_consistency.py --check
@@ -61,6 +63,10 @@ monitor:         ## schedule the monthly monitoring notebooks (12, 23) with Pref
 
 agent:           ## start the MCP server for AI agents (stdio)
 	python agents/mcp_server.py
+
+reports:         ## rebuild the executive report packs, governance pack and config from the saved results
+	python scripts/build_exec_reports.py
+	python scripts/build_governance.py
 
 site:            ## refresh generated files: platform, site pages, README block, architecture
 	python scripts/gen_platform.py

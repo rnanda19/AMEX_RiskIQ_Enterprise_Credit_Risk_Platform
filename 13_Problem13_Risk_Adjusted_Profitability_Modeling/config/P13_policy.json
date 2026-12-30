@@ -1,0 +1,27 @@
+{
+  "criteria": [
+    {
+      "criterion": "Default rate falls Low -> High profitability",
+      "id": "P13-C1",
+      "source": "13_Problem13_Risk_Adjusted_Profitability_Modeling/src/profitability_deployment_policy.json",
+      "threshold": "true"
+    },
+    {
+      "criterion": "Risk-adjustment materiality (Spearman, with CI)",
+      "id": "P13-C2",
+      "source": "13_Problem13_Risk_Adjusted_Profitability_Modeling/src/profitability_deployment_policy.json",
+      "threshold": "<= -0.15"
+    },
+    {
+      "criterion": "Every profitability tier >= 10% of the population",
+      "id": "P13-C3",
+      "source": "13_Problem13_Risk_Adjusted_Profitability_Modeling/reports/modeling/profitability_modeling_results.json",
+      "threshold": "true"
+    }
+  ],
+  "criteria_label": "documented thresholds",
+  "no_criteria_note": null,
+  "note": "Thresholds as documented by the problem's policy notebook (docs/*policy*.json) and its saved statistical-validation table; not frozen with a hash before modelling. Observed values live in the criteria CSV.",
+  "problem": "Risk-Adjusted Profitability Modeling",
+  "unit": "P13"
+}

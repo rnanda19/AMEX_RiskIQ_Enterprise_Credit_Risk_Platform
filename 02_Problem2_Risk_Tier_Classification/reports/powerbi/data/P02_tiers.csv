@@ -1,0 +1,5 @@
+tier,customers,defaults,bad_rate,population_pct
+Prime,50264,382,0.0076,54.76
+Near-Prime,7013,663,0.0945,7.64
+Subprime,6694,1661,0.2481,7.29
+High Risk,27812,21060,0.7572,30.3

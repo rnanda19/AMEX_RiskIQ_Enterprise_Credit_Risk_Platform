@@ -1,0 +1,17 @@
+item,detail
+dataset,Kaggle American Express Default Prediction (amex-default-prediction)
+licence,Kaggle competition rules; the raw data is not redistributed here
+source 1,00_Executive_Rollup_Report/artifacts/P01_rollup.json
+source 2,00_Executive_Rollup_Report/artifacts/P02_rollup.json
+source 3,00_Executive_Rollup_Report/artifacts/P03_rollup.json
+source 4,00_Executive_Rollup_Report/artifacts/P04_rollup.json
+source 5,00_Executive_Rollup_Report/artifacts/P05_rollup.json
+source 6,00_Executive_Rollup_Report/artifacts/P06_rollup.json
+source 7,00_Executive_Rollup_Report/artifacts/P07_rollup.json
+source 8,00_Executive_Rollup_Report/artifacts/P08_rollup.json
+source 9,00_Executive_Rollup_Report/artifacts/P09_rollup.json
+source 10,00_Executive_Rollup_Report/artifacts/P10_rollup.json
+source 11,00_Executive_Rollup_Report/artifacts/P11_rollup.json
+source 12,00_Executive_Rollup_Report/artifacts/P12_rollup.json
+source 13,00_Executive_Rollup_Report/artifacts/P13_rollup.json
+source 14,00_Executive_Rollup_Report/artifacts/P14_rollup.json

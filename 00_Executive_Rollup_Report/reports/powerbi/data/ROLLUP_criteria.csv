@@ -1,0 +1,60 @@
+unit,id,criterion,threshold,observed,status,source
+P02,P02-C1,Bad-rate ratio top to bottom tier,>= 3.0,99.6,Pass,02_.../docs/risk_tier_policy.json + data/risk_tier_assignments.csv
+P02,P02-C2,Split-half tier-population PSI,<= 0.1,0.0002,Pass,02_.../docs/risk_tier_rollup.json
+P02,P02-C3,Smallest tier population share (%),>= 5.0,7.29,Pass,02_.../docs/risk_tier_policy.json + data/risk_tier_assignments.csv
+P02,P02-C4,Strictly monotonic bad rate across tiers,true,true,Pass,02_.../docs/risk_tier_policy.json + data/risk_tier_assignments.csv
+P03,P03-C1,Default rate strictly rises Stage 1 -> 2 -> 3,true,true,Pass,03_Problem3_Expected_Credit_Loss_IFRS9_CECL/docs/ecl_policy.json + reports/ecl_modeling/ecl_stage_summary.csv
+P03,P03-C2,Stage 3 share of portfolio (%),0.5 to 25.0,23.13,Pass,03_Problem3_Expected_Credit_Loss_IFRS9_CECL/docs/ecl_policy.json + reports/ecl_modeling/ecl_stage_summary.csv
+P04,P04-C1,Default-rate ratio top to bottom tier,>= 1.5,48.66,Pass,04_Problem4_Delinquency_Escalation_Loss_Severity/docs/lgd_policy.json + reports/lgd_modeling/tier_validation_summary.json
+P04,P04-C2,Smallest tier population share (%),>= 15.0,33.04,Pass,04_Problem4_Delinquency_Escalation_Loss_Severity/docs/lgd_policy.json + reports/lgd_modeling/tier_validation_summary.json
+P04,P04-C3,Strictly monotonic default rate,true,true,Pass,04_Problem4_Delinquency_Escalation_Loss_Severity/docs/lgd_policy.json + reports/lgd_modeling/tier_validation_summary.json
+P05,P05-V01,Holdout AUC (reproduced),>0.5,0.9265,Pass,05_Problem5_Early_Payment_Default_Detection/reports/validation_deployment/early_default_statistical_validation.csv
+P05,P05-V02,Holdout AUC 95% CI lower bound,>0.5,0.9248,Pass,05_Problem5_Early_Payment_Default_Detection/reports/validation_deployment/early_default_statistical_validation.csv
+P05,P05-V03,Mean calibration gap (deciles),<0.05,0.0026,Pass,05_Problem5_Early_Payment_Default_Detection/reports/validation_deployment/early_default_statistical_validation.csv
+P05,P05-V04,Split-half score PSI,<0.1,0.0004,Pass,05_Problem5_Early_Payment_Default_Detection/reports/validation_deployment/early_default_statistical_validation.csv
+P05,P05-V05,AUC retention vs. full history (K=3),>=80%,96.3,Pass,05_Problem5_Early_Payment_Default_Detection/reports/validation_deployment/early_default_statistical_validation.csv
+P06,P06-V01,Holdout AUC-ROC (reproduced),>0.5,0.9541,Pass,06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/validation_deployment/dynamic_behavioral_statistical_validation.csv
+P06,P06-V02,Holdout AUC-ROC 95% CI lower bound,>0.5,0.9528,Pass,06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/validation_deployment/dynamic_behavioral_statistical_validation.csv
+P06,P06-V03,Holdout PR-AUC (reproduced),>0.2575 (no-skill),0.8796,Pass,06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/validation_deployment/dynamic_behavioral_statistical_validation.csv
+P06,P06-V04,Holdout PR-AUC 95% CI lower bound,>0.2575 (no-skill),0.8759,Pass,06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/validation_deployment/dynamic_behavioral_statistical_validation.csv
+P06,P06-V05,Holdout Log Loss (reproduced),<0.6931,0.2367,Pass,06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/validation_deployment/dynamic_behavioral_statistical_validation.csv
+P06,P06-V06,Holdout AMEX competition metric (reproduced),>0,0.7609,Pass,06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/validation_deployment/dynamic_behavioral_statistical_validation.csv
+P06,P06-V12,MCC @ 0.50 threshold,>0,0.7203,Pass,06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/validation_deployment/dynamic_behavioral_statistical_validation.csv
+P06,P06-V18,MCC @ F1-optimal threshold (0.411),>0,0.7267,Pass,06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/validation_deployment/dynamic_behavioral_statistical_validation.csv
+P06,P06-V19,Mean calibration gap (deciles),<0.05,0.0037,Pass,06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/validation_deployment/dynamic_behavioral_statistical_validation.csv
+P06,P06-V20,Split-half score PSI,<0.1,0.0003,Pass,06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/validation_deployment/dynamic_behavioral_statistical_validation.csv
+P06,P06-V21,AUC retention vs. full history (W=3),>=80%,99.2,Pass,06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/validation_deployment/dynamic_behavioral_statistical_validation.csv
+P07,P07-V01,Default-rate lift @ candidate=10 (reproduced),>=1.5x,1.671,Pass,07_Problem7_Early_Warning_System/reports/validation_deployment/early_warning_statistical_validation.csv
+P07,P07-V02,Lift 95% CI lower bound,>1.0x,1.65,Pass,07_Problem7_Early_Warning_System/reports/validation_deployment/early_warning_statistical_validation.csv
+P07,P07-V13,Score-rank calibration monotonicity,True,True,Pass,07_Problem7_Early_Warning_System/reports/validation_deployment/early_warning_statistical_validation.csv
+P07,P07-V14,Split-half score PSI,<0.1,0.0002,Pass,07_Problem7_Early_Warning_System/reports/validation_deployment/early_warning_statistical_validation.csv
+P07,P07-V15,Default-rate lift KPI (Notebook 42 target),>=1.5x,1.671,Pass,07_Problem7_Early_Warning_System/reports/validation_deployment/early_warning_statistical_validation.csv
+P08,P08-V01,Severe/Low default-rate ratio (reproduced),>=1.5x,107.214,Pass,08_Problem8_Roll_Rate_Modeling/reports/validation_deployment/roll_rate_statistical_validation.csv
+P08,P08-V02,Severe/Low ratio 95% CI lower bound,>1.0 (no-effect),92.776,Pass,08_Problem8_Roll_Rate_Modeling/reports/validation_deployment/roll_rate_statistical_validation.csv
+P08,P08-V03,Monotonic default rate Low < Moderate < Severe (reproduced),True,True,Pass,08_Problem8_Roll_Rate_Modeling/reports/validation_deployment/roll_rate_statistical_validation.csv
+P08,P08-V04,Minimum tier population share (reproduced),>=15.0%,31.0,Pass,08_Problem8_Roll_Rate_Modeling/reports/validation_deployment/roll_rate_statistical_validation.csv
+P08,P08-V07,Coherence gap P(Sev->Sev) - P(Low->Sev) (reproduced),>0.0,0.9557,Pass,08_Problem8_Roll_Rate_Modeling/reports/validation_deployment/roll_rate_statistical_validation.csv
+P08,P08-V08,Coherence gap 95% CI lower bound,>0.0 (no-effect),0.955,Pass,08_Problem8_Roll_Rate_Modeling/reports/validation_deployment/roll_rate_statistical_validation.csv
+P08,P08-V09,Escalation-magnitude ROC-AUC (reproduced),>0.5,0.5126,Pass,08_Problem8_Roll_Rate_Modeling/reports/validation_deployment/roll_rate_statistical_validation.csv
+P08,P08-V10,Escalation-magnitude ROC-AUC 95% CI lower bound,>0.5 (random),0.5109,Pass,08_Problem8_Roll_Rate_Modeling/reports/validation_deployment/roll_rate_statistical_validation.csv
+P08,P08-V11,Escalation-magnitude PR-AUC (reproduced),>0.2584 (no-skill),0.2635,Pass,08_Problem8_Roll_Rate_Modeling/reports/validation_deployment/roll_rate_statistical_validation.csv
+P08,P08-V12,Escalation-magnitude PR-AUC 95% CI lower bound,>0.2584 (no-skill),0.2608,Pass,08_Problem8_Roll_Rate_Modeling/reports/validation_deployment/roll_rate_statistical_validation.csv
+P08,P08-V13,Split-half severity-score PSI,<0.1,0.0001,Pass,08_Problem8_Roll_Rate_Modeling/reports/validation_deployment/roll_rate_statistical_validation.csv
+P09,P09-C1,Propensity-to-cure holdout ROC-AUC (reproduced),>= 0.6,0.8236,Pass,09_Problem9_Collections_Optimization/src/collections_deployment_policy.json
+P10,P10-C1,Risk-level default rate strictly monotonic (with CI),true,true,Pass,10_Problem10_Credit_Line_Management/src/credit_line_deployment_policy.json
+P10,P10-C2,Trend coherence within every risk level (with CI),true,false,Fail,10_Problem10_Credit_Line_Management/src/credit_line_deployment_policy.json
+P10,P10-C3,Every risk x trend cell >= 10% of its expected share,true,false,Fail,10_Problem10_Credit_Line_Management/reports/modeling/credit_line_modeling_results.json
+P11,P11-V01,Cohort default-rate lift @ candidate=1 (reproduced),>=1.3x,2.671,Pass,11_Problem11_Real_Time_Portfolio_Monitoring/reports/validation_deployment/portfolio_monitoring_statistical_validation.csv
+P11,P11-V02,Lift 95% CI lower bound,>1.0x,2.64,Pass,11_Problem11_Real_Time_Portfolio_Monitoring/reports/validation_deployment/portfolio_monitoring_statistical_validation.csv
+P11,P11-V11,Score-rank calibration monotonicity,True,True,Pass,11_Problem11_Real_Time_Portfolio_Monitoring/reports/validation_deployment/portfolio_monitoring_statistical_validation.csv
+P11,P11-V12,Split-half score PSI,<0.1,0.0,Pass,11_Problem11_Real_Time_Portfolio_Monitoring/reports/validation_deployment/portfolio_monitoring_statistical_validation.csv
+P11,P11-V13,Cohort default-rate lift KPI (Notebook 58 target),>=1.3x,2.671,Pass,11_Problem11_Real_Time_Portfolio_Monitoring/reports/validation_deployment/portfolio_monitoring_statistical_validation.csv
+P12,P12-C1,Profile completeness (no null field),true,true,Pass,12_Problem12_360_Customer_Intelligence/src/customer_intelligence_deployment_policy.json
+P12,P12-C2,Composite non-inferiority: gap CI lower bound,>= -0.005,-0.0040,Pass,12_Problem12_360_Customer_Intelligence/src/customer_intelligence_deployment_policy.json
+P12,P12-C3,Every unified grade >= 10% of the population,true,true,Pass,12_Problem12_360_Customer_Intelligence/reports/modeling/customer_intelligence_modeling_results.json
+P13,P13-C1,Default rate falls Low -> High profitability,true,true,Pass,13_Problem13_Risk_Adjusted_Profitability_Modeling/src/profitability_deployment_policy.json
+P13,P13-C2,"Risk-adjustment materiality (Spearman, with CI)",<= -0.15,-0.9784,Pass,13_Problem13_Risk_Adjusted_Profitability_Modeling/src/profitability_deployment_policy.json
+P13,P13-C3,Every profitability tier >= 10% of the population,true,true,Pass,13_Problem13_Risk_Adjusted_Profitability_Modeling/reports/modeling/profitability_modeling_results.json
+P14,P14-C1,Aggregation completeness (13 summaries present),true,true,Pass,14_Problem14_Executive_Decision_Support_Dashboard/reports/modeling/executive_dashboard_modeling_results.json
+P14,P14-C2,Aggregation scope (only recommended value creation summed),true,true,Pass,14_Problem14_Executive_Decision_Support_Dashboard/reports/modeling/executive_dashboard_modeling_results.json
+P14,P14-C3,Population consistency (Problems 12 and 13),true,true,Pass,14_Problem14_Executive_Decision_Support_Dashboard/reports/modeling/executive_dashboard_modeling_results.json

@@ -1,0 +1,4 @@
+indicator,value,note
+Net benefit per cycle,$341.91M,"exact $341,908,210.00; Problem 14 aggregation (internal management estimate, unaudited)"
+Propensity ROC-AUC,0.8236,reproduced holdout; target >= 0.6
+Holdout cure rate,0.0528,"677,582 eligible statements"

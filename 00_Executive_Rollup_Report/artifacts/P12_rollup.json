@@ -1,0 +1,84 @@
+{
+  "criteria": [
+    {
+      "criterion": "Profile completeness (no null field)",
+      "id": "P12-C1",
+      "observed": "true",
+      "source": "12_Problem12_360_Customer_Intelligence/src/customer_intelligence_deployment_policy.json",
+      "status": "Pass",
+      "threshold": "true"
+    },
+    {
+      "criterion": "Composite non-inferiority: gap CI lower bound",
+      "id": "P12-C2",
+      "observed": "-0.0040",
+      "source": "12_Problem12_360_Customer_Intelligence/src/customer_intelligence_deployment_policy.json",
+      "status": "Pass",
+      "threshold": ">= -0.005"
+    },
+    {
+      "criterion": "Every unified grade >= 10% of the population",
+      "id": "P12-C3",
+      "observed": "true",
+      "source": "12_Problem12_360_Customer_Intelligence/reports/modeling/customer_intelligence_modeling_results.json",
+      "status": "Pass",
+      "threshold": "true"
+    }
+  ],
+  "criteria_met": 3,
+  "criteria_total": 3,
+  "findings": [],
+  "folder": "12_Problem12_360_Customer_Intelligence",
+  "headline_kpi": {
+    "label": "Net benefit per cycle",
+    "note": "exact $1,275,022.00; Problem 14 aggregation (internal management estimate, unaudited)",
+    "tone": "good",
+    "value": "$1.28M"
+  },
+  "kpis": [
+    {
+      "label": "Net benefit per cycle",
+      "note": "exact $1,275,022.00; Problem 14 aggregation (internal management estimate, unaudited)",
+      "tone": "good",
+      "value": "$1.28M"
+    },
+    {
+      "label": "Composite ROC-AUC",
+      "note": "unified score, reproduced holdout",
+      "tone": null,
+      "value": "0.9590"
+    },
+    {
+      "label": "Best single-signal AUC",
+      "note": "static PD (Problem 1 re-score)",
+      "tone": null,
+      "value": "0.9626"
+    },
+    {
+      "label": "Customers profiled",
+      "note": "303,660 in collections",
+      "tone": null,
+      "value": "447,695"
+    }
+  ],
+  "method": "Unified risk score over Problems 1, 6, 9, 10",
+  "problem_number": 12,
+  "question": "One view of each customer across every model?",
+  "recommended_for_production": true,
+  "report_pack": {
+    "charts": "12_Problem12_360_Customer_Intelligence/reports/charts",
+    "excel": "12_Problem12_360_Customer_Intelligence/reports/excel/P12_Executive_Report.xlsx",
+    "html": "12_Problem12_360_Customer_Intelligence/reports/html/P12_Executive_Report.html",
+    "pdf": "12_Problem12_360_Customer_Intelligence/reports/pdf/P12_Executive_Report.pdf",
+    "powerbi": "12_Problem12_360_Customer_Intelligence/reports/powerbi/P12_Power_BI_Dashboard.pbix",
+    "powerbi_dir": "12_Problem12_360_Customer_Intelligence/reports/powerbi",
+    "powerpoint": "12_Problem12_360_Customer_Intelligence/reports/powerpoint/P12_Executive_Report.pptx",
+    "word": "12_Problem12_360_Customer_Intelligence/reports/word/P12_Executive_Report.docx"
+  },
+  "same_truth_sha256": "dc455ecde436584508103a1103a1a10ff2b9d7564054d275b11aef26a05a30a9",
+  "title": "360 Degree Customer Intelligence",
+  "unit": "P12",
+  "value_per_cycle": "$1.28M",
+  "value_per_cycle_usd": 1275022.0,
+  "verdict": "RECOMMENDED - every documented gate met"
+}

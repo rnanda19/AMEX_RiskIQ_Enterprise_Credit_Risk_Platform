@@ -1,0 +1,62 @@
+{
+  "bullets": [
+    "The propensity-to-cure model reaches ROC-AUC 0.8236 (bootstrap 95% CI 0.8215-0.8255) against a documented 0.6 target.",
+    "Treatment tiers are a business-rule layer (ASSUMPTION): no contact-outcome data exists to fit a treatment model."
+  ],
+  "code": "P09",
+  "criteria": [
+    {
+      "criterion": "Propensity-to-cure holdout ROC-AUC (reproduced)",
+      "id": "P09-C1",
+      "observed": "0.8236",
+      "source": "09_Problem9_Collections_Optimization/src/collections_deployment_policy.json",
+      "status": "Pass",
+      "threshold": ">= 0.6"
+    }
+  ],
+  "findings": [],
+  "kpis": [
+    {
+      "label": "Net benefit per cycle",
+      "note": "exact $341,908,210.00; Problem 14 aggregation (internal management estimate, unaudited)",
+      "tone": "good",
+      "value": "$341.91M"
+    },
+    {
+      "label": "Propensity ROC-AUC",
+      "note": "reproduced holdout; target >= 0.6",
+      "tone": null,
+      "value": "0.8236"
+    },
+    {
+      "label": "Holdout cure rate",
+      "note": "677,582 eligible statements",
+      "tone": null,
+      "value": "0.0528"
+    }
+  ],
+  "same_truth_sha256": "a193a0a8b9683632fd9526a1a67203fca60c01d5a3eeeb31c69ee1346fe6b90d",
+  "tables": {
+    "tiers": {
+      "rows": [
+        {
+          "rule (ASSUMPTION policy layer)": "propensity-to-cure BELOW the population median AND severity score AT OR ABOVE the population median (within the collections-eligible population)",
+          "statements": 261281,
+          "tier": "Priority Outreach"
+        },
+        {
+          "rule (ASSUMPTION policy layer)": "propensity-to-cure AT OR ABOVE the population median, any severity score",
+          "statements": 338791,
+          "tier": "Automated Nudge"
+        },
+        {
+          "rule (ASSUMPTION policy layer)": "propensity-to-cure BELOW the population median AND severity score BELOW the population median",
+          "statements": 77510,
+          "tier": "Monitor"
+        }
+      ],
+      "title": "Treatment tiers (holdout statements)"
+    }
+  },
+  "verdict": "RECOMMENDED - propensity model meets its documented threshold"
+}

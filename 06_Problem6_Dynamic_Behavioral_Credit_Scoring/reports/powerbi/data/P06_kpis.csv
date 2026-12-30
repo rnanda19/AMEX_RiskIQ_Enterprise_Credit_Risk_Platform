@@ -1,0 +1,5 @@
+indicator,value,note
+Net benefit per cycle,$8.49M,"exact $8,491,170.00; Problem 14 aggregation (internal management estimate, unaudited)"
+Holdout AUC-ROC (W=3),0.9541,"89,569 holdout customers"
+Defaulter capture rate,0.8385,recall at the F1-optimal threshold
+AUC retention,99.2%,of the full-history champion AUC

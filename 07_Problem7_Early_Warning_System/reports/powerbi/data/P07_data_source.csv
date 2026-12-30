@@ -1,0 +1,6 @@
+item,detail
+dataset,Kaggle American Express Default Prediction (amex-default-prediction)
+licence,Kaggle competition rules; the raw data is not redistributed here
+source 1,07_Problem7_Early_Warning_System/reports/modeling/early_warning_modeling_results.json
+source 2,07_Problem7_Early_Warning_System/reports/validation_deployment/early_warning_statistical_validation.csv
+source 3,07_Problem7_Early_Warning_System/src/early_warning_deployment_policy.json

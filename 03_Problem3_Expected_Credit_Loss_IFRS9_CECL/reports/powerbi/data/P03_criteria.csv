@@ -1,0 +1,3 @@
+id,criterion,threshold,observed,status,source
+P03-C1,Default rate strictly rises Stage 1 -> 2 -> 3,true,true,Pass,03_Problem3_Expected_Credit_Loss_IFRS9_CECL/docs/ecl_policy.json + reports/ecl_modeling/ecl_stage_summary.csv
+P03-C2,Stage 3 share of portfolio (%),0.5 to 25.0,23.13,Pass,03_Problem3_Expected_Credit_Loss_IFRS9_CECL/docs/ecl_policy.json + reports/ecl_modeling/ecl_stage_summary.csv

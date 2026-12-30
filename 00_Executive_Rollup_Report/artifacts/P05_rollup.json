@@ -1,0 +1,100 @@
+{
+  "criteria": [
+    {
+      "criterion": "Holdout AUC (reproduced)",
+      "id": "P05-V01",
+      "observed": "0.9265",
+      "source": "05_Problem5_Early_Payment_Default_Detection/reports/validation_deployment/early_default_statistical_validation.csv",
+      "status": "Pass",
+      "threshold": ">0.5"
+    },
+    {
+      "criterion": "Holdout AUC 95% CI lower bound",
+      "id": "P05-V02",
+      "observed": "0.9248",
+      "source": "05_Problem5_Early_Payment_Default_Detection/reports/validation_deployment/early_default_statistical_validation.csv",
+      "status": "Pass",
+      "threshold": ">0.5"
+    },
+    {
+      "criterion": "Mean calibration gap (deciles)",
+      "id": "P05-V03",
+      "observed": "0.0026",
+      "source": "05_Problem5_Early_Payment_Default_Detection/reports/validation_deployment/early_default_statistical_validation.csv",
+      "status": "Pass",
+      "threshold": "<0.05"
+    },
+    {
+      "criterion": "Split-half score PSI",
+      "id": "P05-V04",
+      "observed": "0.0004",
+      "source": "05_Problem5_Early_Payment_Default_Detection/reports/validation_deployment/early_default_statistical_validation.csv",
+      "status": "Pass",
+      "threshold": "<0.1"
+    },
+    {
+      "criterion": "AUC retention vs. full history (K=3)",
+      "id": "P05-V05",
+      "observed": "96.3",
+      "source": "05_Problem5_Early_Payment_Default_Detection/reports/validation_deployment/early_default_statistical_validation.csv",
+      "status": "Pass",
+      "threshold": ">=80%"
+    }
+  ],
+  "criteria_met": 5,
+  "criteria_total": 5,
+  "findings": [],
+  "folder": "05_Problem5_Early_Payment_Default_Detection",
+  "headline_kpi": {
+    "label": "Loss prevented per cycle",
+    "note": "exact $4,898,250.00; Problem 14 aggregation (internal management estimate, unaudited)",
+    "tone": "good",
+    "value": "$4.90M"
+  },
+  "kpis": [
+    {
+      "label": "Loss prevented per cycle",
+      "note": "exact $4,898,250.00; Problem 14 aggregation (internal management estimate, unaudited)",
+      "tone": "good",
+      "value": "$4.90M"
+    },
+    {
+      "label": "Holdout AUC (K=3)",
+      "note": "91,783 holdout customers",
+      "tone": null,
+      "value": "0.9265"
+    },
+    {
+      "label": "AUC retention",
+      "note": "of the full-history champion AUC",
+      "tone": null,
+      "value": "96.3%"
+    },
+    {
+      "label": "Top-4% capture (K=3)",
+      "note": "share of defaulters in the riskiest 4%",
+      "tone": null,
+      "value": "0.4580"
+    }
+  ],
+  "method": "XGBoost on the first K=3 statements",
+  "problem_number": 5,
+  "question": "Can a default be flagged from the first statements only?",
+  "recommended_for_production": true,
+  "report_pack": {
+    "charts": "05_Problem5_Early_Payment_Default_Detection/reports/charts",
+    "excel": "05_Problem5_Early_Payment_Default_Detection/reports/excel/P05_Executive_Report.xlsx",
+    "html": "05_Problem5_Early_Payment_Default_Detection/reports/html/P05_Executive_Report.html",
+    "pdf": "05_Problem5_Early_Payment_Default_Detection/reports/pdf/P05_Executive_Report.pdf",
+    "powerbi": "05_Problem5_Early_Payment_Default_Detection/reports/powerbi/P05_Power_BI_Dashboard.pbix",
+    "powerbi_dir": "05_Problem5_Early_Payment_Default_Detection/reports/powerbi",
+    "powerpoint": "05_Problem5_Early_Payment_Default_Detection/reports/powerpoint/P05_Executive_Report.pptx",
+    "word": "05_Problem5_Early_Payment_Default_Detection/reports/word/P05_Executive_Report.docx"
+  },
+  "same_truth_sha256": "f1355685dc8ca1f442b2b3bac8f4bc092d265f4b28451078fcb4e3eb3ca9bcab",
+  "title": "Early Payment Default Detection",
+  "unit": "P05",
+  "value_per_cycle": "$4.90M",
+  "value_per_cycle_usd": 4898250.0,
+  "verdict": "RECOMMENDED - early-window model meets every documented threshold"
+}

@@ -1,0 +1,4 @@
+id,criterion,threshold,observed,status,source
+P14-C1,Aggregation completeness (13 summaries present),true,true,Pass,14_Problem14_Executive_Decision_Support_Dashboard/reports/modeling/executive_dashboard_modeling_results.json
+P14-C2,Aggregation scope (only recommended value creation summed),true,true,Pass,14_Problem14_Executive_Decision_Support_Dashboard/reports/modeling/executive_dashboard_modeling_results.json
+P14-C3,Population consistency (Problems 12 and 13),true,true,Pass,14_Problem14_Executive_Decision_Support_Dashboard/reports/modeling/executive_dashboard_modeling_results.json

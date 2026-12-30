@@ -26,3 +26,7 @@ Thumbs.db
 *.pkl
 data/raw/
 
+
+# generated report tables (small, from saved results - see scripts/build_exec_reports.py)
+!artifacts/*.csv
+!reports/powerbi/data/*.csv

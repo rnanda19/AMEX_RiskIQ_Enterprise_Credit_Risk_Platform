@@ -1,0 +1,148 @@
+{
+  "criteria": [
+    {
+      "criterion": "Severe/Low default-rate ratio (reproduced)",
+      "id": "P08-V01",
+      "observed": "107.214",
+      "source": "08_Problem8_Roll_Rate_Modeling/reports/validation_deployment/roll_rate_statistical_validation.csv",
+      "status": "Pass",
+      "threshold": ">=1.5x"
+    },
+    {
+      "criterion": "Severe/Low ratio 95% CI lower bound",
+      "id": "P08-V02",
+      "observed": "92.776",
+      "source": "08_Problem8_Roll_Rate_Modeling/reports/validation_deployment/roll_rate_statistical_validation.csv",
+      "status": "Pass",
+      "threshold": ">1.0 (no-effect)"
+    },
+    {
+      "criterion": "Monotonic default rate Low < Moderate < Severe (reproduced)",
+      "id": "P08-V03",
+      "observed": "True",
+      "source": "08_Problem8_Roll_Rate_Modeling/reports/validation_deployment/roll_rate_statistical_validation.csv",
+      "status": "Pass",
+      "threshold": "True"
+    },
+    {
+      "criterion": "Minimum tier population share (reproduced)",
+      "id": "P08-V04",
+      "observed": "31.0",
+      "source": "08_Problem8_Roll_Rate_Modeling/reports/validation_deployment/roll_rate_statistical_validation.csv",
+      "status": "Pass",
+      "threshold": ">=15.0%"
+    },
+    {
+      "criterion": "Coherence gap P(Sev->Sev) - P(Low->Sev) (reproduced)",
+      "id": "P08-V07",
+      "observed": "0.9557",
+      "source": "08_Problem8_Roll_Rate_Modeling/reports/validation_deployment/roll_rate_statistical_validation.csv",
+      "status": "Pass",
+      "threshold": ">0.0"
+    },
+    {
+      "criterion": "Coherence gap 95% CI lower bound",
+      "id": "P08-V08",
+      "observed": "0.955",
+      "source": "08_Problem8_Roll_Rate_Modeling/reports/validation_deployment/roll_rate_statistical_validation.csv",
+      "status": "Pass",
+      "threshold": ">0.0 (no-effect)"
+    },
+    {
+      "criterion": "Escalation-magnitude ROC-AUC (reproduced)",
+      "id": "P08-V09",
+      "observed": "0.5126",
+      "source": "08_Problem8_Roll_Rate_Modeling/reports/validation_deployment/roll_rate_statistical_validation.csv",
+      "status": "Pass",
+      "threshold": ">0.5"
+    },
+    {
+      "criterion": "Escalation-magnitude ROC-AUC 95% CI lower bound",
+      "id": "P08-V10",
+      "observed": "0.5109",
+      "source": "08_Problem8_Roll_Rate_Modeling/reports/validation_deployment/roll_rate_statistical_validation.csv",
+      "status": "Pass",
+      "threshold": ">0.5 (random)"
+    },
+    {
+      "criterion": "Escalation-magnitude PR-AUC (reproduced)",
+      "id": "P08-V11",
+      "observed": "0.2635",
+      "source": "08_Problem8_Roll_Rate_Modeling/reports/validation_deployment/roll_rate_statistical_validation.csv",
+      "status": "Pass",
+      "threshold": ">0.2584 (no-skill)"
+    },
+    {
+      "criterion": "Escalation-magnitude PR-AUC 95% CI lower bound",
+      "id": "P08-V12",
+      "observed": "0.2608",
+      "source": "08_Problem8_Roll_Rate_Modeling/reports/validation_deployment/roll_rate_statistical_validation.csv",
+      "status": "Pass",
+      "threshold": ">0.2584 (no-skill)"
+    },
+    {
+      "criterion": "Split-half severity-score PSI",
+      "id": "P08-V13",
+      "observed": "0.0001",
+      "source": "08_Problem8_Roll_Rate_Modeling/reports/validation_deployment/roll_rate_statistical_validation.csv",
+      "status": "Pass",
+      "threshold": "<0.1"
+    }
+  ],
+  "criteria_met": 11,
+  "criteria_total": 11,
+  "findings": [],
+  "folder": "08_Problem8_Roll_Rate_Modeling",
+  "headline_kpi": {
+    "label": "Net benefit per cycle",
+    "note": "exact $315,820.00; Problem 14 aggregation (internal management estimate, unaudited)",
+    "tone": "good",
+    "value": "$315.8K"
+  },
+  "kpis": [
+    {
+      "label": "Net benefit per cycle",
+      "note": "exact $315,820.00; Problem 14 aggregation (internal management estimate, unaudited)",
+      "tone": "good",
+      "value": "$315.8K"
+    },
+    {
+      "label": "Severe-to-Low default ratio",
+      "note": "observed, holdout",
+      "tone": null,
+      "value": "107.21x"
+    },
+    {
+      "label": "P(Severe -> Severe)",
+      "note": "persistence of the worst state",
+      "tone": null,
+      "value": "0.9558"
+    },
+    {
+      "label": "Transition pairs",
+      "note": "real month-to-month transitions observed",
+      "tone": null,
+      "value": "1,014,535"
+    }
+  ],
+  "method": "Markov transition matrix",
+  "problem_number": 8,
+  "question": "How do customers roll between severity states?",
+  "recommended_for_production": true,
+  "report_pack": {
+    "charts": "08_Problem8_Roll_Rate_Modeling/reports/charts",
+    "excel": "08_Problem8_Roll_Rate_Modeling/reports/excel/P08_Executive_Report.xlsx",
+    "html": "08_Problem8_Roll_Rate_Modeling/reports/html/P08_Executive_Report.html",
+    "pdf": "08_Problem8_Roll_Rate_Modeling/reports/pdf/P08_Executive_Report.pdf",
+    "powerbi": "08_Problem8_Roll_Rate_Modeling/reports/powerbi/P08_Power_BI_Dashboard.pbix",
+    "powerbi_dir": "08_Problem8_Roll_Rate_Modeling/reports/powerbi",
+    "powerpoint": "08_Problem8_Roll_Rate_Modeling/reports/powerpoint/P08_Executive_Report.pptx",
+    "word": "08_Problem8_Roll_Rate_Modeling/reports/word/P08_Executive_Report.docx"
+  },
+  "same_truth_sha256": "d00be30eb3d1a8dd15558495dc76c84e2099af36c195b18d45796b0df5f41c84",
+  "title": "Roll-Rate Modeling",
+  "unit": "P08",
+  "value_per_cycle": "$315.8K",
+  "value_per_cycle_usd": 315820.0,
+  "verdict": "RECOMMENDED - monotonicity and coherence gates met"
+}

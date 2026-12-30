@@ -1,0 +1,82 @@
+{
+  "criteria": [
+    {
+      "criterion": "Default rate strictly rises Stage 1 -> 2 -> 3",
+      "id": "P03-C1",
+      "observed": "true",
+      "source": "03_Problem3_Expected_Credit_Loss_IFRS9_CECL/docs/ecl_policy.json + reports/ecl_modeling/ecl_stage_summary.csv",
+      "status": "Pass",
+      "threshold": "true"
+    },
+    {
+      "criterion": "Stage 3 share of portfolio (%)",
+      "id": "P03-C2",
+      "observed": "23.13",
+      "source": "03_Problem3_Expected_Credit_Loss_IFRS9_CECL/docs/ecl_policy.json + reports/ecl_modeling/ecl_stage_summary.csv",
+      "status": "Pass",
+      "threshold": "0.5 to 25.0"
+    }
+  ],
+  "criteria_met": 2,
+  "criteria_total": 2,
+  "findings": [],
+  "folder": "03_Problem3_Expected_Credit_Loss_IFRS9_CECL",
+  "headline_kpi": {
+    "label": "Reserve accuracy gain",
+    "note": "exact $4,617,593.08; Problem 14 aggregation (internal management estimate, unaudited)",
+    "tone": "good",
+    "value": "$4.62M"
+  },
+  "kpis": [
+    {
+      "label": "Reserve accuracy gain",
+      "note": "exact $4,617,593.08; Problem 14 aggregation (internal management estimate, unaudited)",
+      "tone": "good",
+      "value": "$4.62M"
+    },
+    {
+      "label": "IFRS 9 ECL",
+      "note": "holdout portfolio of 91,783",
+      "tone": null,
+      "value": "$72.45M"
+    },
+    {
+      "label": "CECL ECL",
+      "note": "lifetime loss for every account",
+      "tone": null,
+      "value": "$73.05M"
+    },
+    {
+      "label": "Flat-LGD baseline",
+      "note": "Notebook 08, flat 45% LGD",
+      "tone": null,
+      "value": "$67.83M"
+    },
+    {
+      "label": "Stage PSI (holdout)",
+      "note": "stable",
+      "tone": null,
+      "value": "1.28e-05"
+    }
+  ],
+  "method": "3-stage IFRS 9 and lifetime CECL engine",
+  "problem_number": 3,
+  "question": "How much should be provisioned under IFRS 9 and CECL?",
+  "recommended_for_production": true,
+  "report_pack": {
+    "charts": "03_Problem3_Expected_Credit_Loss_IFRS9_CECL/reports/charts",
+    "excel": "03_Problem3_Expected_Credit_Loss_IFRS9_CECL/reports/excel/P03_Executive_Report.xlsx",
+    "html": "03_Problem3_Expected_Credit_Loss_IFRS9_CECL/reports/html/P03_Executive_Report.html",
+    "pdf": "03_Problem3_Expected_Credit_Loss_IFRS9_CECL/reports/pdf/P03_Executive_Report.pdf",
+    "powerbi": "03_Problem3_Expected_Credit_Loss_IFRS9_CECL/reports/powerbi/P03_Power_BI_Dashboard.pbix",
+    "powerbi_dir": "03_Problem3_Expected_Credit_Loss_IFRS9_CECL/reports/powerbi",
+    "powerpoint": "03_Problem3_Expected_Credit_Loss_IFRS9_CECL/reports/powerpoint/P03_Executive_Report.pptx",
+    "word": "03_Problem3_Expected_Credit_Loss_IFRS9_CECL/reports/word/P03_Executive_Report.docx"
+  },
+  "same_truth_sha256": "3ed297ae390f7ac7c5ecd3ef509be4176f7777c9303a3c0faa20f632e8eacb8c",
+  "title": "Expected Credit Loss (IFRS9/CECL)",
+  "unit": "P03",
+  "value_per_cycle": "$4.62M",
+  "value_per_cycle_usd": 4617593.08,
+  "verdict": "RECOMMENDED - IFRS 9 / CECL engine validated"
+}

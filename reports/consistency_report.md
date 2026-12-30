@@ -11,20 +11,20 @@ machine (listed in `scripts/consistency_pending.json` with the notebook to run).
 
 | Problem | Files checked | Formats | MATCH | MISSING | MISSING-REQUIRED | CONFLICT | PENDING |
 |---|---|---|---|---|---|---|---|
-| 1 | 15 own + roll-up | DOCX, HTML, MODEL_CARD.md, README.md | 33 | 23 | 0 | 0 | 0 |
-| 2 | 7 own + roll-up | DOCX, HTML, MODEL_CARD.md, README.md | 22 | 18 | 0 | 0 | 0 |
-| 3 | 6 own + roll-up | DOCX, HTML, MODEL_CARD.md, README.md, XLSX | 37 | 7 | 0 | 0 | 0 |
-| 4 | 6 own + roll-up | DOCX, HTML, MODEL_CARD.md, README.md, XLSX | 29 | 9 | 0 | 0 | 0 |
-| 5 | 6 own + roll-up | DOCX, HTML, MODEL_CARD.md, README.md, XLSX | 35 | 9 | 0 | 0 | 0 |
-| 6 | 6 own + roll-up | DOCX, HTML, MODEL_CARD.md, README.md, XLSX | 37 | 7 | 0 | 0 | 0 |
-| 7 | 6 own + roll-up | DOCX, HTML, MODEL_CARD.md, README.md, XLSX | 38 | 2 | 0 | 0 | 4 |
-| 8 | 6 own + roll-up | DOCX, HTML, MODEL_CARD.md, README.md, XLSX | 35 | 3 | 0 | 0 | 0 |
-| 9 | 5 own + roll-up | DOCX, HTML, MODEL_CARD.md, README.md, XLSX | 34 | 2 | 0 | 0 | 0 |
-| 10 | 5 own + roll-up | DOCX, HTML, MODEL_CARD.md, README.md, XLSX | 30 | 6 | 0 | 0 | 0 |
-| 11 | 6 own + roll-up | DOCX, HTML, MODEL_CARD.md, README.md, XLSX | 34 | 4 | 0 | 0 | 0 |
-| 12 | 5 own + roll-up | DOCX, HTML, MODEL_CARD.md, README.md, XLSX | 39 | 2 | 0 | 0 | 0 |
-| 13 | 5 own + roll-up | DOCX, HTML, MODEL_CARD.md, README.md, XLSX | 34 | 2 | 0 | 0 | 0 |
-| 14 | 7 own + roll-up | DOCX, HTML, MODEL_CARD.md, PDF, PPTX, README.md, XLSX | 20 | 0 | 0 | 0 | 0 |
+| 1 | 20 own + roll-up | DOCX, HTML, MODEL_CARD.md, PDF, PPTX, README.md, XLSX | 58 | 28 | 0 | 0 | 0 |
+| 2 | 12 own + roll-up | DOCX, HTML, MODEL_CARD.md, PDF, PPTX, README.md, XLSX | 47 | 23 | 0 | 0 | 0 |
+| 3 | 11 own + roll-up | DOCX, HTML, MODEL_CARD.md, PDF, PPTX, README.md, XLSX | 72 | 7 | 0 | 0 | 0 |
+| 4 | 11 own + roll-up | DOCX, HTML, MODEL_CARD.md, PDF, PPTX, README.md, XLSX | 59 | 9 | 0 | 0 | 0 |
+| 5 | 11 own + roll-up | DOCX, HTML, MODEL_CARD.md, PDF, PPTX, README.md, XLSX | 70 | 9 | 0 | 0 | 0 |
+| 6 | 11 own + roll-up | DOCX, HTML, MODEL_CARD.md, PDF, PPTX, README.md, XLSX | 72 | 7 | 0 | 0 | 0 |
+| 7 | 11 own + roll-up | DOCX, HTML, MODEL_CARD.md, PDF, PPTX, README.md, XLSX | 73 | 2 | 0 | 0 | 4 |
+| 8 | 11 own + roll-up | DOCX, HTML, MODEL_CARD.md, PDF, PPTX, README.md, XLSX | 65 | 3 | 0 | 0 | 0 |
+| 9 | 10 own + roll-up | DOCX, HTML, MODEL_CARD.md, PDF, PPTX, README.md, XLSX | 64 | 2 | 0 | 0 | 0 |
+| 10 | 10 own + roll-up | DOCX, HTML, MODEL_CARD.md, PDF, PPTX, README.md, XLSX | 55 | 11 | 0 | 0 | 0 |
+| 11 | 11 own + roll-up | DOCX, HTML, MODEL_CARD.md, PDF, PPTX, README.md, XLSX | 64 | 4 | 0 | 0 | 0 |
+| 12 | 10 own + roll-up | DOCX, HTML, MODEL_CARD.md, PDF, PPTX, README.md, XLSX | 74 | 2 | 0 | 0 | 0 |
+| 13 | 10 own + roll-up | DOCX, HTML, MODEL_CARD.md, PDF, PPTX, README.md, XLSX | 64 | 2 | 0 | 0 | 0 |
+| 14 | 12 own + roll-up | DOCX, HTML, MODEL_CARD.md, PDF, PPTX, README.md, XLSX | 30 | 0 | 0 | 0 | 0 |
 
 ## Conflicts and pending regenerations
 
@@ -39,6 +39,7 @@ machine (listed in `scripts/consistency_pending.json` with the notebook to run).
 
 - Problem 1 champion: Problem 1's own registry (Notebook 05/09, models/README.md, MODEL_CARD.md, and Problems 2-6 and 10) records xgboost with holdout ROC-AUC 0.9620; the saved results of Problems 7, 11, 12 and 13 and Problem 14's aggregation (executive_dashboard_data.json row 1) record 0.9615 (Problems 12-13 label it catboost) - a later Problem 1 re-score. No report prints 0.9615. README and website show 0.9620 with this note. Laptop action: confirm which Problem 1 run is current, re-run Notebook 05/09 or Notebooks 70-73 so both agree.
 - Problem 7 note: executive_dashboard_data.json (saved by Notebook 71 from Notebook 70's registry) still carries the v1 'NOT recommended / EXCLUDED' note although its own recommended_for_production is true and the value is included in the total. Notebook 70's registry text is fixed in the source; re-running Notebooks 70-73 on the laptop regenerates the JSON and the roll-up reports.
+- Problem 10 status: the committed Notebook 56 deployment policy (10_.../src/credit_line_deployment_policy.json) records meets_kpi_with_ci = false and recommended_for_production = false (trend coherence fails with CI), while Problem 14's aggregation, read from Notebook 57's summary (not committed), counts Problem 10 as recommended and includes its $2.21M. README, site and roll-up follow the aggregation; the executive report pack shows the conflict (governance/model_findings.csv F-P10-001). Laptop action: re-run Notebooks 54-57, then 70-73.
 
 ## Headline KPIs by format
 
@@ -47,16 +48,21 @@ machine (listed in `scripts/consistency_pending.json` with the notebook to run).
 | 1 | Champion holdout AUC | `01_Problem1_Credit_Scoring_PD_Prediction/reports/basel_ifrs9/Basel_III_IFRS9_Mapping_Report.docx` | MISSING |  |
 | 1 | Champion holdout AUC | `01_Problem1_Credit_Scoring_PD_Prediction/reports/comprehensive_reporting/Comprehensive_Reporting_Report.docx` | MATCH | 0.962 |
 | 1 | Champion holdout AUC | `01_Problem1_Credit_Scoring_PD_Prediction/reports/docker/Docker_Deployment_Report.docx` | MISSING |  |
+| 1 | Champion holdout AUC | `01_Problem1_Credit_Scoring_PD_Prediction/reports/excel/P01_Executive_Report.xlsx` | MATCH | 0.9620 |
 | 1 | Champion holdout AUC | `01_Problem1_Credit_Scoring_PD_Prediction/reports/executive_reports/Financial_Impact_Dashboard.html` | MATCH | 0.962 |
 | 1 | Champion holdout AUC | `01_Problem1_Credit_Scoring_PD_Prediction/reports/executive_reports/Financial_Impact_Report.docx` | MATCH | 0.9620 |
 | 1 | Champion holdout AUC | `01_Problem1_Credit_Scoring_PD_Prediction/reports/fastapi_deployment/FastAPI_Deployment_Report.docx` | MISSING |  |
+| 1 | Champion holdout AUC | `01_Problem1_Credit_Scoring_PD_Prediction/reports/html/P01_Executive_Report.html` | MATCH | 0.9620 |
 | 1 | Champion holdout AUC | `01_Problem1_Credit_Scoring_PD_Prediction/reports/mlops/MLOps_Model_Card_And_Deployment_Report.docx` | MATCH | 0.9620 |
 | 1 | Champion holdout AUC | `01_Problem1_Credit_Scoring_PD_Prediction/reports/model_risk_management/Model_Validation_Report.docx` | MATCH | 0.96 |
 | 1 | Champion holdout AUC | `01_Problem1_Credit_Scoring_PD_Prediction/reports/monitoring/Monitoring_Report.docx` | MATCH | 0.96 |
+| 1 | Champion holdout AUC | `01_Problem1_Credit_Scoring_PD_Prediction/reports/pdf/P01_Executive_Report.pdf` | MATCH | 0.9620 |
 | 1 | Champion holdout AUC | `01_Problem1_Credit_Scoring_PD_Prediction/reports/powerbi_dashboard/PowerBI_Dashboard_Preview.html` | MISSING |  |
 | 1 | Champion holdout AUC | `01_Problem1_Credit_Scoring_PD_Prediction/reports/powerbi_dashboard/PowerBI_Dashboard_Report.docx` | MISSING |  |
+| 1 | Champion holdout AUC | `01_Problem1_Credit_Scoring_PD_Prediction/reports/powerpoint/P01_Executive_Report.pptx` | MATCH | 0.9620 |
 | 1 | Champion holdout AUC | `01_Problem1_Credit_Scoring_PD_Prediction/reports/production_architecture/Production_Architecture_Report.docx` | MISSING |  |
 | 1 | Champion holdout AUC | `01_Problem1_Credit_Scoring_PD_Prediction/reports/technical_documentation/Technical_Documentation_Report.docx` | MATCH | 0.9620 |
+| 1 | Champion holdout AUC | `01_Problem1_Credit_Scoring_PD_Prediction/reports/word/P01_Executive_Report.docx` | MATCH | 0.9620 |
 | 1 | Champion holdout AUC | `01_Problem1_Credit_Scoring_PD_Prediction/README.md` | MATCH | 0.9620 |
 | 1 | Champion holdout AUC | `01_Problem1_Credit_Scoring_PD_Prediction/MODEL_CARD.md` | MATCH | 0.9620 |
 | 1 | Champion holdout AUC | `00_Executive_Rollup_Report/AMEX_RiskIQ_Platform_Executive_Rollup_Dashboard.html` | MISSING |  |
@@ -64,24 +70,42 @@ machine (listed in `scripts/consistency_pending.json` with the notebook to run).
 | 1 | Champion holdout AUC | `00_Executive_Rollup_Report/AMEX_RiskIQ_Platform_Executive_Rollup_Report.docx` | MISSING |  |
 | 1 | Champion holdout AUC | `00_Executive_Rollup_Report/AMEX_RiskIQ_Platform_Executive_Rollup_Report.pdf` | MISSING |  |
 | 1 | Champion holdout AUC | `00_Executive_Rollup_Report/AMEX_RiskIQ_Platform_Executive_Rollup_Workbook.xlsx` | MISSING |  |
+| 1 | Champion holdout AUC | `00_Executive_Rollup_Report/reports/excel/ROLLUP_Executive_Report.xlsx` | MATCH | 0.9620 |
+| 1 | Champion holdout AUC | `00_Executive_Rollup_Report/reports/html/ROLLUP_Executive_Report.html` | MATCH | 0.9620 |
+| 1 | Champion holdout AUC | `00_Executive_Rollup_Report/reports/pdf/ROLLUP_Executive_Report.pdf` | MATCH | 0.9620 |
+| 1 | Champion holdout AUC | `00_Executive_Rollup_Report/reports/powerpoint/ROLLUP_Executive_Report.pptx` | MATCH | 0.9620 |
+| 1 | Champion holdout AUC | `00_Executive_Rollup_Report/reports/word/ROLLUP_Executive_Report.docx` | MATCH | 0.9620 |
 | 1 | Champion holdout AUC | `00_Executive_Rollup_Report/README.md` | MISSING |  |
+| 1 | Champion holdout AUC | `14_Problem14_Executive_Decision_Support_Dashboard/reports/excel/P14_Executive_Report.xlsx` | MISSING |  |
 | 1 | Champion holdout AUC | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/AMEX_Problem14_Executive_Financial_Impact_Workbook.xlsx` | MISSING |  |
 | 1 | Champion holdout AUC | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/AMEX_Problem14_Executive_Rollup_Deck.pptx` | MISSING |  |
 | 1 | Champion holdout AUC | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/Executive_Decision_Support_Financial_Impact_Report.docx` | MISSING |  |
 | 1 | Champion holdout AUC | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/Executive_Decision_Support_Financial_Impact_Report.pdf` | MISSING |  |
 | 1 | Champion holdout AUC | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/Problem14_Executive_Dashboard.html` | MISSING |  |
+| 1 | Champion holdout AUC | `14_Problem14_Executive_Decision_Support_Dashboard/reports/html/P14_Executive_Report.html` | MISSING |  |
+| 1 | Champion holdout AUC | `14_Problem14_Executive_Decision_Support_Dashboard/reports/pdf/P14_Executive_Report.pdf` | MISSING |  |
+| 1 | Champion holdout AUC | `14_Problem14_Executive_Decision_Support_Dashboard/reports/powerpoint/P14_Executive_Report.pptx` | MISSING |  |
+| 1 | Champion holdout AUC | `14_Problem14_Executive_Decision_Support_Dashboard/reports/word/P14_Executive_Report.docx` | MISSING |  |
 | 1 | Champion holdout AUC | `README.md` | MATCH | 0.9620 |
 | 1 | Champion holdout AUC | `index.html` | MATCH | 0.9620 |
+| 2 | Cramer's V | `02_Problem2_Risk_Tier_Classification/reports/excel/P02_Executive_Report.xlsx` | MATCH | 0.7637 |
 | 2 | Cramer's V | `02_Problem2_Risk_Tier_Classification/reports/financial_impact_reporting_packaging/Risk_Tier_Comprehensive_Report.docx` | MATCH | 0.7636626665627394 |
 | 2 | Cramer's V | `02_Problem2_Risk_Tier_Classification/reports/financial_impact_reporting_packaging/risk_tier_classification_dashboard.html` | MATCH | 0.7637 |
+| 2 | Cramer's V | `02_Problem2_Risk_Tier_Classification/reports/html/P02_Executive_Report.html` | MATCH | 0.7637 |
 | 2 | Cramer's V | `02_Problem2_Risk_Tier_Classification/reports/modeling/Risk_Tier_Model_Development_Report.docx` | MATCH | 0.76 |
+| 2 | Cramer's V | `02_Problem2_Risk_Tier_Classification/reports/pdf/P02_Executive_Report.pdf` | MATCH | 0.7637 |
+| 2 | Cramer's V | `02_Problem2_Risk_Tier_Classification/reports/powerpoint/P02_Executive_Report.pptx` | MATCH | 0.7637 |
 | 2 | Cramer's V | `02_Problem2_Risk_Tier_Classification/reports/validation_deployment/Risk_Tier_Deployment_Report.docx` | MISSING |  |
 | 2 | Cramer's V | `02_Problem2_Risk_Tier_Classification/reports/validation_deployment/Risk_Tier_Validation_Report.docx` | MATCH | 0.7637 |
+| 2 | Cramer's V | `02_Problem2_Risk_Tier_Classification/reports/word/P02_Executive_Report.docx` | MATCH | 0.7637 |
 | 2 | Cramer's V | `02_Problem2_Risk_Tier_Classification/README.md` | MATCH | 0.7636626665627394 |
 | 2 | Cramer's V | `02_Problem2_Risk_Tier_Classification/MODEL_CARD.md` | MATCH | 0.7636626665627394 |
 | 3 | ECL IFRS9 | `03_Problem3_Expected_Credit_Loss_IFRS9_CECL/reports/ecl_policy/ECL_Policy_Charter.docx` | MISSING |  |
 | 3 | ECL CECL | `03_Problem3_Expected_Credit_Loss_IFRS9_CECL/reports/ecl_policy/ECL_Policy_Charter.docx` | MISSING |  |
 | 3 | Reserve accuracy gain | `03_Problem3_Expected_Credit_Loss_IFRS9_CECL/reports/ecl_policy/ECL_Policy_Charter.docx` | MISSING |  |
+| 3 | ECL IFRS9 | `03_Problem3_Expected_Credit_Loss_IFRS9_CECL/reports/excel/P03_Executive_Report.xlsx` | MATCH | 72448498.94548872 |
+| 3 | ECL CECL | `03_Problem3_Expected_Credit_Loss_IFRS9_CECL/reports/excel/P03_Executive_Report.xlsx` | MATCH | 73051922.56796154 |
+| 3 | Reserve accuracy gain | `03_Problem3_Expected_Credit_Loss_IFRS9_CECL/reports/excel/P03_Executive_Report.xlsx` | MATCH | $4,617,593.08 |
 | 3 | ECL IFRS9 | `03_Problem3_Expected_Credit_Loss_IFRS9_CECL/reports/financial_impact_reporting_packaging/AMEX_Problem3_Financial_Impact_Workbook.xlsx` | MATCH | $72,448,499 |
 | 3 | ECL CECL | `03_Problem3_Expected_Credit_Loss_IFRS9_CECL/reports/financial_impact_reporting_packaging/AMEX_Problem3_Financial_Impact_Workbook.xlsx` | MATCH | 73051922.57 |
 | 3 | Reserve accuracy gain | `03_Problem3_Expected_Credit_Loss_IFRS9_CECL/reports/financial_impact_reporting_packaging/AMEX_Problem3_Financial_Impact_Workbook.xlsx` | MATCH | $4,617,593 |
@@ -91,6 +115,18 @@ machine (listed in `scripts/consistency_pending.json` with the notebook to run).
 | 3 | ECL IFRS9 | `03_Problem3_Expected_Credit_Loss_IFRS9_CECL/reports/financial_impact_reporting_packaging/ecl_financial_impact_dashboard.html` | MATCH | $72,448,499 |
 | 3 | ECL CECL | `03_Problem3_Expected_Credit_Loss_IFRS9_CECL/reports/financial_impact_reporting_packaging/ecl_financial_impact_dashboard.html` | MATCH | $73,051,923 |
 | 3 | Reserve accuracy gain | `03_Problem3_Expected_Credit_Loss_IFRS9_CECL/reports/financial_impact_reporting_packaging/ecl_financial_impact_dashboard.html` | MATCH | $4,617,593 |
+| 3 | ECL IFRS9 | `03_Problem3_Expected_Credit_Loss_IFRS9_CECL/reports/html/P03_Executive_Report.html` | MATCH | 72448498.94548872 |
+| 3 | ECL CECL | `03_Problem3_Expected_Credit_Loss_IFRS9_CECL/reports/html/P03_Executive_Report.html` | MATCH | 73051922.56796154 |
+| 3 | Reserve accuracy gain | `03_Problem3_Expected_Credit_Loss_IFRS9_CECL/reports/html/P03_Executive_Report.html` | MATCH | $4,617,593.08 |
+| 3 | ECL IFRS9 | `03_Problem3_Expected_Credit_Loss_IFRS9_CECL/reports/pdf/P03_Executive_Report.pdf` | MATCH | $72.45M |
+| 3 | ECL CECL | `03_Problem3_Expected_Credit_Loss_IFRS9_CECL/reports/pdf/P03_Executive_Report.pdf` | MATCH | $73.05M |
+| 3 | Reserve accuracy gain | `03_Problem3_Expected_Credit_Loss_IFRS9_CECL/reports/pdf/P03_Executive_Report.pdf` | MATCH | $4,617,593.08 |
+| 3 | ECL IFRS9 | `03_Problem3_Expected_Credit_Loss_IFRS9_CECL/reports/powerpoint/P03_Executive_Report.pptx` | MATCH | $72.45M |
+| 3 | ECL CECL | `03_Problem3_Expected_Credit_Loss_IFRS9_CECL/reports/powerpoint/P03_Executive_Report.pptx` | MATCH | $73.05M |
+| 3 | Reserve accuracy gain | `03_Problem3_Expected_Credit_Loss_IFRS9_CECL/reports/powerpoint/P03_Executive_Report.pptx` | MATCH | $4,617,593.08 |
+| 3 | ECL IFRS9 | `03_Problem3_Expected_Credit_Loss_IFRS9_CECL/reports/word/P03_Executive_Report.docx` | MATCH | $72.45M |
+| 3 | ECL CECL | `03_Problem3_Expected_Credit_Loss_IFRS9_CECL/reports/word/P03_Executive_Report.docx` | MATCH | $73.05M |
+| 3 | Reserve accuracy gain | `03_Problem3_Expected_Credit_Loss_IFRS9_CECL/reports/word/P03_Executive_Report.docx` | MATCH | $4,617,593.08 |
 | 3 | ECL IFRS9 | `03_Problem3_Expected_Credit_Loss_IFRS9_CECL/README.md` | MATCH | $72,448,498.95 |
 | 3 | ECL CECL | `03_Problem3_Expected_Credit_Loss_IFRS9_CECL/README.md` | MATCH | $73,051,922.57 |
 | 3 | Reserve accuracy gain | `03_Problem3_Expected_Credit_Loss_IFRS9_CECL/README.md` | MATCH | $4,617,593.08 |
@@ -102,18 +138,33 @@ machine (listed in `scripts/consistency_pending.json` with the notebook to run).
 | 3 | Reserve accuracy gain | `00_Executive_Rollup_Report/AMEX_RiskIQ_Platform_Executive_Rollup_Report.docx` | MATCH | $4,617,593 |
 | 3 | Reserve accuracy gain | `00_Executive_Rollup_Report/AMEX_RiskIQ_Platform_Executive_Rollup_Report.pdf` | MATCH | $4,617,593 |
 | 3 | Reserve accuracy gain | `00_Executive_Rollup_Report/AMEX_RiskIQ_Platform_Executive_Rollup_Workbook.xlsx` | MATCH | $4,617,593 |
+| 3 | Reserve accuracy gain | `00_Executive_Rollup_Report/reports/excel/ROLLUP_Executive_Report.xlsx` | MATCH | $4.62M |
+| 3 | Reserve accuracy gain | `00_Executive_Rollup_Report/reports/html/ROLLUP_Executive_Report.html` | MATCH | $4.62M |
+| 3 | Reserve accuracy gain | `00_Executive_Rollup_Report/reports/pdf/ROLLUP_Executive_Report.pdf` | MATCH | $4.62M |
+| 3 | Reserve accuracy gain | `00_Executive_Rollup_Report/reports/powerpoint/ROLLUP_Executive_Report.pptx` | MATCH | $4.62M |
+| 3 | Reserve accuracy gain | `00_Executive_Rollup_Report/reports/word/ROLLUP_Executive_Report.docx` | MATCH | $4.62M |
 | 3 | Reserve accuracy gain | `00_Executive_Rollup_Report/README.md` | MISSING |  |
+| 3 | Reserve accuracy gain | `14_Problem14_Executive_Decision_Support_Dashboard/reports/excel/P14_Executive_Report.xlsx` | MATCH | 4617593.08 |
 | 3 | Reserve accuracy gain | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/AMEX_Problem14_Executive_Financial_Impact_Workbook.xlsx` | MATCH | $4,617,593 |
 | 3 | Reserve accuracy gain | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/AMEX_Problem14_Executive_Rollup_Deck.pptx` | MATCH | $4,617,593 |
 | 3 | Reserve accuracy gain | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/Executive_Decision_Support_Financial_Impact_Report.docx` | MATCH | $4,617,593 |
 | 3 | Reserve accuracy gain | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/Executive_Decision_Support_Financial_Impact_Report.pdf` | MATCH | $4,617,593 |
 | 3 | Reserve accuracy gain | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/Problem14_Executive_Dashboard.html` | MATCH | $4,617,593 |
+| 3 | Reserve accuracy gain | `14_Problem14_Executive_Decision_Support_Dashboard/reports/html/P14_Executive_Report.html` | MATCH | 4617593.08 |
+| 3 | Reserve accuracy gain | `14_Problem14_Executive_Decision_Support_Dashboard/reports/pdf/P14_Executive_Report.pdf` | MATCH | 4,617,593 |
+| 3 | Reserve accuracy gain | `14_Problem14_Executive_Decision_Support_Dashboard/reports/powerpoint/P14_Executive_Report.pptx` | MATCH | 4,617,593 |
+| 3 | Reserve accuracy gain | `14_Problem14_Executive_Decision_Support_Dashboard/reports/word/P14_Executive_Report.docx` | MATCH | 4,617,593 |
 | 3 | Reserve accuracy gain | `README.md` | MATCH | $4.62M |
 | 3 | Reserve accuracy gain | `index.html` | MATCH | $4.62M |
+| 4 | Loss prevented per cycle | `04_Problem4_Delinquency_Escalation_Loss_Severity/reports/excel/P04_Executive_Report.xlsx` | MATCH | $9,690,840.00 |
 | 4 | Loss prevented per cycle | `04_Problem4_Delinquency_Escalation_Loss_Severity/reports/financial_impact_reporting_packaging/AMEX_Problem4_Financial_Impact_Workbook.xlsx` | MATCH | $9,690,840 |
 | 4 | Loss prevented per cycle | `04_Problem4_Delinquency_Escalation_Loss_Severity/reports/financial_impact_reporting_packaging/Financial_Impact_Report.docx` | MATCH | $9,690,840 |
 | 4 | Loss prevented per cycle | `04_Problem4_Delinquency_Escalation_Loss_Severity/reports/financial_impact_reporting_packaging/financial_impact_dashboard.html` | MATCH | $9,690,840 |
+| 4 | Loss prevented per cycle | `04_Problem4_Delinquency_Escalation_Loss_Severity/reports/html/P04_Executive_Report.html` | MATCH | $9,690,840.00 |
 | 4 | Loss prevented per cycle | `04_Problem4_Delinquency_Escalation_Loss_Severity/reports/lgd_policy/LGD_Policy_Charter.docx` | MISSING |  |
+| 4 | Loss prevented per cycle | `04_Problem4_Delinquency_Escalation_Loss_Severity/reports/pdf/P04_Executive_Report.pdf` | MATCH | $9,690,840.00 |
+| 4 | Loss prevented per cycle | `04_Problem4_Delinquency_Escalation_Loss_Severity/reports/powerpoint/P04_Executive_Report.pptx` | MATCH | $9,690,840.00 |
+| 4 | Loss prevented per cycle | `04_Problem4_Delinquency_Escalation_Loss_Severity/reports/word/P04_Executive_Report.docx` | MATCH | $9,690,840.00 |
 | 4 | Loss prevented per cycle | `04_Problem4_Delinquency_Escalation_Loss_Severity/README.md` | MISSING |  |
 | 4 | Loss prevented per cycle | `04_Problem4_Delinquency_Escalation_Loss_Severity/MODEL_CARD.md` | MISSING |  |
 | 4 | Loss prevented per cycle | `00_Executive_Rollup_Report/AMEX_RiskIQ_Platform_Executive_Rollup_Dashboard.html` | MATCH | 9690840.0 |
@@ -121,22 +172,42 @@ machine (listed in `scripts/consistency_pending.json` with the notebook to run).
 | 4 | Loss prevented per cycle | `00_Executive_Rollup_Report/AMEX_RiskIQ_Platform_Executive_Rollup_Report.docx` | MATCH | $9.69M |
 | 4 | Loss prevented per cycle | `00_Executive_Rollup_Report/AMEX_RiskIQ_Platform_Executive_Rollup_Report.pdf` | MATCH | $9.69M |
 | 4 | Loss prevented per cycle | `00_Executive_Rollup_Report/AMEX_RiskIQ_Platform_Executive_Rollup_Workbook.xlsx` | MATCH | 9690840 |
+| 4 | Loss prevented per cycle | `00_Executive_Rollup_Report/reports/excel/ROLLUP_Executive_Report.xlsx` | MATCH | 9690840 |
+| 4 | Loss prevented per cycle | `00_Executive_Rollup_Report/reports/html/ROLLUP_Executive_Report.html` | MATCH | 9690840.0 |
+| 4 | Loss prevented per cycle | `00_Executive_Rollup_Report/reports/pdf/ROLLUP_Executive_Report.pdf` | MATCH | $9.69M |
+| 4 | Loss prevented per cycle | `00_Executive_Rollup_Report/reports/powerpoint/ROLLUP_Executive_Report.pptx` | MATCH | $9.69M |
+| 4 | Loss prevented per cycle | `00_Executive_Rollup_Report/reports/word/ROLLUP_Executive_Report.docx` | MATCH | $9.69M |
 | 4 | Loss prevented per cycle | `00_Executive_Rollup_Report/README.md` | MISSING |  |
+| 4 | Loss prevented per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/excel/P14_Executive_Report.xlsx` | MATCH | 9690840 |
 | 4 | Loss prevented per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/AMEX_Problem14_Executive_Financial_Impact_Workbook.xlsx` | MATCH | 9690840 |
 | 4 | Loss prevented per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/AMEX_Problem14_Executive_Rollup_Deck.pptx` | MATCH | $9.69M |
 | 4 | Loss prevented per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/Executive_Decision_Support_Financial_Impact_Report.docx` | MATCH | $9.69M |
 | 4 | Loss prevented per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/Executive_Decision_Support_Financial_Impact_Report.pdf` | MATCH | $9.69M |
 | 4 | Loss prevented per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/Problem14_Executive_Dashboard.html` | MATCH | 9690840.0 |
+| 4 | Loss prevented per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/html/P14_Executive_Report.html` | MATCH | 9690840.0 |
+| 4 | Loss prevented per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/pdf/P14_Executive_Report.pdf` | MATCH | 9,690,840 |
+| 4 | Loss prevented per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/powerpoint/P14_Executive_Report.pptx` | MATCH | 9,690,840 |
+| 4 | Loss prevented per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/word/P14_Executive_Report.docx` | MATCH | 9,690,840 |
 | 4 | Loss prevented per cycle | `README.md` | MATCH | $9.69M |
 | 4 | Loss prevented per cycle | `index.html` | MATCH | $9.69M |
+| 5 | Loss prevented per cycle | `05_Problem5_Early_Payment_Default_Detection/reports/excel/P05_Executive_Report.xlsx` | MATCH | $4,898,250.00 |
+| 5 | Holdout AUC (K=3) | `05_Problem5_Early_Payment_Default_Detection/reports/excel/P05_Executive_Report.xlsx` | MATCH | 0.9265 |
 | 5 | Loss prevented per cycle | `05_Problem5_Early_Payment_Default_Detection/reports/financial_impact_reporting_packaging/AMEX_Problem5_Financial_Impact_Workbook.xlsx` | MATCH | $4,898,250 |
 | 5 | Holdout AUC (K=3) | `05_Problem5_Early_Payment_Default_Detection/reports/financial_impact_reporting_packaging/AMEX_Problem5_Financial_Impact_Workbook.xlsx` | MISSING |  |
 | 5 | Loss prevented per cycle | `05_Problem5_Early_Payment_Default_Detection/reports/financial_impact_reporting_packaging/Financial_Impact_Report.docx` | MATCH | $4,898,250 |
 | 5 | Holdout AUC (K=3) | `05_Problem5_Early_Payment_Default_Detection/reports/financial_impact_reporting_packaging/Financial_Impact_Report.docx` | MISSING |  |
 | 5 | Loss prevented per cycle | `05_Problem5_Early_Payment_Default_Detection/reports/financial_impact_reporting_packaging/financial_impact_dashboard.html` | MATCH | $4,898,250 |
 | 5 | Holdout AUC (K=3) | `05_Problem5_Early_Payment_Default_Detection/reports/financial_impact_reporting_packaging/financial_impact_dashboard.html` | MISSING |  |
+| 5 | Loss prevented per cycle | `05_Problem5_Early_Payment_Default_Detection/reports/html/P05_Executive_Report.html` | MATCH | $4,898,250.00 |
+| 5 | Holdout AUC (K=3) | `05_Problem5_Early_Payment_Default_Detection/reports/html/P05_Executive_Report.html` | MATCH | 0.9265 |
+| 5 | Loss prevented per cycle | `05_Problem5_Early_Payment_Default_Detection/reports/pdf/P05_Executive_Report.pdf` | MATCH | $4,898,250.00 |
+| 5 | Holdout AUC (K=3) | `05_Problem5_Early_Payment_Default_Detection/reports/pdf/P05_Executive_Report.pdf` | MATCH | 0.9265 |
+| 5 | Loss prevented per cycle | `05_Problem5_Early_Payment_Default_Detection/reports/powerpoint/P05_Executive_Report.pptx` | MATCH | $4,898,250.00 |
+| 5 | Holdout AUC (K=3) | `05_Problem5_Early_Payment_Default_Detection/reports/powerpoint/P05_Executive_Report.pptx` | MATCH | 0.9265 |
 | 5 | Loss prevented per cycle | `05_Problem5_Early_Payment_Default_Detection/reports/validation_deployment/Early_Default_Validation_Deployment_Report.docx` | MISSING |  |
 | 5 | Holdout AUC (K=3) | `05_Problem5_Early_Payment_Default_Detection/reports/validation_deployment/Early_Default_Validation_Deployment_Report.docx` | MATCH | 0.9265 |
+| 5 | Loss prevented per cycle | `05_Problem5_Early_Payment_Default_Detection/reports/word/P05_Executive_Report.docx` | MATCH | $4,898,250.00 |
+| 5 | Holdout AUC (K=3) | `05_Problem5_Early_Payment_Default_Detection/reports/word/P05_Executive_Report.docx` | MATCH | 0.9265 |
 | 5 | Loss prevented per cycle | `05_Problem5_Early_Payment_Default_Detection/README.md` | MATCH | $4,898,250 |
 | 5 | Holdout AUC (K=3) | `05_Problem5_Early_Payment_Default_Detection/README.md` | MATCH | 0.9265 |
 | 5 | Loss prevented per cycle | `05_Problem5_Early_Payment_Default_Detection/MODEL_CARD.md` | MISSING |  |
@@ -146,22 +217,42 @@ machine (listed in `scripts/consistency_pending.json` with the notebook to run).
 | 5 | Loss prevented per cycle | `00_Executive_Rollup_Report/AMEX_RiskIQ_Platform_Executive_Rollup_Report.docx` | MATCH | $4.90M |
 | 5 | Loss prevented per cycle | `00_Executive_Rollup_Report/AMEX_RiskIQ_Platform_Executive_Rollup_Report.pdf` | MATCH | $4.90M |
 | 5 | Loss prevented per cycle | `00_Executive_Rollup_Report/AMEX_RiskIQ_Platform_Executive_Rollup_Workbook.xlsx` | MATCH | 4898250 |
+| 5 | Loss prevented per cycle | `00_Executive_Rollup_Report/reports/excel/ROLLUP_Executive_Report.xlsx` | MATCH | 4898250 |
+| 5 | Loss prevented per cycle | `00_Executive_Rollup_Report/reports/html/ROLLUP_Executive_Report.html` | MATCH | 4898250.0 |
+| 5 | Loss prevented per cycle | `00_Executive_Rollup_Report/reports/pdf/ROLLUP_Executive_Report.pdf` | MATCH | $4.90M |
+| 5 | Loss prevented per cycle | `00_Executive_Rollup_Report/reports/powerpoint/ROLLUP_Executive_Report.pptx` | MATCH | $4.90M |
+| 5 | Loss prevented per cycle | `00_Executive_Rollup_Report/reports/word/ROLLUP_Executive_Report.docx` | MATCH | $4.90M |
 | 5 | Loss prevented per cycle | `00_Executive_Rollup_Report/README.md` | MISSING |  |
+| 5 | Loss prevented per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/excel/P14_Executive_Report.xlsx` | MATCH | 4898250 |
 | 5 | Loss prevented per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/AMEX_Problem14_Executive_Financial_Impact_Workbook.xlsx` | MATCH | 4898250 |
 | 5 | Loss prevented per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/AMEX_Problem14_Executive_Rollup_Deck.pptx` | MATCH | $4.90M |
 | 5 | Loss prevented per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/Executive_Decision_Support_Financial_Impact_Report.docx` | MATCH | $4.90M |
 | 5 | Loss prevented per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/Executive_Decision_Support_Financial_Impact_Report.pdf` | MATCH | $4.90M |
 | 5 | Loss prevented per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/Problem14_Executive_Dashboard.html` | MATCH | 4898250.0 |
+| 5 | Loss prevented per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/html/P14_Executive_Report.html` | MATCH | 4898250.0 |
+| 5 | Loss prevented per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/pdf/P14_Executive_Report.pdf` | MATCH | 4,898,250 |
+| 5 | Loss prevented per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/powerpoint/P14_Executive_Report.pptx` | MATCH | 4,898,250 |
+| 5 | Loss prevented per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/word/P14_Executive_Report.docx` | MATCH | 4,898,250 |
 | 5 | Loss prevented per cycle | `README.md` | MATCH | $4.90M |
 | 5 | Loss prevented per cycle | `index.html` | MATCH | $4.90M |
+| 6 | Net benefit per cycle | `06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/excel/P06_Executive_Report.xlsx` | MATCH | $8,491,170.00 |
+| 6 | Holdout AUC (W=3) | `06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/excel/P06_Executive_Report.xlsx` | MATCH | 0.9541 |
 | 6 | Net benefit per cycle | `06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/financial_impact_reporting_packaging/AMEX_Problem6_Financial_Impact_Workbook.xlsx` | MATCH | $8,491,170 |
 | 6 | Holdout AUC (W=3) | `06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/financial_impact_reporting_packaging/AMEX_Problem6_Financial_Impact_Workbook.xlsx` | MATCH | 0.95 |
 | 6 | Net benefit per cycle | `06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/financial_impact_reporting_packaging/Financial_Impact_Report.docx` | MATCH | $8,491,170 |
 | 6 | Holdout AUC (W=3) | `06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/financial_impact_reporting_packaging/Financial_Impact_Report.docx` | MATCH | 0.95 |
 | 6 | Net benefit per cycle | `06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/financial_impact_reporting_packaging/financial_impact_dashboard.html` | MATCH | $8,491,170 |
 | 6 | Holdout AUC (W=3) | `06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/financial_impact_reporting_packaging/financial_impact_dashboard.html` | MATCH | 0.95 |
+| 6 | Net benefit per cycle | `06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/html/P06_Executive_Report.html` | MATCH | $8,491,170.00 |
+| 6 | Holdout AUC (W=3) | `06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/html/P06_Executive_Report.html` | MATCH | 0.9541 |
+| 6 | Net benefit per cycle | `06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/pdf/P06_Executive_Report.pdf` | MATCH | $8,491,170.00 |
+| 6 | Holdout AUC (W=3) | `06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/pdf/P06_Executive_Report.pdf` | MATCH | 0.9541 |
+| 6 | Net benefit per cycle | `06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/powerpoint/P06_Executive_Report.pptx` | MATCH | $8,491,170.00 |
+| 6 | Holdout AUC (W=3) | `06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/powerpoint/P06_Executive_Report.pptx` | MATCH | 0.9541 |
 | 6 | Net benefit per cycle | `06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/validation_deployment/Dynamic_Behavioral_Validation_Deployment_Report.docx` | MISSING |  |
 | 6 | Holdout AUC (W=3) | `06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/validation_deployment/Dynamic_Behavioral_Validation_Deployment_Report.docx` | MATCH | 0.9541 |
+| 6 | Net benefit per cycle | `06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/word/P06_Executive_Report.docx` | MATCH | $8,491,170.00 |
+| 6 | Holdout AUC (W=3) | `06_Problem6_Dynamic_Behavioral_Credit_Scoring/reports/word/P06_Executive_Report.docx` | MATCH | 0.9541 |
 | 6 | Net benefit per cycle | `06_Problem6_Dynamic_Behavioral_Credit_Scoring/README.md` | MISSING |  |
 | 6 | Holdout AUC (W=3) | `06_Problem6_Dynamic_Behavioral_Credit_Scoring/README.md` | MATCH | 0.9541 |
 | 6 | Net benefit per cycle | `06_Problem6_Dynamic_Behavioral_Credit_Scoring/MODEL_CARD.md` | MISSING |  |
@@ -171,22 +262,42 @@ machine (listed in `scripts/consistency_pending.json` with the notebook to run).
 | 6 | Net benefit per cycle | `00_Executive_Rollup_Report/AMEX_RiskIQ_Platform_Executive_Rollup_Report.docx` | MATCH | $8.49M |
 | 6 | Net benefit per cycle | `00_Executive_Rollup_Report/AMEX_RiskIQ_Platform_Executive_Rollup_Report.pdf` | MATCH | $8.49M |
 | 6 | Net benefit per cycle | `00_Executive_Rollup_Report/AMEX_RiskIQ_Platform_Executive_Rollup_Workbook.xlsx` | MATCH | 8491170 |
+| 6 | Net benefit per cycle | `00_Executive_Rollup_Report/reports/excel/ROLLUP_Executive_Report.xlsx` | MATCH | 8491170 |
+| 6 | Net benefit per cycle | `00_Executive_Rollup_Report/reports/html/ROLLUP_Executive_Report.html` | MATCH | 8491170.0 |
+| 6 | Net benefit per cycle | `00_Executive_Rollup_Report/reports/pdf/ROLLUP_Executive_Report.pdf` | MATCH | $8.49M |
+| 6 | Net benefit per cycle | `00_Executive_Rollup_Report/reports/powerpoint/ROLLUP_Executive_Report.pptx` | MATCH | $8.49M |
+| 6 | Net benefit per cycle | `00_Executive_Rollup_Report/reports/word/ROLLUP_Executive_Report.docx` | MATCH | $8.49M |
 | 6 | Net benefit per cycle | `00_Executive_Rollup_Report/README.md` | MISSING |  |
+| 6 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/excel/P14_Executive_Report.xlsx` | MATCH | 8491170 |
 | 6 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/AMEX_Problem14_Executive_Financial_Impact_Workbook.xlsx` | MATCH | 8491170 |
 | 6 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/AMEX_Problem14_Executive_Rollup_Deck.pptx` | MATCH | $8.49M |
 | 6 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/Executive_Decision_Support_Financial_Impact_Report.docx` | MATCH | $8.49M |
 | 6 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/Executive_Decision_Support_Financial_Impact_Report.pdf` | MATCH | $8.49M |
 | 6 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/Problem14_Executive_Dashboard.html` | MATCH | 8491170.0 |
+| 6 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/html/P14_Executive_Report.html` | MATCH | 8491170.0 |
+| 6 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/pdf/P14_Executive_Report.pdf` | MATCH | 8,491,170 |
+| 6 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/powerpoint/P14_Executive_Report.pptx` | MATCH | 8,491,170 |
+| 6 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/word/P14_Executive_Report.docx` | MATCH | 8,491,170 |
 | 6 | Net benefit per cycle | `README.md` | MATCH | $8.49M |
 | 6 | Net benefit per cycle | `index.html` | MATCH | $8.49M |
+| 7 | Net benefit per cycle | `07_Problem7_Early_Warning_System/reports/excel/P07_Executive_Report.xlsx` | MATCH | $2,912,145.00 |
+| 7 | Default-rate lift | `07_Problem7_Early_Warning_System/reports/excel/P07_Executive_Report.xlsx` | MATCH | 1.67x |
 | 7 | Net benefit per cycle | `07_Problem7_Early_Warning_System/reports/financial_impact_reporting_packaging/AMEX_Problem7_Financial_Impact_Workbook.xlsx` | MATCH | $2,912,145 |
 | 7 | Default-rate lift | `07_Problem7_Early_Warning_System/reports/financial_impact_reporting_packaging/AMEX_Problem7_Financial_Impact_Workbook.xlsx` | MATCH | 1.67x |
 | 7 | Net benefit per cycle | `07_Problem7_Early_Warning_System/reports/financial_impact_reporting_packaging/Early_Warning_Financial_Impact_Report.docx` | MATCH | $2,912,145 |
 | 7 | Default-rate lift | `07_Problem7_Early_Warning_System/reports/financial_impact_reporting_packaging/Early_Warning_Financial_Impact_Report.docx` | MATCH | 1.67x |
 | 7 | Net benefit per cycle | `07_Problem7_Early_Warning_System/reports/financial_impact_reporting_packaging/early_warning_financial_impact_dashboard.html` | MATCH | $2,912,145 |
 | 7 | Default-rate lift | `07_Problem7_Early_Warning_System/reports/financial_impact_reporting_packaging/early_warning_financial_impact_dashboard.html` | MATCH | 1.67x |
+| 7 | Net benefit per cycle | `07_Problem7_Early_Warning_System/reports/html/P07_Executive_Report.html` | MATCH | $2,912,145.00 |
+| 7 | Default-rate lift | `07_Problem7_Early_Warning_System/reports/html/P07_Executive_Report.html` | MATCH | 1.67x |
+| 7 | Net benefit per cycle | `07_Problem7_Early_Warning_System/reports/pdf/P07_Executive_Report.pdf` | MATCH | $2,912,145.00 |
+| 7 | Default-rate lift | `07_Problem7_Early_Warning_System/reports/pdf/P07_Executive_Report.pdf` | MATCH | 1.67x |
+| 7 | Net benefit per cycle | `07_Problem7_Early_Warning_System/reports/powerpoint/P07_Executive_Report.pptx` | MATCH | $2,912,145.00 |
+| 7 | Default-rate lift | `07_Problem7_Early_Warning_System/reports/powerpoint/P07_Executive_Report.pptx` | MATCH | 1.67x |
 | 7 | Net benefit per cycle | `07_Problem7_Early_Warning_System/reports/validation_deployment/Early_Warning_Validation_Deployment_Report.docx` | MISSING |  |
 | 7 | Default-rate lift | `07_Problem7_Early_Warning_System/reports/validation_deployment/Early_Warning_Validation_Deployment_Report.docx` | MATCH | 1.67 |
+| 7 | Net benefit per cycle | `07_Problem7_Early_Warning_System/reports/word/P07_Executive_Report.docx` | MATCH | $2,912,145.00 |
+| 7 | Default-rate lift | `07_Problem7_Early_Warning_System/reports/word/P07_Executive_Report.docx` | MATCH | 1.67x |
 | 7 | Net benefit per cycle | `07_Problem7_Early_Warning_System/README.md` | MATCH | $2,912,145 |
 | 7 | Default-rate lift | `07_Problem7_Early_Warning_System/README.md` | MATCH | 1.67x |
 | 7 | Net benefit per cycle | `07_Problem7_Early_Warning_System/MODEL_CARD.md` | MATCH | $2,912,145 |
@@ -196,18 +307,33 @@ machine (listed in `scripts/consistency_pending.json` with the notebook to run).
 | 7 | Net benefit per cycle | `00_Executive_Rollup_Report/AMEX_RiskIQ_Platform_Executive_Rollup_Report.docx` | MATCH | $2.91M |
 | 7 | Net benefit per cycle | `00_Executive_Rollup_Report/AMEX_RiskIQ_Platform_Executive_Rollup_Report.pdf` | MATCH | $2.91M |
 | 7 | Net benefit per cycle | `00_Executive_Rollup_Report/AMEX_RiskIQ_Platform_Executive_Rollup_Workbook.xlsx` | MATCH | 2912145 |
+| 7 | Net benefit per cycle | `00_Executive_Rollup_Report/reports/excel/ROLLUP_Executive_Report.xlsx` | MATCH | 2912145 |
+| 7 | Net benefit per cycle | `00_Executive_Rollup_Report/reports/html/ROLLUP_Executive_Report.html` | MATCH | 2912145.0 |
+| 7 | Net benefit per cycle | `00_Executive_Rollup_Report/reports/pdf/ROLLUP_Executive_Report.pdf` | MATCH | $2.91M |
+| 7 | Net benefit per cycle | `00_Executive_Rollup_Report/reports/powerpoint/ROLLUP_Executive_Report.pptx` | MATCH | $2.91M |
+| 7 | Net benefit per cycle | `00_Executive_Rollup_Report/reports/word/ROLLUP_Executive_Report.docx` | MATCH | $2.91M |
 | 7 | Net benefit per cycle | `00_Executive_Rollup_Report/README.md` | MISSING |  |
+| 7 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/excel/P14_Executive_Report.xlsx` | MATCH | 2912145 |
 | 7 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/AMEX_Problem14_Executive_Financial_Impact_Workbook.xlsx` | MATCH | 2912145 |
 | 7 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/AMEX_Problem14_Executive_Rollup_Deck.pptx` | MATCH | $2.91M |
 | 7 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/Executive_Decision_Support_Financial_Impact_Report.docx` | MATCH | $2.91M |
 | 7 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/Executive_Decision_Support_Financial_Impact_Report.pdf` | MATCH | $2.91M |
 | 7 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/Problem14_Executive_Dashboard.html` | MATCH | 2912145.0 |
+| 7 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/html/P14_Executive_Report.html` | MATCH | 2912145.0 |
+| 7 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/pdf/P14_Executive_Report.pdf` | MATCH | 2,912,145 |
+| 7 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/powerpoint/P14_Executive_Report.pptx` | MATCH | 2,912,145 |
+| 7 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/word/P14_Executive_Report.docx` | MATCH | 2,912,145 |
 | 7 | Net benefit per cycle | `README.md` | MATCH | $2.91M |
 | 7 | Net benefit per cycle | `index.html` | MATCH | $2.91M |
+| 8 | Net benefit per cycle | `08_Problem8_Roll_Rate_Modeling/reports/excel/P08_Executive_Report.xlsx` | MATCH | $315,820.00 |
 | 8 | Net benefit per cycle | `08_Problem8_Roll_Rate_Modeling/reports/financial_impact_reporting_packaging/AMEX_Problem8_Financial_Impact_Workbook.xlsx` | MATCH | $315,820 |
 | 8 | Net benefit per cycle | `08_Problem8_Roll_Rate_Modeling/reports/financial_impact_reporting_packaging/Roll_Rate_Financial_Impact_Report.docx` | MATCH | $315,820 |
 | 8 | Net benefit per cycle | `08_Problem8_Roll_Rate_Modeling/reports/financial_impact_reporting_packaging/roll_rate_financial_impact_dashboard.html` | MATCH | $315,820 |
+| 8 | Net benefit per cycle | `08_Problem8_Roll_Rate_Modeling/reports/html/P08_Executive_Report.html` | MATCH | $315,820.00 |
+| 8 | Net benefit per cycle | `08_Problem8_Roll_Rate_Modeling/reports/pdf/P08_Executive_Report.pdf` | MATCH | $315,820.00 |
+| 8 | Net benefit per cycle | `08_Problem8_Roll_Rate_Modeling/reports/powerpoint/P08_Executive_Report.pptx` | MATCH | $315,820.00 |
 | 8 | Net benefit per cycle | `08_Problem8_Roll_Rate_Modeling/reports/validation_deployment/Roll_Rate_Validation_Deployment_Report.docx` | MISSING |  |
+| 8 | Net benefit per cycle | `08_Problem8_Roll_Rate_Modeling/reports/word/P08_Executive_Report.docx` | MATCH | $315,820.00 |
 | 8 | Net benefit per cycle | `08_Problem8_Roll_Rate_Modeling/README.md` | MATCH | $315,820 |
 | 8 | Net benefit per cycle | `08_Problem8_Roll_Rate_Modeling/MODEL_CARD.md` | MISSING |  |
 | 8 | Net benefit per cycle | `00_Executive_Rollup_Report/AMEX_RiskIQ_Platform_Executive_Rollup_Dashboard.html` | MATCH | 315820.0 |
@@ -215,20 +341,40 @@ machine (listed in `scripts/consistency_pending.json` with the notebook to run).
 | 8 | Net benefit per cycle | `00_Executive_Rollup_Report/AMEX_RiskIQ_Platform_Executive_Rollup_Report.docx` | MATCH | $315.82K |
 | 8 | Net benefit per cycle | `00_Executive_Rollup_Report/AMEX_RiskIQ_Platform_Executive_Rollup_Report.pdf` | MATCH | $315.82K |
 | 8 | Net benefit per cycle | `00_Executive_Rollup_Report/AMEX_RiskIQ_Platform_Executive_Rollup_Workbook.xlsx` | MATCH | 315820 |
+| 8 | Net benefit per cycle | `00_Executive_Rollup_Report/reports/excel/ROLLUP_Executive_Report.xlsx` | MATCH | 315820 |
+| 8 | Net benefit per cycle | `00_Executive_Rollup_Report/reports/html/ROLLUP_Executive_Report.html` | MATCH | 315820.0 |
+| 8 | Net benefit per cycle | `00_Executive_Rollup_Report/reports/pdf/ROLLUP_Executive_Report.pdf` | MATCH | $315.8K |
+| 8 | Net benefit per cycle | `00_Executive_Rollup_Report/reports/powerpoint/ROLLUP_Executive_Report.pptx` | MATCH | $315.8K |
+| 8 | Net benefit per cycle | `00_Executive_Rollup_Report/reports/word/ROLLUP_Executive_Report.docx` | MATCH | $315.8K |
 | 8 | Net benefit per cycle | `00_Executive_Rollup_Report/README.md` | MISSING |  |
+| 8 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/excel/P14_Executive_Report.xlsx` | MATCH | 315820 |
 | 8 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/AMEX_Problem14_Executive_Financial_Impact_Workbook.xlsx` | MATCH | 315820 |
 | 8 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/AMEX_Problem14_Executive_Rollup_Deck.pptx` | MATCH | $315.82K |
 | 8 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/Executive_Decision_Support_Financial_Impact_Report.docx` | MATCH | $315.82K |
 | 8 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/Executive_Decision_Support_Financial_Impact_Report.pdf` | MATCH | $315.82K |
 | 8 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/Problem14_Executive_Dashboard.html` | MATCH | 315820.0 |
+| 8 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/html/P14_Executive_Report.html` | MATCH | 315820.0 |
+| 8 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/pdf/P14_Executive_Report.pdf` | MATCH | 315,820 |
+| 8 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/powerpoint/P14_Executive_Report.pptx` | MATCH | 315,820 |
+| 8 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/word/P14_Executive_Report.docx` | MATCH | 315,820 |
 | 8 | Net benefit per cycle | `README.md` | MATCH | $315.8K |
 | 8 | Net benefit per cycle | `index.html` | MATCH | $315.8K |
+| 9 | Net benefit per cycle | `09_Problem9_Collections_Optimization/reports/excel/P09_Executive_Report.xlsx` | MATCH | $341,908,210.00 |
+| 9 | Propensity model ROC-AUC | `09_Problem9_Collections_Optimization/reports/excel/P09_Executive_Report.xlsx` | MATCH | 0.8236 |
 | 9 | Net benefit per cycle | `09_Problem9_Collections_Optimization/reports/financial_impact_reporting_packaging/AMEX_Problem9_Financial_Impact_Workbook.xlsx` | MATCH | $341,908,210 |
 | 9 | Propensity model ROC-AUC | `09_Problem9_Collections_Optimization/reports/financial_impact_reporting_packaging/AMEX_Problem9_Financial_Impact_Workbook.xlsx` | MATCH | 0.8236 |
 | 9 | Net benefit per cycle | `09_Problem9_Collections_Optimization/reports/financial_impact_reporting_packaging/Collections_Optimization_Financial_Impact_Report.docx` | MATCH | $341,908,210 |
 | 9 | Propensity model ROC-AUC | `09_Problem9_Collections_Optimization/reports/financial_impact_reporting_packaging/Collections_Optimization_Financial_Impact_Report.docx` | MATCH | 0.8236 |
 | 9 | Net benefit per cycle | `09_Problem9_Collections_Optimization/reports/financial_impact_reporting_packaging/collections_optimization_financial_impact_dashboard.html` | MATCH | $341,908,210 |
 | 9 | Propensity model ROC-AUC | `09_Problem9_Collections_Optimization/reports/financial_impact_reporting_packaging/collections_optimization_financial_impact_dashboard.html` | MATCH | 0.8236 |
+| 9 | Net benefit per cycle | `09_Problem9_Collections_Optimization/reports/html/P09_Executive_Report.html` | MATCH | $341,908,210.00 |
+| 9 | Propensity model ROC-AUC | `09_Problem9_Collections_Optimization/reports/html/P09_Executive_Report.html` | MATCH | 0.8236 |
+| 9 | Net benefit per cycle | `09_Problem9_Collections_Optimization/reports/pdf/P09_Executive_Report.pdf` | MATCH | $341,908,210.00 |
+| 9 | Propensity model ROC-AUC | `09_Problem9_Collections_Optimization/reports/pdf/P09_Executive_Report.pdf` | MATCH | 0.8236 |
+| 9 | Net benefit per cycle | `09_Problem9_Collections_Optimization/reports/powerpoint/P09_Executive_Report.pptx` | MATCH | $341,908,210.00 |
+| 9 | Propensity model ROC-AUC | `09_Problem9_Collections_Optimization/reports/powerpoint/P09_Executive_Report.pptx` | MATCH | 0.8236 |
+| 9 | Net benefit per cycle | `09_Problem9_Collections_Optimization/reports/word/P09_Executive_Report.docx` | MATCH | $341,908,210.00 |
+| 9 | Propensity model ROC-AUC | `09_Problem9_Collections_Optimization/reports/word/P09_Executive_Report.docx` | MATCH | 0.8236 |
 | 9 | Net benefit per cycle | `09_Problem9_Collections_Optimization/README.md` | MATCH | $341,908,210 |
 | 9 | Propensity model ROC-AUC | `09_Problem9_Collections_Optimization/README.md` | MATCH | 0.8236 |
 | 9 | Net benefit per cycle | `09_Problem9_Collections_Optimization/MODEL_CARD.md` | MISSING |  |
@@ -238,20 +384,40 @@ machine (listed in `scripts/consistency_pending.json` with the notebook to run).
 | 9 | Net benefit per cycle | `00_Executive_Rollup_Report/AMEX_RiskIQ_Platform_Executive_Rollup_Report.docx` | MATCH | $341.91M |
 | 9 | Net benefit per cycle | `00_Executive_Rollup_Report/AMEX_RiskIQ_Platform_Executive_Rollup_Report.pdf` | MATCH | $341.91M |
 | 9 | Net benefit per cycle | `00_Executive_Rollup_Report/AMEX_RiskIQ_Platform_Executive_Rollup_Workbook.xlsx` | MATCH | 341908210 |
+| 9 | Net benefit per cycle | `00_Executive_Rollup_Report/reports/excel/ROLLUP_Executive_Report.xlsx` | MATCH | 341908210 |
+| 9 | Net benefit per cycle | `00_Executive_Rollup_Report/reports/html/ROLLUP_Executive_Report.html` | MATCH | 341908210.0 |
+| 9 | Net benefit per cycle | `00_Executive_Rollup_Report/reports/pdf/ROLLUP_Executive_Report.pdf` | MATCH | $341.91M |
+| 9 | Net benefit per cycle | `00_Executive_Rollup_Report/reports/powerpoint/ROLLUP_Executive_Report.pptx` | MATCH | $341.91M |
+| 9 | Net benefit per cycle | `00_Executive_Rollup_Report/reports/word/ROLLUP_Executive_Report.docx` | MATCH | $341.91M |
 | 9 | Net benefit per cycle | `00_Executive_Rollup_Report/README.md` | MISSING |  |
+| 9 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/excel/P14_Executive_Report.xlsx` | MATCH | 341908210 |
 | 9 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/AMEX_Problem14_Executive_Financial_Impact_Workbook.xlsx` | MATCH | 341908210 |
 | 9 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/AMEX_Problem14_Executive_Rollup_Deck.pptx` | MATCH | $341.91M |
 | 9 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/Executive_Decision_Support_Financial_Impact_Report.docx` | MATCH | $341.91M |
 | 9 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/Executive_Decision_Support_Financial_Impact_Report.pdf` | MATCH | $341.91M |
 | 9 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/Problem14_Executive_Dashboard.html` | MATCH | 341908210.0 |
+| 9 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/html/P14_Executive_Report.html` | MATCH | 341908210.0 |
+| 9 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/pdf/P14_Executive_Report.pdf` | MATCH | 341,908,210 |
+| 9 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/powerpoint/P14_Executive_Report.pptx` | MATCH | 341,908,210 |
+| 9 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/word/P14_Executive_Report.docx` | MATCH | 341,908,210 |
 | 9 | Net benefit per cycle | `README.md` | MATCH | $341.91M |
 | 9 | Net benefit per cycle | `index.html` | MATCH | $341.91M |
+| 10 | Net benefit per cycle | `10_Problem10_Credit_Line_Management/reports/excel/P10_Executive_Report.xlsx` | MATCH | $2,206,596.12 |
+| 10 | Gross annual value (= per cycle x 12) | `10_Problem10_Credit_Line_Management/reports/excel/P10_Executive_Report.xlsx` | MISSING |  |
 | 10 | Net benefit per cycle | `10_Problem10_Credit_Line_Management/reports/financial_impact_reporting_packaging/AMEX_Problem10_Financial_Impact_Workbook.xlsx` | MISSING |  |
 | 10 | Gross annual value (= per cycle x 12) | `10_Problem10_Credit_Line_Management/reports/financial_impact_reporting_packaging/AMEX_Problem10_Financial_Impact_Workbook.xlsx` | MATCH | $26,479,153 |
 | 10 | Net benefit per cycle | `10_Problem10_Credit_Line_Management/reports/financial_impact_reporting_packaging/Credit_Line_Management_Financial_Impact_Report.docx` | MISSING |  |
 | 10 | Gross annual value (= per cycle x 12) | `10_Problem10_Credit_Line_Management/reports/financial_impact_reporting_packaging/Credit_Line_Management_Financial_Impact_Report.docx` | MATCH | $26,479,153 |
 | 10 | Net benefit per cycle | `10_Problem10_Credit_Line_Management/reports/financial_impact_reporting_packaging/credit_line_management_financial_impact_dashboard.html` | MISSING |  |
 | 10 | Gross annual value (= per cycle x 12) | `10_Problem10_Credit_Line_Management/reports/financial_impact_reporting_packaging/credit_line_management_financial_impact_dashboard.html` | MATCH | 26479153 |
+| 10 | Net benefit per cycle | `10_Problem10_Credit_Line_Management/reports/html/P10_Executive_Report.html` | MATCH | $2,206,596.12 |
+| 10 | Gross annual value (= per cycle x 12) | `10_Problem10_Credit_Line_Management/reports/html/P10_Executive_Report.html` | MISSING |  |
+| 10 | Net benefit per cycle | `10_Problem10_Credit_Line_Management/reports/pdf/P10_Executive_Report.pdf` | MATCH | $2,206,596.12 |
+| 10 | Gross annual value (= per cycle x 12) | `10_Problem10_Credit_Line_Management/reports/pdf/P10_Executive_Report.pdf` | MISSING |  |
+| 10 | Net benefit per cycle | `10_Problem10_Credit_Line_Management/reports/powerpoint/P10_Executive_Report.pptx` | MATCH | $2,206,596.12 |
+| 10 | Gross annual value (= per cycle x 12) | `10_Problem10_Credit_Line_Management/reports/powerpoint/P10_Executive_Report.pptx` | MISSING |  |
+| 10 | Net benefit per cycle | `10_Problem10_Credit_Line_Management/reports/word/P10_Executive_Report.docx` | MATCH | $2,206,596.12 |
+| 10 | Gross annual value (= per cycle x 12) | `10_Problem10_Credit_Line_Management/reports/word/P10_Executive_Report.docx` | MISSING |  |
 | 10 | Net benefit per cycle | `10_Problem10_Credit_Line_Management/README.md` | MATCH | $2,206,596.12 |
 | 10 | Gross annual value (= per cycle x 12) | `10_Problem10_Credit_Line_Management/README.md` | MISSING |  |
 | 10 | Net benefit per cycle | `10_Problem10_Credit_Line_Management/MODEL_CARD.md` | MATCH | $2,206,596.12 |
@@ -261,18 +427,33 @@ machine (listed in `scripts/consistency_pending.json` with the notebook to run).
 | 10 | Net benefit per cycle | `00_Executive_Rollup_Report/AMEX_RiskIQ_Platform_Executive_Rollup_Report.docx` | MATCH | $2.21M |
 | 10 | Net benefit per cycle | `00_Executive_Rollup_Report/AMEX_RiskIQ_Platform_Executive_Rollup_Report.pdf` | MATCH | $2.21M |
 | 10 | Net benefit per cycle | `00_Executive_Rollup_Report/AMEX_RiskIQ_Platform_Executive_Rollup_Workbook.xlsx` | MATCH | 2206596.12 |
+| 10 | Net benefit per cycle | `00_Executive_Rollup_Report/reports/excel/ROLLUP_Executive_Report.xlsx` | MATCH | 2206596.12 |
+| 10 | Net benefit per cycle | `00_Executive_Rollup_Report/reports/html/ROLLUP_Executive_Report.html` | MATCH | 2206596.12 |
+| 10 | Net benefit per cycle | `00_Executive_Rollup_Report/reports/pdf/ROLLUP_Executive_Report.pdf` | MATCH | $2.21M |
+| 10 | Net benefit per cycle | `00_Executive_Rollup_Report/reports/powerpoint/ROLLUP_Executive_Report.pptx` | MATCH | $2.21M |
+| 10 | Net benefit per cycle | `00_Executive_Rollup_Report/reports/word/ROLLUP_Executive_Report.docx` | MATCH | $2.21M |
 | 10 | Net benefit per cycle | `00_Executive_Rollup_Report/README.md` | MISSING |  |
+| 10 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/excel/P14_Executive_Report.xlsx` | MATCH | 2206596.12 |
 | 10 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/AMEX_Problem14_Executive_Financial_Impact_Workbook.xlsx` | MATCH | 2206596.12 |
 | 10 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/AMEX_Problem14_Executive_Rollup_Deck.pptx` | MATCH | $2.21M |
 | 10 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/Executive_Decision_Support_Financial_Impact_Report.docx` | MATCH | $2.21M |
 | 10 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/Executive_Decision_Support_Financial_Impact_Report.pdf` | MATCH | $2.21M |
 | 10 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/Problem14_Executive_Dashboard.html` | MATCH | 2206596.12 |
+| 10 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/html/P14_Executive_Report.html` | MATCH | 2206596.12 |
+| 10 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/pdf/P14_Executive_Report.pdf` | MATCH | 2,206,596 |
+| 10 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/powerpoint/P14_Executive_Report.pptx` | MATCH | 2,206,596 |
+| 10 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/word/P14_Executive_Report.docx` | MATCH | 2,206,596 |
 | 10 | Net benefit per cycle | `README.md` | MATCH | $2.21M |
 | 10 | Net benefit per cycle | `index.html` | MATCH | $2.21M |
+| 11 | Net benefit per cycle | `11_Problem11_Real_Time_Portfolio_Monitoring/reports/excel/P11_Executive_Report.xlsx` | MATCH | $2,374,108.15 |
 | 11 | Net benefit per cycle | `11_Problem11_Real_Time_Portfolio_Monitoring/reports/financial_impact_reporting_packaging/AMEX_Problem11_Financial_Impact_Workbook.xlsx` | MATCH | $2,374,108 |
 | 11 | Net benefit per cycle | `11_Problem11_Real_Time_Portfolio_Monitoring/reports/financial_impact_reporting_packaging/Real_Time_Portfolio_Monitoring_Financial_Impact_Report.docx` | MATCH | $2,374,108 |
 | 11 | Net benefit per cycle | `11_Problem11_Real_Time_Portfolio_Monitoring/reports/financial_impact_reporting_packaging/real_time_portfolio_monitoring_ops_dashboard.html` | MATCH | $2,374,108 |
+| 11 | Net benefit per cycle | `11_Problem11_Real_Time_Portfolio_Monitoring/reports/html/P11_Executive_Report.html` | MATCH | $2,374,108.15 |
+| 11 | Net benefit per cycle | `11_Problem11_Real_Time_Portfolio_Monitoring/reports/pdf/P11_Executive_Report.pdf` | MATCH | $2,374,108.15 |
+| 11 | Net benefit per cycle | `11_Problem11_Real_Time_Portfolio_Monitoring/reports/powerpoint/P11_Executive_Report.pptx` | MATCH | $2,374,108.15 |
 | 11 | Net benefit per cycle | `11_Problem11_Real_Time_Portfolio_Monitoring/reports/validation_deployment/Real_Time_Portfolio_Monitoring_Validation_Deployment_Report.docx` | MISSING |  |
+| 11 | Net benefit per cycle | `11_Problem11_Real_Time_Portfolio_Monitoring/reports/word/P11_Executive_Report.docx` | MATCH | $2,374,108.15 |
 | 11 | Net benefit per cycle | `11_Problem11_Real_Time_Portfolio_Monitoring/README.md` | MISSING |  |
 | 11 | Net benefit per cycle | `11_Problem11_Real_Time_Portfolio_Monitoring/MODEL_CARD.md` | MISSING |  |
 | 11 | Net benefit per cycle | `00_Executive_Rollup_Report/AMEX_RiskIQ_Platform_Executive_Rollup_Dashboard.html` | MATCH | 2374108.15 |
@@ -280,20 +461,40 @@ machine (listed in `scripts/consistency_pending.json` with the notebook to run).
 | 11 | Net benefit per cycle | `00_Executive_Rollup_Report/AMEX_RiskIQ_Platform_Executive_Rollup_Report.docx` | MATCH | $2.37M |
 | 11 | Net benefit per cycle | `00_Executive_Rollup_Report/AMEX_RiskIQ_Platform_Executive_Rollup_Report.pdf` | MATCH | $2.37M |
 | 11 | Net benefit per cycle | `00_Executive_Rollup_Report/AMEX_RiskIQ_Platform_Executive_Rollup_Workbook.xlsx` | MATCH | 2374108.15 |
+| 11 | Net benefit per cycle | `00_Executive_Rollup_Report/reports/excel/ROLLUP_Executive_Report.xlsx` | MATCH | 2374108.15 |
+| 11 | Net benefit per cycle | `00_Executive_Rollup_Report/reports/html/ROLLUP_Executive_Report.html` | MATCH | 2374108.15 |
+| 11 | Net benefit per cycle | `00_Executive_Rollup_Report/reports/pdf/ROLLUP_Executive_Report.pdf` | MATCH | $2.37M |
+| 11 | Net benefit per cycle | `00_Executive_Rollup_Report/reports/powerpoint/ROLLUP_Executive_Report.pptx` | MATCH | $2.37M |
+| 11 | Net benefit per cycle | `00_Executive_Rollup_Report/reports/word/ROLLUP_Executive_Report.docx` | MATCH | $2.37M |
 | 11 | Net benefit per cycle | `00_Executive_Rollup_Report/README.md` | MISSING |  |
+| 11 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/excel/P14_Executive_Report.xlsx` | MATCH | 2374108.15 |
 | 11 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/AMEX_Problem14_Executive_Financial_Impact_Workbook.xlsx` | MATCH | 2374108.15 |
 | 11 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/AMEX_Problem14_Executive_Rollup_Deck.pptx` | MATCH | $2.37M |
 | 11 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/Executive_Decision_Support_Financial_Impact_Report.docx` | MATCH | $2.37M |
 | 11 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/Executive_Decision_Support_Financial_Impact_Report.pdf` | MATCH | $2.37M |
 | 11 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/Problem14_Executive_Dashboard.html` | MATCH | 2374108.15 |
+| 11 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/html/P14_Executive_Report.html` | MATCH | 2374108.15 |
+| 11 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/pdf/P14_Executive_Report.pdf` | MATCH | 2,374,108 |
+| 11 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/powerpoint/P14_Executive_Report.pptx` | MATCH | 2,374,108 |
+| 11 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/word/P14_Executive_Report.docx` | MATCH | 2,374,108 |
 | 11 | Net benefit per cycle | `README.md` | MATCH | $2.37M |
 | 11 | Net benefit per cycle | `index.html` | MATCH | $2.37M |
+| 12 | Net benefit per cycle | `12_Problem12_360_Customer_Intelligence/reports/excel/P12_Executive_Report.xlsx` | MATCH | $1,275,022.00 |
+| 12 | Composite ROC-AUC | `12_Problem12_360_Customer_Intelligence/reports/excel/P12_Executive_Report.xlsx` | MATCH | 0.9590 |
 | 12 | Net benefit per cycle | `12_Problem12_360_Customer_Intelligence/reports/financial_impact_reporting_packaging/AMEX_Problem12_Financial_Impact_Workbook.xlsx` | MATCH | $1,275,022 |
 | 12 | Composite ROC-AUC | `12_Problem12_360_Customer_Intelligence/reports/financial_impact_reporting_packaging/AMEX_Problem12_Financial_Impact_Workbook.xlsx` | MATCH | 0.959 |
 | 12 | Net benefit per cycle | `12_Problem12_360_Customer_Intelligence/reports/financial_impact_reporting_packaging/Customer_Intelligence_Financial_Impact_Report.docx` | MATCH | $1,275,022 |
 | 12 | Composite ROC-AUC | `12_Problem12_360_Customer_Intelligence/reports/financial_impact_reporting_packaging/Customer_Intelligence_Financial_Impact_Report.docx` | MATCH | 0.9590 |
 | 12 | Net benefit per cycle | `12_Problem12_360_Customer_Intelligence/reports/financial_impact_reporting_packaging/Problem12_360_Ops_Dashboard.html` | MATCH | $1,275,022 |
 | 12 | Composite ROC-AUC | `12_Problem12_360_Customer_Intelligence/reports/financial_impact_reporting_packaging/Problem12_360_Ops_Dashboard.html` | MATCH | 0.959 |
+| 12 | Net benefit per cycle | `12_Problem12_360_Customer_Intelligence/reports/html/P12_Executive_Report.html` | MATCH | $1,275,022.00 |
+| 12 | Composite ROC-AUC | `12_Problem12_360_Customer_Intelligence/reports/html/P12_Executive_Report.html` | MATCH | 0.9590 |
+| 12 | Net benefit per cycle | `12_Problem12_360_Customer_Intelligence/reports/pdf/P12_Executive_Report.pdf` | MATCH | $1,275,022.00 |
+| 12 | Composite ROC-AUC | `12_Problem12_360_Customer_Intelligence/reports/pdf/P12_Executive_Report.pdf` | MATCH | 0.9590 |
+| 12 | Net benefit per cycle | `12_Problem12_360_Customer_Intelligence/reports/powerpoint/P12_Executive_Report.pptx` | MATCH | $1,275,022.00 |
+| 12 | Composite ROC-AUC | `12_Problem12_360_Customer_Intelligence/reports/powerpoint/P12_Executive_Report.pptx` | MATCH | 0.9590 |
+| 12 | Net benefit per cycle | `12_Problem12_360_Customer_Intelligence/reports/word/P12_Executive_Report.docx` | MATCH | $1,275,022.00 |
+| 12 | Composite ROC-AUC | `12_Problem12_360_Customer_Intelligence/reports/word/P12_Executive_Report.docx` | MATCH | 0.9590 |
 | 12 | Net benefit per cycle | `12_Problem12_360_Customer_Intelligence/README.md` | MATCH | $1,275,022 |
 | 12 | Composite ROC-AUC | `12_Problem12_360_Customer_Intelligence/README.md` | MATCH | 0.9590 |
 | 12 | Net benefit per cycle | `12_Problem12_360_Customer_Intelligence/MODEL_CARD.md` | MISSING |  |
@@ -303,20 +504,40 @@ machine (listed in `scripts/consistency_pending.json` with the notebook to run).
 | 12 | Net benefit per cycle | `00_Executive_Rollup_Report/AMEX_RiskIQ_Platform_Executive_Rollup_Report.docx` | MATCH | $1.28M |
 | 12 | Net benefit per cycle | `00_Executive_Rollup_Report/AMEX_RiskIQ_Platform_Executive_Rollup_Report.pdf` | MATCH | $1.28M |
 | 12 | Net benefit per cycle | `00_Executive_Rollup_Report/AMEX_RiskIQ_Platform_Executive_Rollup_Workbook.xlsx` | MATCH | 1275022 |
+| 12 | Net benefit per cycle | `00_Executive_Rollup_Report/reports/excel/ROLLUP_Executive_Report.xlsx` | MATCH | 1275022 |
+| 12 | Net benefit per cycle | `00_Executive_Rollup_Report/reports/html/ROLLUP_Executive_Report.html` | MATCH | 1275022.0 |
+| 12 | Net benefit per cycle | `00_Executive_Rollup_Report/reports/pdf/ROLLUP_Executive_Report.pdf` | MATCH | $1.28M |
+| 12 | Net benefit per cycle | `00_Executive_Rollup_Report/reports/powerpoint/ROLLUP_Executive_Report.pptx` | MATCH | $1.28M |
+| 12 | Net benefit per cycle | `00_Executive_Rollup_Report/reports/word/ROLLUP_Executive_Report.docx` | MATCH | $1.28M |
 | 12 | Net benefit per cycle | `00_Executive_Rollup_Report/README.md` | MISSING |  |
+| 12 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/excel/P14_Executive_Report.xlsx` | MATCH | 1275022 |
 | 12 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/AMEX_Problem14_Executive_Financial_Impact_Workbook.xlsx` | MATCH | 1275022 |
 | 12 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/AMEX_Problem14_Executive_Rollup_Deck.pptx` | MATCH | $1.28M |
 | 12 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/Executive_Decision_Support_Financial_Impact_Report.docx` | MATCH | $1.28M |
 | 12 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/Executive_Decision_Support_Financial_Impact_Report.pdf` | MATCH | $1.28M |
 | 12 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/Problem14_Executive_Dashboard.html` | MATCH | 1275022.0 |
+| 12 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/html/P14_Executive_Report.html` | MATCH | 1275022.0 |
+| 12 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/pdf/P14_Executive_Report.pdf` | MATCH | 1,275,022 |
+| 12 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/powerpoint/P14_Executive_Report.pptx` | MATCH | 1,275,022 |
+| 12 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/word/P14_Executive_Report.docx` | MATCH | 1,275,022 |
 | 12 | Net benefit per cycle | `README.md` | MATCH | $1.28M |
 | 12 | Net benefit per cycle | `index.html` | MATCH | $1.28M |
+| 13 | Net benefit per cycle | `13_Problem13_Risk_Adjusted_Profitability_Modeling/reports/excel/P13_Executive_Report.xlsx` | MATCH | $58,060,687.58 |
+| 13 | Spearman(risk, profitability) | `13_Problem13_Risk_Adjusted_Profitability_Modeling/reports/excel/P13_Executive_Report.xlsx` | MATCH | -0.9784 |
 | 13 | Net benefit per cycle | `13_Problem13_Risk_Adjusted_Profitability_Modeling/reports/financial_impact_reporting_packaging/AMEX_Problem13_Financial_Impact_Workbook.xlsx` | MATCH | $58,060,688 |
 | 13 | Spearman(risk, profitability) | `13_Problem13_Risk_Adjusted_Profitability_Modeling/reports/financial_impact_reporting_packaging/AMEX_Problem13_Financial_Impact_Workbook.xlsx` | MATCH | -0.978 |
 | 13 | Net benefit per cycle | `13_Problem13_Risk_Adjusted_Profitability_Modeling/reports/financial_impact_reporting_packaging/Problem13_Profitability_Dashboard.html` | MATCH | $58,060,688 |
 | 13 | Spearman(risk, profitability) | `13_Problem13_Risk_Adjusted_Profitability_Modeling/reports/financial_impact_reporting_packaging/Problem13_Profitability_Dashboard.html` | MATCH | -0.9784 |
 | 13 | Net benefit per cycle | `13_Problem13_Risk_Adjusted_Profitability_Modeling/reports/financial_impact_reporting_packaging/Profitability_Modeling_Financial_Impact_Report.docx` | MATCH | $58,060,688 |
 | 13 | Spearman(risk, profitability) | `13_Problem13_Risk_Adjusted_Profitability_Modeling/reports/financial_impact_reporting_packaging/Profitability_Modeling_Financial_Impact_Report.docx` | MATCH | -0.9784 |
+| 13 | Net benefit per cycle | `13_Problem13_Risk_Adjusted_Profitability_Modeling/reports/html/P13_Executive_Report.html` | MATCH | $58,060,687.58 |
+| 13 | Spearman(risk, profitability) | `13_Problem13_Risk_Adjusted_Profitability_Modeling/reports/html/P13_Executive_Report.html` | MATCH | -0.9784 |
+| 13 | Net benefit per cycle | `13_Problem13_Risk_Adjusted_Profitability_Modeling/reports/pdf/P13_Executive_Report.pdf` | MATCH | $58,060,687.58 |
+| 13 | Spearman(risk, profitability) | `13_Problem13_Risk_Adjusted_Profitability_Modeling/reports/pdf/P13_Executive_Report.pdf` | MATCH | -0.9784 |
+| 13 | Net benefit per cycle | `13_Problem13_Risk_Adjusted_Profitability_Modeling/reports/powerpoint/P13_Executive_Report.pptx` | MATCH | $58,060,687.58 |
+| 13 | Spearman(risk, profitability) | `13_Problem13_Risk_Adjusted_Profitability_Modeling/reports/powerpoint/P13_Executive_Report.pptx` | MATCH | -0.9784 |
+| 13 | Net benefit per cycle | `13_Problem13_Risk_Adjusted_Profitability_Modeling/reports/word/P13_Executive_Report.docx` | MATCH | $58,060,687.58 |
+| 13 | Spearman(risk, profitability) | `13_Problem13_Risk_Adjusted_Profitability_Modeling/reports/word/P13_Executive_Report.docx` | MATCH | -0.9784 |
 | 13 | Net benefit per cycle | `13_Problem13_Risk_Adjusted_Profitability_Modeling/README.md` | MATCH | $58,060,687.58 |
 | 13 | Spearman(risk, profitability) | `13_Problem13_Risk_Adjusted_Profitability_Modeling/README.md` | MATCH | -0.978 |
 | 13 | Net benefit per cycle | `13_Problem13_Risk_Adjusted_Profitability_Modeling/MODEL_CARD.md` | MISSING |  |
@@ -326,19 +547,34 @@ machine (listed in `scripts/consistency_pending.json` with the notebook to run).
 | 13 | Net benefit per cycle | `00_Executive_Rollup_Report/AMEX_RiskIQ_Platform_Executive_Rollup_Report.docx` | MATCH | $58.06M |
 | 13 | Net benefit per cycle | `00_Executive_Rollup_Report/AMEX_RiskIQ_Platform_Executive_Rollup_Report.pdf` | MATCH | $58.06M |
 | 13 | Net benefit per cycle | `00_Executive_Rollup_Report/AMEX_RiskIQ_Platform_Executive_Rollup_Workbook.xlsx` | MATCH | 58060687.58 |
+| 13 | Net benefit per cycle | `00_Executive_Rollup_Report/reports/excel/ROLLUP_Executive_Report.xlsx` | MATCH | 58060687.58 |
+| 13 | Net benefit per cycle | `00_Executive_Rollup_Report/reports/html/ROLLUP_Executive_Report.html` | MATCH | 58060687.58 |
+| 13 | Net benefit per cycle | `00_Executive_Rollup_Report/reports/pdf/ROLLUP_Executive_Report.pdf` | MATCH | $58.06M |
+| 13 | Net benefit per cycle | `00_Executive_Rollup_Report/reports/powerpoint/ROLLUP_Executive_Report.pptx` | MATCH | $58.06M |
+| 13 | Net benefit per cycle | `00_Executive_Rollup_Report/reports/word/ROLLUP_Executive_Report.docx` | MATCH | $58.06M |
 | 13 | Net benefit per cycle | `00_Executive_Rollup_Report/README.md` | MISSING |  |
+| 13 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/excel/P14_Executive_Report.xlsx` | MATCH | 58060687.58 |
 | 13 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/AMEX_Problem14_Executive_Financial_Impact_Workbook.xlsx` | MATCH | 58060687.58 |
 | 13 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/AMEX_Problem14_Executive_Rollup_Deck.pptx` | MATCH | $58.06M |
 | 13 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/Executive_Decision_Support_Financial_Impact_Report.docx` | MATCH | $58.06M |
 | 13 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/Executive_Decision_Support_Financial_Impact_Report.pdf` | MATCH | $58.06M |
 | 13 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/Problem14_Executive_Dashboard.html` | MATCH | 58060687.58 |
+| 13 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/html/P14_Executive_Report.html` | MATCH | 58060687.58 |
+| 13 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/pdf/P14_Executive_Report.pdf` | MATCH | $58.06M |
+| 13 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/powerpoint/P14_Executive_Report.pptx` | MATCH | $58.06M |
+| 13 | Net benefit per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/word/P14_Executive_Report.docx` | MATCH | $58.06M |
 | 13 | Net benefit per cycle | `README.md` | MATCH | $58.06M |
 | 13 | Net benefit per cycle | `index.html` | MATCH | $58.06M |
+| 14 | Total platform net value per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/excel/P14_Executive_Report.xlsx` | MATCH | $432,132,848.85 |
 | 14 | Total platform net value per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/AMEX_Problem14_Executive_Financial_Impact_Workbook.xlsx` | MATCH | $432,132,849 |
 | 14 | Total platform net value per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/AMEX_Problem14_Executive_Rollup_Deck.pptx` | MATCH | $432,132,849 |
 | 14 | Total platform net value per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/Executive_Decision_Support_Financial_Impact_Report.docx` | MATCH | $432,132,849 |
 | 14 | Total platform net value per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/Executive_Decision_Support_Financial_Impact_Report.pdf` | MATCH | $432,132,849 |
 | 14 | Total platform net value per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/financial_impact_reporting_packaging/Problem14_Executive_Dashboard.html` | MATCH | $432,132,849 |
+| 14 | Total platform net value per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/html/P14_Executive_Report.html` | MATCH | $432,132,848.85 |
+| 14 | Total platform net value per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/pdf/P14_Executive_Report.pdf` | MATCH | $432,132,848.85 |
+| 14 | Total platform net value per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/powerpoint/P14_Executive_Report.pptx` | MATCH | $432,132,848.85 |
+| 14 | Total platform net value per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/reports/word/P14_Executive_Report.docx` | MATCH | $432,132,848.85 |
 | 14 | Total platform net value per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/README.md` | MATCH | $432,132,848.85 |
 | 14 | Total platform net value per cycle | `14_Problem14_Executive_Decision_Support_Dashboard/MODEL_CARD.md` | MATCH | $432,132,848.85 |
 | 14 | Total platform net value per cycle | `README.md` | MATCH | $432,132,848.85 |

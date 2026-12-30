@@ -513,7 +513,8 @@ def files_for(p: Problem) -> list[Path]:
 
 def rollup_files() -> list[Path]:
     base = ROOT / "00_Executive_Rollup_Report"
-    return sorted(f for f in base.glob("*") if f.suffix in SUFFIXES) + [base / "README.md"]
+    pack = sorted(f for f in (base / "reports").rglob("*") if f.suffix in SUFFIXES and f.is_file())
+    return sorted(f for f in base.glob("*") if f.suffix in SUFFIXES) + pack + [base / "README.md"]
 
 
 def fmt_of(path: Path) -> str:

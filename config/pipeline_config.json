@@ -1,0 +1,95 @@
+{
+  "platform": "AMEX RiskIQ Enterprise Credit Risk Platform",
+  "project_root_env": "AMEX_PROJECT_ROOT",
+  "random_seed": 42,
+  "reporting": {
+    "build": "scripts/build_exec_reports.py",
+    "feeds": "src/reporting/amex_feeds.py",
+    "renderer": "src/reporting/exec_report.py"
+  },
+  "run_order": "1 -> 2 -> 4 -> 3 -> 5 -> 6, 7 -> 8 -> 9 -> 10 -> 11 -> 12 -> 13 -> 14 (orchestration/pipeline_flow.py --plan)",
+  "runtime": {
+    "cpu_ram_cap": 0.92,
+    "hold_every_minutes": 10,
+    "hold_gate_celsius": 50,
+    "module": "src/runtime/nb_runtime.py",
+    "thermal_hold_seconds": 20
+  },
+  "split": {
+    "holdout_customers": 91783,
+    "source": "08_.../reports/modeling/roll_rate_modeling_results.json (same split as Problem 1)",
+    "train_customers": 367130
+  },
+  "units": [
+    {
+      "folder": "01_Problem1_Credit_Scoring_PD_Prediction",
+      "policy": "01_Problem1_Credit_Scoring_PD_Prediction/config/P01_policy.json",
+      "unit": "P01"
+    },
+    {
+      "folder": "02_Problem2_Risk_Tier_Classification",
+      "policy": "02_Problem2_Risk_Tier_Classification/config/P02_policy.json",
+      "unit": "P02"
+    },
+    {
+      "folder": "03_Problem3_Expected_Credit_Loss_IFRS9_CECL",
+      "policy": "03_Problem3_Expected_Credit_Loss_IFRS9_CECL/config/P03_policy.json",
+      "unit": "P03"
+    },
+    {
+      "folder": "04_Problem4_Delinquency_Escalation_Loss_Severity",
+      "policy": "04_Problem4_Delinquency_Escalation_Loss_Severity/config/P04_policy.json",
+      "unit": "P04"
+    },
+    {
+      "folder": "05_Problem5_Early_Payment_Default_Detection",
+      "policy": "05_Problem5_Early_Payment_Default_Detection/config/P05_policy.json",
+      "unit": "P05"
+    },
+    {
+      "folder": "06_Problem6_Dynamic_Behavioral_Credit_Scoring",
+      "policy": "06_Problem6_Dynamic_Behavioral_Credit_Scoring/config/P06_policy.json",
+      "unit": "P06"
+    },
+    {
+      "folder": "07_Problem7_Early_Warning_System",
+      "policy": "07_Problem7_Early_Warning_System/config/P07_policy.json",
+      "unit": "P07"
+    },
+    {
+      "folder": "08_Problem8_Roll_Rate_Modeling",
+      "policy": "08_Problem8_Roll_Rate_Modeling/config/P08_policy.json",
+      "unit": "P08"
+    },
+    {
+      "folder": "09_Problem9_Collections_Optimization",
+      "policy": "09_Problem9_Collections_Optimization/config/P09_policy.json",
+      "unit": "P09"
+    },
+    {
+      "folder": "10_Problem10_Credit_Line_Management",
+      "policy": "10_Problem10_Credit_Line_Management/config/P10_policy.json",
+      "unit": "P10"
+    },
+    {
+      "folder": "11_Problem11_Real_Time_Portfolio_Monitoring",
+      "policy": "11_Problem11_Real_Time_Portfolio_Monitoring/config/P11_policy.json",
+      "unit": "P11"
+    },
+    {
+      "folder": "12_Problem12_360_Customer_Intelligence",
+      "policy": "12_Problem12_360_Customer_Intelligence/config/P12_policy.json",
+      "unit": "P12"
+    },
+    {
+      "folder": "13_Problem13_Risk_Adjusted_Profitability_Modeling",
+      "policy": "13_Problem13_Risk_Adjusted_Profitability_Modeling/config/P13_policy.json",
+      "unit": "P13"
+    },
+    {
+      "folder": "14_Problem14_Executive_Decision_Support_Dashboard",
+      "policy": "14_Problem14_Executive_Decision_Support_Dashboard/config/P14_policy.json",
+      "unit": "P14"
+    }
+  ]
+}

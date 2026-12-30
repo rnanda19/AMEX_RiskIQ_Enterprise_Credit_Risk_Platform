@@ -1,0 +1,4 @@
+id,criterion,threshold,observed,status,source
+P13-C1,Default rate falls Low -> High profitability,true,true,Pass,13_Problem13_Risk_Adjusted_Profitability_Modeling/src/profitability_deployment_policy.json
+P13-C2,"Risk-adjustment materiality (Spearman, with CI)",<= -0.15,-0.9784,Pass,13_Problem13_Risk_Adjusted_Profitability_Modeling/src/profitability_deployment_policy.json
+P13-C3,Every profitability tier >= 10% of the population,true,true,Pass,13_Problem13_Risk_Adjusted_Profitability_Modeling/reports/modeling/profitability_modeling_results.json

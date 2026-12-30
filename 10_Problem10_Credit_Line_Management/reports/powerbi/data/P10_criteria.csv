@@ -1,0 +1,4 @@
+id,criterion,threshold,observed,status,source
+P10-C1,Risk-level default rate strictly monotonic (with CI),true,true,Pass,10_Problem10_Credit_Line_Management/src/credit_line_deployment_policy.json
+P10-C2,Trend coherence within every risk level (with CI),true,false,Fail,10_Problem10_Credit_Line_Management/src/credit_line_deployment_policy.json
+P10-C3,Every risk x trend cell >= 10% of its expected share,true,false,Fail,10_Problem10_Credit_Line_Management/reports/modeling/credit_line_modeling_results.json

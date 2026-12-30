@@ -1,0 +1,27 @@
+{
+  "criteria": [
+    {
+      "criterion": "Default-rate ratio top to bottom tier",
+      "id": "P04-C1",
+      "source": "04_Problem4_Delinquency_Escalation_Loss_Severity/docs/lgd_policy.json + reports/lgd_modeling/tier_validation_summary.json",
+      "threshold": ">= 1.5"
+    },
+    {
+      "criterion": "Smallest tier population share (%)",
+      "id": "P04-C2",
+      "source": "04_Problem4_Delinquency_Escalation_Loss_Severity/docs/lgd_policy.json + reports/lgd_modeling/tier_validation_summary.json",
+      "threshold": ">= 15.0"
+    },
+    {
+      "criterion": "Strictly monotonic default rate",
+      "id": "P04-C3",
+      "source": "04_Problem4_Delinquency_Escalation_Loss_Severity/docs/lgd_policy.json + reports/lgd_modeling/tier_validation_summary.json",
+      "threshold": "true"
+    }
+  ],
+  "criteria_label": "documented thresholds",
+  "no_criteria_note": null,
+  "note": "Thresholds as documented by the problem's policy notebook (docs/*policy*.json) and its saved statistical-validation table; not frozen with a hash before modelling. Observed values live in the criteria CSV.",
+  "problem": "Delinquency Escalation / Loss Severity",
+  "unit": "P04"
+}

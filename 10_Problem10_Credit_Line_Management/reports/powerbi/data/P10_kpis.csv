@@ -1,0 +1,4 @@
+indicator,value,note
+Net benefit per cycle,$2.21M,"exact $2,206,596.12; Problem 14 aggregation (internal management estimate, unaudited)"
+Risk-level default ratio,461.02x,High vs Low risk level
+Dynamic PD ROC-AUC,0.9541,"reused from Problem 6, reproduced"

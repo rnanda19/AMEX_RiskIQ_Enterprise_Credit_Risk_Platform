@@ -1,0 +1,5 @@
+indicator,value,note
+Loss prevented per cycle,$4.90M,"exact $4,898,250.00; Problem 14 aggregation (internal management estimate, unaudited)"
+Holdout AUC (K=3),0.9265,"91,783 holdout customers"
+AUC retention,96.3%,of the full-history champion AUC
+Top-4% capture (K=3),0.4580,share of defaulters in the riskiest 4%

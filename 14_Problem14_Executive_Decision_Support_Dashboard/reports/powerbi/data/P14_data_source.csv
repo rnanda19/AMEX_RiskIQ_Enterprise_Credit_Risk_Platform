@@ -1,0 +1,5 @@
+item,detail
+dataset,Kaggle American Express Default Prediction (amex-default-prediction)
+licence,Kaggle competition rules; the raw data is not redistributed here
+source 1,14_Problem14_Executive_Decision_Support_Dashboard/reports/modeling/executive_dashboard_modeling_results.json
+source 2,14_Problem14_Executive_Decision_Support_Dashboard/src/executive_dashboard_data.json

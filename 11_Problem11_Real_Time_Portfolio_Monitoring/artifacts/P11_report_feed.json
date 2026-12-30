@@ -1,0 +1,232 @@
+{
+  "bullets": [
+    "Monthly control limits at 2.5 sigma over 32 months; customers in an alert-month cohort default 2.67 times the base rate.",
+    "A month-level signal by construction - the confidence interval matters more than for per-customer models."
+  ],
+  "code": "P11",
+  "criteria": [
+    {
+      "criterion": "Cohort default-rate lift @ candidate=1 (reproduced)",
+      "id": "P11-V01",
+      "observed": "2.671",
+      "source": "11_Problem11_Real_Time_Portfolio_Monitoring/reports/validation_deployment/portfolio_monitoring_statistical_validation.csv",
+      "status": "Pass",
+      "threshold": ">=1.3x"
+    },
+    {
+      "criterion": "Lift 95% CI lower bound",
+      "id": "P11-V02",
+      "observed": "2.64",
+      "source": "11_Problem11_Real_Time_Portfolio_Monitoring/reports/validation_deployment/portfolio_monitoring_statistical_validation.csv",
+      "status": "Pass",
+      "threshold": ">1.0x"
+    },
+    {
+      "criterion": "Score-rank calibration monotonicity",
+      "id": "P11-V11",
+      "observed": "True",
+      "source": "11_Problem11_Real_Time_Portfolio_Monitoring/reports/validation_deployment/portfolio_monitoring_statistical_validation.csv",
+      "status": "Pass",
+      "threshold": "True"
+    },
+    {
+      "criterion": "Split-half score PSI",
+      "id": "P11-V12",
+      "observed": "0.0",
+      "source": "11_Problem11_Real_Time_Portfolio_Monitoring/reports/validation_deployment/portfolio_monitoring_statistical_validation.csv",
+      "status": "Pass",
+      "threshold": "<0.1"
+    },
+    {
+      "criterion": "Cohort default-rate lift KPI (Notebook 58 target)",
+      "id": "P11-V13",
+      "observed": "2.671",
+      "source": "11_Problem11_Real_Time_Portfolio_Monitoring/reports/validation_deployment/portfolio_monitoring_statistical_validation.csv",
+      "status": "Pass",
+      "threshold": ">=1.3x"
+    }
+  ],
+  "findings": [],
+  "kpis": [
+    {
+      "label": "Net benefit per cycle",
+      "note": "exact $2,374,108.15; Problem 14 aggregation (internal management estimate, unaudited)",
+      "tone": "good",
+      "value": "$2.37M"
+    },
+    {
+      "label": "Cohort default-rate lift",
+      "note": "14.13% of customers in alert cohorts",
+      "tone": null,
+      "value": "2.67x"
+    },
+    {
+      "label": "Cohort capture rate",
+      "note": "share of defaulters in alert cohorts",
+      "tone": null,
+      "value": "0.3775"
+    },
+    {
+      "label": "MCC",
+      "note": "Matthews correlation at the chosen candidate",
+      "tone": null,
+      "value": "0.4008"
+    }
+  ],
+  "same_truth_sha256": "9a5bde53d4061274aee4ae6c379baea5449e23fc964f6dfb29dee1d763186cf0",
+  "tables": {
+    "candidates": {
+      "rows": [
+        {
+          "candidate_consecutive_breach_months": 1,
+          "default_rate_lift": 2.671295679,
+          "meets_kpi_target": true,
+          "n_alerted": 12971,
+          "pct_alerted": 14.1322467124,
+          "recall": 0.3775140958
+        },
+        {
+          "candidate_consecutive_breach_months": 2,
+          "default_rate_lift": 2.8975365388,
+          "meets_kpi_target": true,
+          "n_alerted": 8962,
+          "pct_alerted": 9.7643354434,
+          "recall": 0.2829251872
+        },
+        {
+          "candidate_consecutive_breach_months": 3,
+          "default_rate_lift": 3.629253091,
+          "meets_kpi_target": true,
+          "n_alerted": 3087,
+          "pct_alerted": 3.363367944,
+          "recall": 0.1220651351
+        },
+        {
+          "candidate_consecutive_breach_months": 4,
+          "default_rate_lift": null,
+          "meets_kpi_target": false,
+          "n_alerted": 0,
+          "pct_alerted": 0.0,
+          "recall": 0.0
+        },
+        {
+          "candidate_consecutive_breach_months": 5,
+          "default_rate_lift": null,
+          "meets_kpi_target": false,
+          "n_alerted": 0,
+          "pct_alerted": 0.0,
+          "recall": 0.0
+        },
+        {
+          "candidate_consecutive_breach_months": 6,
+          "default_rate_lift": null,
+          "meets_kpi_target": false,
+          "n_alerted": 0,
+          "pct_alerted": 0.0,
+          "recall": 0.0
+        },
+        {
+          "candidate_consecutive_breach_months": 8,
+          "default_rate_lift": null,
+          "meets_kpi_target": false,
+          "n_alerted": 0,
+          "pct_alerted": 0.0,
+          "recall": 0.0
+        },
+        {
+          "candidate_consecutive_breach_months": 10,
+          "default_rate_lift": null,
+          "meets_kpi_target": false,
+          "n_alerted": 0,
+          "pct_alerted": 0.0,
+          "recall": 0.0
+        }
+      ],
+      "title": "Consecutive-breach candidates (Notebook 59)"
+    },
+    "validation": {
+      "rows": [
+        {
+          "pass": true,
+          "target": ">=1.3x",
+          "test": "Cohort default-rate lift @ candidate=1 (reproduced)",
+          "value": "2.671"
+        },
+        {
+          "pass": true,
+          "target": ">1.0x",
+          "test": "Lift 95% CI lower bound",
+          "value": "2.64"
+        },
+        {
+          "pass": true,
+          "target": ">0.5 (reported)",
+          "test": "ROC-AUC (reproduced, secondary)",
+          "value": "0.663"
+        },
+        {
+          "pass": true,
+          "target": ">0.5 (reported)",
+          "test": "ROC-AUC 95% CI lower bound",
+          "value": "0.6598"
+        },
+        {
+          "pass": true,
+          "target": "reported",
+          "test": "Accuracy @ candidate=1",
+          "value": "0.7952"
+        },
+        {
+          "pass": true,
+          "target": "reported",
+          "test": "Precision @ candidate=1",
+          "value": "0.6917"
+        },
+        {
+          "pass": true,
+          "target": "reported",
+          "test": "Recall @ candidate=1",
+          "value": "0.3775"
+        },
+        {
+          "pass": true,
+          "target": "reported",
+          "test": "F1 @ candidate=1",
+          "value": "0.4884"
+        },
+        {
+          "pass": true,
+          "target": "reported",
+          "test": "Specificity @ candidate=1",
+          "value": "0.9412"
+        },
+        {
+          "pass": true,
+          "target": "reported",
+          "test": "MCC @ candidate=1",
+          "value": "0.4008"
+        },
+        {
+          "pass": true,
+          "target": "True",
+          "test": "Score-rank calibration monotonicity",
+          "value": "True"
+        },
+        {
+          "pass": true,
+          "target": "<0.1",
+          "test": "Split-half score PSI",
+          "value": "0.0"
+        },
+        {
+          "pass": true,
+          "target": ">=1.3x",
+          "test": "Cohort default-rate lift KPI (Notebook 58 target)",
+          "value": "2.671"
+        }
+      ],
+      "title": "Statistical validation (Notebook 60)"
+    }
+  },
+  "verdict": "RECOMMENDED - cohort lift meets the 1.3x target"
+}

@@ -1,0 +1,5 @@
+id,criterion,threshold,observed,status,source
+P02-C1,Bad-rate ratio top to bottom tier,>= 3.0,99.6,Pass,02_.../docs/risk_tier_policy.json + data/risk_tier_assignments.csv
+P02-C2,Split-half tier-population PSI,<= 0.1,0.0002,Pass,02_.../docs/risk_tier_rollup.json
+P02-C3,Smallest tier population share (%),>= 5.0,7.29,Pass,02_.../docs/risk_tier_policy.json + data/risk_tier_assignments.csv
+P02-C4,Strictly monotonic bad rate across tiers,true,true,Pass,02_.../docs/risk_tier_policy.json + data/risk_tier_assignments.csv

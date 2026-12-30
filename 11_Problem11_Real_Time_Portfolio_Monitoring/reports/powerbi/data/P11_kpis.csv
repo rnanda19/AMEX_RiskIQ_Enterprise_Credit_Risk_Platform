@@ -1,0 +1,5 @@
+indicator,value,note
+Net benefit per cycle,$2.37M,"exact $2,374,108.15; Problem 14 aggregation (internal management estimate, unaudited)"
+Cohort default-rate lift,2.67x,14.13% of customers in alert cohorts
+Cohort capture rate,0.3775,share of defaulters in alert cohorts
+MCC,0.4008,Matthews correlation at the chosen candidate

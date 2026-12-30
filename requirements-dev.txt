@@ -28,4 +28,6 @@ pypdf==7.4.2
 python-pptx==1.0.2
 python-docx==1.2.0
 openpyxl==3.1.5
+# executive report packs (scripts/build_exec_reports.py, src/reporting/exec_report.py)
+matplotlib==3.11.2
 beautifulsoup4==4.15.0

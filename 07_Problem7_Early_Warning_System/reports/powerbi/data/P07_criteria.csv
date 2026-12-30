@@ -1,0 +1,6 @@
+id,criterion,threshold,observed,status,source
+P07-V01,Default-rate lift @ candidate=10 (reproduced),>=1.5x,1.671,Pass,07_Problem7_Early_Warning_System/reports/validation_deployment/early_warning_statistical_validation.csv
+P07-V02,Lift 95% CI lower bound,>1.0x,1.65,Pass,07_Problem7_Early_Warning_System/reports/validation_deployment/early_warning_statistical_validation.csv
+P07-V13,Score-rank calibration monotonicity,True,True,Pass,07_Problem7_Early_Warning_System/reports/validation_deployment/early_warning_statistical_validation.csv
+P07-V14,Split-half score PSI,<0.1,0.0002,Pass,07_Problem7_Early_Warning_System/reports/validation_deployment/early_warning_statistical_validation.csv
+P07-V15,Default-rate lift KPI (Notebook 42 target),>=1.5x,1.671,Pass,07_Problem7_Early_Warning_System/reports/validation_deployment/early_warning_statistical_validation.csv

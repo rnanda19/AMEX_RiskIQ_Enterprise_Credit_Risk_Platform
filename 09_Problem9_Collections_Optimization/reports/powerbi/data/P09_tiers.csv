@@ -1,0 +1,4 @@
+tier,statements,rule (ASSUMPTION policy layer)
+Priority Outreach,261281,propensity-to-cure BELOW the population median AND severity score AT OR ABOVE the population median (within the collections-eligible population)
+Automated Nudge,338791,"propensity-to-cure AT OR ABOVE the population median, any severity score"
+Monitor,77510,propensity-to-cure BELOW the population median AND severity score BELOW the population median

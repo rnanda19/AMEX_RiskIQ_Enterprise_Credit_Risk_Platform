@@ -1,0 +1,6 @@
+item,detail
+dataset,Kaggle American Express Default Prediction (amex-default-prediction)
+licence,Kaggle competition rules; the raw data is not redistributed here
+source 1,04_Problem4_Delinquency_Escalation_Loss_Severity/artifacts/notebook_29_summary.json
+source 2,04_Problem4_Delinquency_Escalation_Loss_Severity/docs/lgd_policy.json
+source 3,04_Problem4_Delinquency_Escalation_Loss_Severity/reports/lgd_modeling/tier_validation_summary.json

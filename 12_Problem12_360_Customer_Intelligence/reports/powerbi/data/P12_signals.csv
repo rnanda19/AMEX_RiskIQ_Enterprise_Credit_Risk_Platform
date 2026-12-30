@@ -1,0 +1,4 @@
+signal,ROC-AUC
+unified composite,0.959
+static PD,0.9626
+dynamic PD,0.9541
